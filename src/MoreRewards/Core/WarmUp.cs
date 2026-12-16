@@ -34,7 +34,7 @@ public static class WarmUp
             var why = Blocker.Why(facts, 1, language, settings.ShopLocked) ?? Blocker.NoBuysLeft(language);
             var category = RewardKind.Category("Buff/Buff_Trap_Damage", Array.Empty<string>());
             var life = RewardKind.Life(RewardKind.Category(RewardKind.DefaultScript, new[] { "ItemSatietyStart" }), 86400f);
-            var cardCost = ShopPrice.CardCost(5, 0.1f);
+            var cardCost = 5;
             var shop = new ShopJson();
 
             RewardKind.IsTellingField("BuffSpeed");

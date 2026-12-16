@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12.5
+
+- Made for Survival Log 1.2.24311.
+- The shop now uses the same card prices as the rewards screen on difficulties that raise planning prices. Before, it worked them out from the base price.
+- The interest limit works with the new game version.
+- `ExtraRewards` no longer offers Endurance Drone III, because the game replaced Endurance Drone with Cargo Hold Expansion. A run that already has it still loads, but it does nothing now.
+- Scavenger Drone I and II no longer show up with `ExtraRewards` on, because the game turned them off. If you already have them, they still work.
+- Iron Defense IV and Deadly Traps IV only show up if you already have level III, because the game no longer offers the lower levels.
+
 ## 0.12.4
 
 - Fixed: buying a free reward that can be bought again in the shop gave back the shop's markup, even though you got the reward.

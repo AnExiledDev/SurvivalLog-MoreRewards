@@ -11,10 +11,10 @@ namespace MoreRewards.Core;
 /// The 10 is in no table: it is two numbers in the game's code, <c>cmp eax,0Ah / jl +5 / mov eax,0Ah</c>, which keep
 /// the smaller of the interest and 10. The mod writes its own cap over both numbers and leaves the rest of the rule,
 /// the rate (<see cref="InterestRate"/>) and the minimum of 1, as it is.
-/// The method moves with every game update while its code stays the same (0x601 bytes in, in 1.1.19611, 1.1.20151 and
-/// 1.1.20719), so the code is found by searching the method (<see cref="FindIn"/>), never at a fixed address. The method
-/// is searched from its start to its end, which comes from the game's exception table (<see cref="FunctionTable"/>);
-/// in 1.1.20719 it is 2992 bytes long.
+/// The method moves with every game update, so the code is found by searching the method (<see cref="FindIn"/>), never
+/// at a fixed address. It sat 0x601 bytes in through 1.1, and 1.2.24311 moved it to 0x6D5 and changed it a little: the
+/// 1 for the minimum now comes from esi instead of r15d. The method is searched from its start to its end, which comes
+/// from the game's exception table (<see cref="FunctionTable"/>); in 1.2.24311 it is 3456 bytes long.
 /// </summary>
 public static class InterestCap
 {
@@ -37,10 +37,10 @@ public static class InterestCap
     {
         0xF2, 0x0F, 0x2C, 0xC0, // cvttsd2si eax, xmm0
         0x85, 0xC0, // test eax, eax
-        0x7F, 0x0B, // jg the cap
+        0x7F, 0x0A, // jg the cap
         0x41, 0x0F, 0x2F, 0xF0, // comiss xmm6, xmm8
-        0x76, 0x0F, // jbe past the cap
-        0x41, 0x8B, 0xC7, // mov eax, r15d (1)
+        0x76, 0x0E, // jbe past the cap
+        0x8B, 0xC6, // mov eax, esi (1)
         0xEB, 0x0A, // jmp past the cap
         0x83, 0xF8, 0x0A, // cmp eax, 10
         0x7C, 0x05, // jl past the cap
@@ -48,7 +48,7 @@ public static class InterestCap
     };
 
     /// <summary>Where in <see cref="GameCode"/> the cap starts, the compare the game jumps to with interest above 0.</summary>
-    public const int CapAt = 19;
+    public const int CapAt = 18;
 
     private const int CompareCapAt = CapAt + 2;
     private const int MoveCapAt = CapAt + 6;

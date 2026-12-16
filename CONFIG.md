@@ -18,7 +18,7 @@ With the defaults you get the game's 3 rewards, its refresh cost and its interes
 | --- | --- | --- |
 | `OptionCount` | `3` | How many rewards you can choose from at the end of a day and after each refresh. `3` is the game's number, and you can set any number from 3 to 20. |
 | `RefreshCost` | `-1` | How many survival points a refresh costs. `-1` is automatic: the cost goes up with `OptionCount` (see below). `0` makes every refresh free, and any number from 1 to 99 is the cost of every refresh, whatever `OptionCount` is. |
-| `ExtraRewards` | `false` | Adds 39 new rewards to the end-of-day cards, and lets 11 rewards the game never offers show up. They are listed below. Change or turn off any of them on the Rewards tab. |
+| `ExtraRewards` | `false` | Adds 38 new rewards to the end-of-day cards, and lets 9 rewards the game never offers show up. They are listed below. Change or turn off any of them on the Rewards tab. |
 
 ### The extra rewards
 
@@ -39,7 +39,6 @@ With `ExtraRewards` on, these rewards come up on the end-of-day cards. "From" is
 | Diesel Craftsman IV | 36 | day 60 | Diesel generators make another 15% more power. |
 | Sunlight Collection IV | 36 | day 60 | Solar panels make another 15% more power. |
 | Dexterous IV | 36 | day 60 | Crafting takes another 5% less time. |
-| Endurance Drone III | 36 | day 60 | The drone can trade 1 more time a day. In total: +3. |
 | Fuel Saver II | 24 | day 24 | Generators use another 15% less fuel. |
 | Capacity Master II | 30 | day 24 | Max Power Capacity goes up by another 50%. |
 | Cold Resistance II | 56 | day 24 | Plant cold resistance goes up by another 1. |
@@ -68,7 +67,7 @@ With `ExtraRewards` on, these rewards come up on the end-of-day cards. "From" is
 
 The day 30, 60 and 100 airdrops take a card on their day, for free.
 
-`ExtraRewards` also puts Scavenger Drone I and II and the 9 drone part blueprints in the draw from about day 20. The game has them but never offers them. They keep the game's costs.
+`ExtraRewards` also puts the 9 drone part blueprints in the draw from about day 20. The game has them but never offers them. They keep the game's costs.
 
 A reward in your rewards file with the same ID replaces the one from the mod. That is what the Rewards tab saves when you change one.
 

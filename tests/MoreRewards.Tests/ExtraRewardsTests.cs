@@ -10,6 +10,9 @@ public class ExtraRewardsTests
     private const int LastId = 39099;
     private const int TemperedGlass = 20312;
 
+    /// <summary>Endurance Drone III, retired once 1.2.24311 turned the game's Endurance Drone into Cargo Hold Expansion.</summary>
+    internal const int EnduranceDroneThree = 39023;
+
     internal static RewardFile Extra() => RewardFile.Parse(RewardFileTests.Resource("MoreRewards.extra-rewards.json"));
 
     [Fact]
@@ -102,6 +105,21 @@ public class ExtraRewardsTests
         });
     }
 
+    // A save that bought Endurance Drone III must still find its row, but the game's Endurance Drone it builds on is
+    // gone, so the reward is switched off, in no pool, and gives nothing.
+    [Fact]
+    public void Endurance_drone_three_is_retired_and_gives_nothing()
+    {
+        var drone = Assert.Single(Extra().Rewards, reward => reward.Id == EnduranceDroneThree);
+
+        Assert.False(drone.Enabled);
+        Assert.NotNull(drone.CopyFrom);
+        Assert.Empty(drone.Gives);
+        Assert.Empty(drone.Pools);
+        Assert.Null(drone.AnyDay);
+        Assert.False(drone.AlwaysOffered);
+    }
+
     [Fact]
     public void Each_more_rewards_effect_the_mod_offers_has_a_card()
     {
@@ -154,6 +172,22 @@ public class ExtraRewardsGameTests
 
             Assert.Equal(new FieldValue.Number(0), row.Fields.Last(set => set.Field == "Available").Value);
         }
+    }
+
+    // In 1.2.24311 the reward Endurance Drone III copies (31302) became Cargo Hold Expansion II, with no buff. The retired
+    // reward still gets its row, switched off, in no pool and with no buff of its own, so nothing copies the missing buff.
+    [Fact]
+    public void Endurance_drone_three_builds_switched_off_in_no_pool_and_with_no_buff()
+    {
+        var plan = RewardPlan.Build(ExtraRewardsTests.Extra(), DumpTables.Load());
+        var id = ExtraRewardsTests.EnduranceDroneThree;
+        var row = plan.Rows.Last(edit => edit.Table == Table.Reward && edit.Id == id);
+
+        Assert.Equal(new FieldValue.Number(0), row.Fields.Last(set => set.Field == "Available").Value);
+        Assert.DoesNotContain(row.Fields, set => set.Field == "BuffID");
+        Assert.DoesNotContain(plan.Pools, pool => pool.Reward == id);
+        Assert.DoesNotContain(plan.AlwaysOffered, offered => offered == id);
+        Assert.DoesNotContain(plan.Rows, edit => edit.Table == Table.Buff && edit.Id == RewardPlan.BuffOf(id));
     }
 
     // Ban Tokens can be bought again, so the game never counts it as owned. Its bans are paid out when it is bought.

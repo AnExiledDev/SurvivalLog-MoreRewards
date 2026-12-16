@@ -9,8 +9,8 @@ namespace MoreRewards.Tests;
 
 public class InterestCapTests
 {
-    /// <summary>How long SettleDailySurvivalPoints is in game 1.1.20719, its setup and its chained piece together.</summary>
-    private const int SettleLength = 2992;
+    /// <summary>How long SettleDailySurvivalPoints is in game 1.2.24311.</summary>
+    private const int SettleLength = 3456;
 
     [Theory]
     [InlineData(1, 1)]

@@ -20,7 +20,7 @@ namespace MoreRewards;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.morerewards";
-    private const string Version = "0.12.4";
+    private const string Version = "0.12.5";
     private const long MaxLogBytes = 1024 * 1024;
     private const string RewardsFileName = "MoreRewards.Rewards.json";
 
@@ -48,8 +48,8 @@ public sealed class Plugin : BasePlugin
             "每天结算时生存点回息的上限。设为 0 保持游戏原本的上限 10，设为 1 到 100 则以该数作为新的上限。回息为持有生存点乘以 InterestRate 的比例，向下取整，只要持有生存点就至少 1 点。",
             new AcceptableValueRange<int>(0, InterestCap.MostCap), "ModManager.ShowWhen=General.Enabled", WorldRule.Tag));
         var extraRewards = Config.Bind("Rewards", "ExtraRewards", false, new ConfigDescription(
-            "Adds 39 new rewards to the end-of-day cards: higher levels of the game's rewards, airdrops, more cards, more locks, free refreshes, free bans, more interest, supply crates with glass in them and lottery tickets. It also lets 11 rewards the game never offers show up on the cards: Scavenger Drone and the drone part blueprints. You can change or turn off each one in the Rewards tab. Applies at once.\n" +
-            "在每天结束时的生存规划中加入 39 个新奖励：游戏奖励的更高等级、物资空投、更多卡片、更多锁定、免费刷新、免费禁用、更高回息、含玻璃的补给箱和彩票。另外让游戏从不提供的 11 个奖励也能出现：拾荒无人机和无人机零件图纸。可以在奖励页逐个修改或关闭。立即生效。",
+            "Adds 38 new rewards to the end-of-day cards: higher levels of the game's rewards, airdrops, more cards, more locks, free refreshes, free bans, more interest, supply crates with glass in them and lottery tickets. It also lets 9 rewards the game never offers show up on the cards: the drone part blueprints. You can change or turn off each one in the Rewards tab. Applies at once.\n" +
+            "在每天结束时的生存规划中加入 38 个新奖励：游戏奖励的更高等级、物资空投、更多卡片、更多锁定、免费刷新、免费禁用、更高回息、含玻璃的补给箱和彩票。另外让游戏从不提供的 9 个奖励也能出现：无人机零件图纸。可以在奖励页逐个修改或关闭。立即生效。",
             null, "ModManager.ShowWhen=General.Enabled", WorldRule.Tag));
         var log = new ModLog(Log, "more-rewards.log") { MaxFileBytes = MaxLogBytes };
 

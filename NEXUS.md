@@ -1,10 +1,10 @@
 Name: More Rewards
-Summary: Choose from up to 20 rewards at the end of each day instead of 3, lock several, ban the ones you do not want, and change any reward or make your own on the Rewards tab. Turn on 39 extra rewards, set your own daily interest, and open an optional shop to buy any reward you can get. Every setting changes right on the rewards screen.
+Summary: Choose from up to 20 rewards at the end of each day instead of 3, lock several, ban the ones you do not want, and change any reward or make your own on the Rewards tab. Turn on 38 extra rewards, set your own daily interest, and open an optional shop to buy any reward you can get. Every setting changes right on the rewards screen.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
 
-At the end of each day, Survival Log offers 3 rewards you can buy with survival points, and a refresh for 2 points draws 3 new ones. More Rewards lets you raise that to any number up to 20, from the same reward pool the game draws from. You can also lock several, ban the ones you do not want, and open an optional shop. By default the refresh cost goes up with the number of rewards, or you can make it free or set any cost you like. And you can raise the interest your survival points earn each day, and the most it can pay, above the game's 5% and 10. On the Mod Manager's Rewards tab you can change any reward or build your own, and the ExtraRewards setting adds 39 more.
+At the end of each day, Survival Log offers 3 rewards you can buy with survival points, and a refresh for 2 points draws 3 new ones. More Rewards lets you raise that to any number up to 20, from the same reward pool the game draws from. You can also lock several, ban the ones you do not want, and open an optional shop. By default the refresh cost goes up with the number of rewards, or you can make it free or set any cost you like. And you can raise the interest your survival points earn each day, and the most it can pay, above the game's 5% and 10. On the Mod Manager's Rewards tab you can change any reward or build your own, and the ExtraRewards setting adds 38 more.
 
 Out of the box the mod changes nothing about the game's balance. You get the game's 3 rewards, its refresh cost and its interest. Set OptionCount for more rewards, and InterestRate and MaxInterest for more interest.
 
@@ -27,7 +27,7 @@ Out of the box the mod changes nothing about the game's balance. You get the gam
 [*][b]Your own rewards[/b]: the file [font=Courier New]BepInEx\config\MoreRewards.Rewards.json[/font] adds new end-of-day rewards or changes the game's. You can set a reward's cost, name and description, its levels, what each level gives, what it needs, which pools it comes from and how often, the first and last day it can show up, which runs and characters get it, and whether it can be bought again. A reward can also go in the biggest pool of every day, or take a card every day until you buy it. You can also change which pools each day draws from. The file explains each part and has an example to copy, written as a comment so it changes nothing.[/*]
 [*][b]Rewards tab[/b]: with the Mod Manager 0.7.0 or newer, More Rewards' page gets a Rewards tab that edits the rewards file for you. Change what any reward costs, how many levels it has, its numbers, its pools, its text and when it is offered, switch the file's rewards on or off, change each day's pools on the DAY DRAW view and try a test draw, or click NEW REWARD to build your own from the effects the game's rewards use and the mod's own, with any reward or item image. SAVE writes the file and the changes apply at once.[/*]
 [*][b]Wind rewards[/b]: with Wind Power 0.9.3 or newer installed, you get Wind Collection I, II and III. They work like the game's Sunlight Collection. Each one makes wind turbines produce 15% more power, they cost 10, 16 and 24 survival points, and they show up once you can build a wind turbine. Change them on the Rewards tab if you like.[/*]
-[*][b]Extra rewards[/b] (off by default): turn on ExtraRewards for 39 more end-of-day rewards. Some are higher levels of the game's rewards, such as Day Planner II and III or Sunlight Collection IV. Others are airdrops, Second Wind (30 Life), Winter Kit, Night Owl and Siege Prep, and a free airdrop on days 30, 60 and 100. Seven do things the game's rewards can't: Investor I to III raise the interest rate and limit, Wider Net I to III add a card each, Pin Board adds a lock, Second Opinion makes the first refresh each day free, Ban Tokens gives 3 free bans, Supply Crate gives Tempered Glass and other parts right away, and Lottery Ticket pays 0 to 15 survival points. It also lets Scavenger Drone I and II and the drone part blueprints show up, which the game has but never offers. Change or turn off any of them on the Rewards tab.[/*]
+[*][b]Extra rewards[/b] (off by default): turn on ExtraRewards for 38 more end-of-day rewards. Some are higher levels of the game's rewards, such as Day Planner II and III or Sunlight Collection IV. Others are airdrops, Second Wind (30 Life), Winter Kit, Night Owl and Siege Prep, and a free airdrop on days 30, 60 and 100. Seven do things the game's rewards can't: Investor I to III raise the interest rate and limit, Wider Net I to III add a card each, Pin Board adds a lock, Second Opinion makes the first refresh each day free, Ban Tokens gives 3 free bans, Supply Crate gives Tempered Glass and other parts right away, and Lottery Ticket pays 0 to 15 survival points. It also lets the drone part blueprints show up, which the game has but never offers. Change or turn off any of them on the Rewards tab.[/*]
 [*][b]Nothing changes until you set it[/b]: with the default settings you get the game's 3 rewards, its refresh cost and its interest.[/*]
 [/list]
 There are no new keys. The new buttons are Ban on each card, and Shop, Bans and Settings in the footer. Settings is always there, and each of the others has a setting that turns it on or off. More Rewards does not edit game files. Extra locks, bans and shop purchases are saved with the run. Your save keeps the game's interest rate. You can remove the mod at any time.
@@ -52,7 +52,7 @@ Works in English and Chinese.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.1.21671. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24311. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url] (BepInEx 6.0.0-be.788, IL2CPP). Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.30.1 or newer. More Rewards does not load without it. It applies settings changed on the Mod Manager's Mods screen without restarting the game, lets each world keep its own settings, and its UI size setting sizes the shop, the ban list and the settings.[/*]
 [*]Optional: Wind Power 0.9.3 or newer, for the wind rewards.[/*]
@@ -81,7 +81,7 @@ Edit [font=Courier New]BepInEx\config\com.dev.survivallog.morerewards.cfg[/font]
 [*][b]MaxInterest[/b] (default 0): the most interest your survival points earn in a day. 0 keeps the game's limit of 10, and 1 to 100 sets a new limit.[/*]
 [*][b]MaxLocked[/b] (default 1): how many rewards you can lock at once.[/*]
 [*][b]BanButton[/b] and [b]Labels[/b] (default true): the Ban button and the labels on the cards. [b]BanCost[/b] (default 2) is what a ban costs, and [b]BanWholeLine[/b] (default false) bans every level of a reward. [b]UnbanRefund[/b] (default 50) is the percent of the cost you get back when you remove a ban.[/*]
-[*][b]ExtraRewards[/b] (default false): true adds 39 new rewards to the cards, and lets 11 the game never offers show up.[/*]
+[*][b]ExtraRewards[/b] (default false): true adds 38 new rewards to the cards, and lets 9 the game never offers show up.[/*]
 [*][b]NoRepeatOnRefresh[/b] (default false): true makes a refresh show only rewards you have not seen yet that day.[/*]
 [*][b]ShopEnabled[/b] (default false) turns the shop on. [b]ShopMarkup[/b] (25), [b]ShopIncrease[/b] (15), [b]ShopReset[/b] (Day), [b]ShopPerDay[/b] (2), [b]ShopUnavailable[/b] (Grey) and [b]ShopLocked[/b] (true) set its prices and rules.[/*]
 [*][b]Enabled[/b] (default true): false turns the whole mod off at once, and takes its buttons off the rewards screen.[/*]
@@ -97,7 +97,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-MoreRewar
 [line]
 [size=5]简体中文[/size]
 
-每天结束时，Survival Log 会提供 3 张可以用生存点购买的规划卡，花 2 点刷新可以换 3 张新的。More Rewards 让你把数量提高到最多 20 张，全部来自游戏本身抽卡的卡池，还能锁定多张、禁用不想要的卡，并可开启商店。默认情况下刷新花费会随规划卡数量上涨，你也可以让刷新免费，或者自定任意花费。你还可以把生存点的每日回息比例和上限提高到游戏原本的 5% 和 10 以上。在 Mod Manager 的「奖励」页可以修改任何规划卡，或自己做新的。开启 ExtraRewards 设置还能多出 39 张。
+每天结束时，Survival Log 会提供 3 张可以用生存点购买的规划卡，花 2 点刷新可以换 3 张新的。More Rewards 让你把数量提高到最多 20 张，全部来自游戏本身抽卡的卡池，还能锁定多张、禁用不想要的卡，并可开启商店。默认情况下刷新花费会随规划卡数量上涨，你也可以让刷新免费，或者自定任意花费。你还可以把生存点的每日回息比例和上限提高到游戏原本的 5% 和 10 以上。在 Mod Manager 的「奖励」页可以修改任何规划卡，或自己做新的。开启 ExtraRewards 设置还能多出 38 张。
 
 默认设置下，本模组不改变游戏的任何平衡：仍是游戏原本的 3 张规划卡、刷新花费和回息。设置 OptionCount 可以获得更多规划卡，设置 InterestRate 和 MaxInterest 可以获得更多回息。
 
@@ -120,7 +120,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-MoreRewar
 [*][b]自定义规划卡[/b]：[font=Courier New]BepInEx\config\MoreRewards.Rewards.json[/font] 可以新增每天结束时的规划卡，或修改游戏原有的卡。花费、名称、说明、前置条件、出现在哪些卡池和出现的概率，以及卡的效果都可以设置。还可以设置等级和每一级的效果、从第几天到第几天出现、哪些模式和角色能拿到，以及能否重复购买。规划卡还可以加入每天最大的卡池，或在你买下之前每天都占一张卡。每天从哪些卡池抽取也可以改。文件里有每一项的说明，还有一个可以照抄的示例，它写成注释，不会改动任何东西。[/*]
 [*][b]奖励页[/b]：装了 Mod Manager 0.7.0 或更新版本后，More Rewards 的页面会多出「奖励」页，替你编辑奖励文件。可以修改任意规划卡的消耗、等级数、数值、卡池、文字和出现条件，开关文件中的规划卡，在「每日抽取」中修改每天的卡池并试抽，也可以点击「新建奖励」，用游戏规划卡中已有的效果和模组自己的效果做出你自己的规划卡，并可选用任意规划卡或物品的图标。点击「保存」写入文件，改动立即生效。[/*]
 [*][b]风力规划卡[/b]：装有 Wind Power 0.9.3 或更新版本时，可以获得「风力收集」Lv1、Lv2、Lv3。它们与游戏的「阳光收集」相同：每张让风力发电机产电 +15%，花费 10、16、24 点生存点，能建造风力发电机后才会出现。也可以在「奖励」页修改它们。[/*]
-[*][b]额外规划卡[/b]（默认关闭）：开启 ExtraRewards 后，每天结束时多出 39 张规划卡。有些是游戏规划卡的更高等级，例如「日结计划」Lv2、Lv3 和「阳光收集」Lv4。还有物资空投、「重振精神」（恢复30点生命值）、「过冬套装」、「夜猫子」、「备战守城」，以及第 30、60、100 天的免费空投。其中 7 种是游戏规划卡做不到的：「投资人」Lv1 到 Lv3 提高回息比例和上限，「广撒网」Lv1 到 Lv3 每级多一张卡，「图钉板」多一个锁定，「再看一眼」让每天第一次刷新免费，「禁用券」给 3 次免费禁用，「补给箱」立即给钢化玻璃等零件，「彩票」随机给 0 到 15 点生存点。另外，游戏里有但从不提供的「拾荒无人机」Lv1、Lv2 和无人机零件图纸也能出现。可以在「奖励」页逐个修改或关闭。[/*]
+[*][b]额外规划卡[/b]（默认关闭）：开启 ExtraRewards 后，每天结束时多出 38 张规划卡。有些是游戏规划卡的更高等级，例如「日结计划」Lv2、Lv3 和「阳光收集」Lv4。还有物资空投、「重振精神」（恢复30点生命值）、「过冬套装」、「夜猫子」、「备战守城」，以及第 30、60、100 天的免费空投。其中 7 种是游戏规划卡做不到的：「投资人」Lv1 到 Lv3 提高回息比例和上限，「广撒网」Lv1 到 Lv3 每级多一张卡，「图钉板」多一个锁定，「再看一眼」让每天第一次刷新免费，「禁用券」给 3 次免费禁用，「补给箱」立即给钢化玻璃等零件，「彩票」随机给 0 到 15 点生存点。另外，游戏里有但从不提供的无人机零件图纸也能出现。可以在「奖励」页逐个修改或关闭。[/*]
 [*][b]不改设置就保持原样[/b]：默认设置下，仍是游戏原本的 3 张规划卡、刷新花费和回息。[/*]
 [/list]
 没有新增按键。新增的按钮是每张卡上的「禁用」，以及底栏的「商店」、「禁用列表」和「设置」。「设置」始终显示，其他按钮由对应设置开关。More Rewards 不会修改游戏文件。额外的锁定、禁用和商店购买记录随本局存档保存。存档里保存的仍是游戏原本的回息比例。随时可以移除本模组。
@@ -144,7 +144,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-MoreRewar
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.1.21671。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24311。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]（BepInEx 6.0.0-be.788，IL2CPP），请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.30.1 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效，让每个存档可以有自己的设置，它的界面大小设置还能调整商店、禁用列表和设置窗口的大小。[/*]
 [*]可选：Wind Power 0.9.3 或更新版本，用于风力规划卡。[/*]
@@ -173,7 +173,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-MoreRewar
 [*][b]MaxInterest[/b]（默认 0）：生存点每天最多能得到的回息。0 保持游戏原本的上限 10，1 到 100 设定新的上限。[/*]
 [*][b]MaxLocked[/b]（默认 1）：可同时锁定的卡数。[/*]
 [*][b]BanButton[/b]、[b]Labels[/b]（默认 true）：「禁用」按钮和卡上的标签。[b]BanCost[/b]（默认 2）是禁用的花费，[b]BanWholeLine[/b]（默认 false）会禁用同一系列的所有等级。[b]UnbanRefund[/b]（默认 50）是解除禁用时退还花费的百分比。[/*]
-[*][b]ExtraRewards[/b]（默认 false）：设为 true 时加入 39 张新规划卡，并让游戏从不提供的 11 张也能出现。[/*]
+[*][b]ExtraRewards[/b]（默认 false）：设为 true 时加入 38 张新规划卡，并让游戏从不提供的 9 张也能出现。[/*]
 [*][b]NoRepeatOnRefresh[/b]（默认 false）：设为 true 时，刷新只给出当天还没出现过的卡。[/*]
 [*][b]ShopEnabled[/b]（默认 false）开启商店。[b]ShopMarkup[/b]（25）、[b]ShopIncrease[/b]（15）、[b]ShopReset[/b]（Day）、[b]ShopPerDay[/b]（2）、[b]ShopUnavailable[/b]（Grey）和 [b]ShopLocked[/b]（true）设置价格和规则。[/*]
 [*][b]Enabled[/b]（默认 true）：设为 false 则立即关闭整个模组，奖励界面上也不再显示它的按钮。[/*]

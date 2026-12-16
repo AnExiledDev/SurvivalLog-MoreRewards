@@ -1,5 +1,8 @@
-// The extra rewards, added while ExtraRewards is on: 39 new rewards, plus 11 rewards the game has but
-// never offers (Scavenger Drone I and II and the drone part blueprints), now in its pools.
+// The extra rewards, added while ExtraRewards is on: 38 new rewards, plus 11 rewards the game has but
+// never offers (Scavenger Drone I and II and the drone part blueprints), now in its pools. Since 1.2.24311 the game
+// switches Scavenger Drone I and II off (Available 0), so it never draws them from a pool; their buff still works.
+// A reward the game retires is kept here with "enabled": false, so a save that bought it still loads it, but it is
+// never offered and gives nothing: Endurance Drone III, since 1.2.24311 turned Endurance Drone into Cargo Hold Expansion.
 // New rewards use IDs 39010 to 39099 and copy the look of the game reward named in "copyFrom". Higher levels of game
 // rewards need the level below and add the same amount again, so the totals match the game's levels.
 // The milestone airdrops are offered once, on days 30, 60 and 100, for free.
@@ -380,32 +383,17 @@
     },
     {
       "id": 39023,
+      "enabled": false,
       "copyFrom": 31302,
       "name": {
         "en": "Endurance Drone III",
         "zh": "续航无人机 Lv3"
       },
       "description": {
-        "en": "The drone can trade 1 more time a day. In total: +3.",
-        "zh": "无人机每日可交易次数再 +1（累计+3）"
+        "en": "The game replaced Endurance Drone with Cargo Hold Expansion, so this reward does nothing now.",
+        "zh": "游戏已把续航无人机换成货舱扩容，这张卡现在没有效果"
       },
-      "cost": 36,
-      "needs": [
-        31302
-      ],
-      "fromDay": 60,
-      "gives": [
-        {
-          "effect": "game:AE_StrangerTradeDroneExtraTrip",
-          "fields": {
-            "FloatValue0": 1
-          }
-        }
-      ],
-      "pools": {
-        "9107": 1,
-        "9108": 1
-      }
+      "cost": 36
     },
     {
       "id": 39024,

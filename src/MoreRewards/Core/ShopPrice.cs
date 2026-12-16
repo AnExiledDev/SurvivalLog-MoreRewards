@@ -20,14 +20,6 @@ public static class ShopPrice
     /// <summary>How far the shop's prices are above the card prices, in percent, after <paramref name="buys"/> buys.</summary>
     public static int Rise(ScreenSettings settings, int buys) => settings.ShopMarkup + settings.ShopIncrease * Math.Max(0, buys);
 
-    /// <summary>The game's price for the card: the cost, less the discount the player has earned, rounded.</summary>
-    public static int CardCost(int cost, float discountRatio)
-    {
-        if (discountRatio <= 0f) return cost;
-
-        return Math.Max(0, (int)((1f - discountRatio) * cost + 0.5f));
-    }
-
     /// <summary>
     /// Whether the game's buy went through. The game turns a buy down only when the player is dead, the reward has no
     /// row, or the points are short, so a buy that cost points went through, and so did a free one while the player

@@ -110,7 +110,7 @@ internal sealed class RewardCatalog
             if (why == null || !settings.ShopHidesUnavailable)
             {
                 var isEarly = why == null && facts.MissingNeeds.Count > 0;
-                var cardCost = ShopPrice.CardCost(row.LvUpCost, discount);
+                var cardCost = PlanCostRule.CalcDailyPlanCost(row.LvUpCost, discount);
 
                 json.Add(new ShopRow(row.Id, row.Name, row.Desc, row.Icon, cardCost, ShopPrice.Of(cardCost, settings, tally.Buys, isEarly), why, row.Life, row.Category, isEarly));
             }
@@ -127,7 +127,7 @@ internal sealed class RewardCatalog
         var facts = Facts(row, planning, book, ConfigManager.GetCurrentPlayerSelectId());
         var why = Blocker.Why(facts, day, language, settings.ShopLocked);
 
-        return (why, ShopPrice.CardCost(row.LvUpCost, LeadingRole.GetSettlementBuyDiscountRatio()), why == null && facts.MissingNeeds.Count > 0);
+        return (why, PlanCostRule.CalcDailyPlanCost(row.LvUpCost, LeadingRole.GetSettlementBuyDiscountRatio()), why == null && facts.MissingNeeds.Count > 0);
     }
 
     public IReadOnlyDictionary<int, RewardLife> Lives(IEnumerable<int> ids)

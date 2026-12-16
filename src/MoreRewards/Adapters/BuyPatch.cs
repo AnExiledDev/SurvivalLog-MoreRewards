@@ -62,7 +62,7 @@ internal static class BuyPatch
             if (!LiveScreen.IsOn || __instance == null || !__state.IsRead) return;
 
             var row = GameSingleton.Existing<ConfigManager>()?.Get_Config_Talent(talentId);
-            var cost = ShopPrice.CardCost(row?.LvUpCost ?? 1, LeadingRole.GetSettlementBuyDiscountRatio());
+            var cost = PlanCostRule.CalcDailyPlanCost(row?.LvUpCost ?? 1, LeadingRole.GetSettlementBuyDiscountRatio());
             var isBought = row != null && ShopPrice.IsBought(__state.Points, __instance.GetSurvivalPoint(), __state.Owned, OwnedCount(), cost, RunGame.Role() is { IsDead: false });
 
             if (!isBought) return;
@@ -139,7 +139,7 @@ internal static class BuyPatch
     {
         for (var k = 0; k < count; k++)
         {
-            if (!bag.TryAddItemToBag(owner, item, 1, hour, timeLeft, 0, 1f, null, 0, null, null, 0, 0, false, false, false, false, 0)) return k;
+            if (!bag.TryAddItemToBag(owner, item, 1, hour, timeLeft, 0, 1f, null, 0, null, null, 0, 0, false, false, false, false, 0, 0, false)) return k;
         }
 
         return count;
