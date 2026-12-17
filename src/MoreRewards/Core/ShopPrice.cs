@@ -22,11 +22,13 @@ public static class ShopPrice
 
     /// <summary>
     /// Whether the game's buy went through. The game turns a buy down only when the player is dead, the reward has no
-    /// row, or the points are short, so a buy that cost points went through, and so did a free one while the player
-    /// lives. A free reward that can be bought again moves neither the points nor the owned list.
+    /// row, the row is blocked in this build of the game, or the points are short, so a buy that cost points went
+    /// through, and so did a free one while the player lives and the game sells it. A free reward that can be bought
+    /// again moves neither the points nor the owned list.
     /// </summary>
-    public static bool IsBought(int pointsBefore, int pointsAfter, int ownedBefore, int ownedAfter, int cardCost, bool isAlive) =>
-        pointsAfter < pointsBefore || ownedAfter > ownedBefore || (cardCost <= 0 && isAlive);
+    /// <param name="isBlocked">The reward has no row, or GameKey.IsRowBlockedInDemoTwo blocks its DemoTwoMode.</param>
+    public static bool IsBought(int pointsBefore, int pointsAfter, int ownedBefore, int ownedAfter, int cardCost, bool isAlive, bool isBlocked) =>
+        pointsAfter < pointsBefore || ownedAfter > ownedBefore || (cardCost <= 0 && isAlive && !isBlocked);
 
     /// <summary>Buys left today, or null when there is no daily limit.</summary>
     public static int? LeftToday(ScreenSettings settings, ShopTally tally) =>

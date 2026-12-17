@@ -274,7 +274,7 @@ internal sealed class RewardCatalog
     private static string CharacterName(int id) =>
         Configs()?._Config_PlayerSelect_Dict is { } table && table.TryGetValue(id, out var character) && character != null ? Text(character.Name) : id.ToString();
 
-    private static Config_Talent? Talent(int id) =>
+    internal static Config_Talent? Talent(int id) =>
         Configs()?._Config_Talent_Dict is { } table && table.TryGetValue(id, out var talent) ? talent : null;
 
     private static List<int> Ids(Il2CppSystem.Collections.Generic.List<int>? ids)

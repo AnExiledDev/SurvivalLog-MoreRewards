@@ -408,7 +408,7 @@ internal sealed class RewardActions
 
         results.OnBuySurvivalPlan(id);
 
-        if (ShopPrice.IsBought(before, results.GetSurvivalPoint(), ownedBefore, BuyPatch.OwnedCount(), check.CardCost, RunGame.Role() is { IsDead: false }))
+        if (ShopPrice.IsBought(before, results.GetSurvivalPoint(), ownedBefore, BuyPatch.OwnedCount(), check.CardCost, RunGame.Role() is { IsDead: false }, BuyPatch.IsBlocked(RewardCatalog.Talent(id))))
         {
             book.RecordShopBuy(day, settings.ShopReset);
             _log($"shop: bought reward {id} for {price} survival points");

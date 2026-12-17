@@ -17,8 +17,9 @@ internal static class CompanionBuffs
     private const string Consequence = "a reward that gives more than one thing gives only its first";
 
     private static readonly Dictionary<int, IReadOnlyList<int>> Riders = new();
+    private static readonly LateHook AddHook = new();
+    private static readonly LateHook RemoveHook = new();
     private static PatchKit? _hooks;
-    private static bool _isHooked;
 
     /// <summary>The buff hooks go in the first time a reward has companions, since adding a buff is a busy call.</summary>
     public static void Apply(PatchKit hooks) => _hooks = hooks;
@@ -30,17 +31,35 @@ internal static class CompanionBuffs
 
         foreach (var companion in companions) Riders[companion.LevelBuff] = companion.Buffs;
 
-        if (Riders.Count > 0 && !_isHooked && _hooks is { } hooks) Hook(hooks);
+        if (Riders.Count > 0 && !RemoveHook.IsIn && _hooks is { } hooks) Hook(hooks);
     }
 
-    /// <summary>Taking the extra buffs away is hooked only once giving them is.</summary>
+    /// <summary>
+    /// Taking the extra buffs away is hooked only once giving them is. A hook that failed is tried again the next time
+    /// the rewards files are written, and only its first failure is logged.
+    /// </summary>
     private static void Hook(PatchKit hooks)
     {
-        _isHooked = true;
+        if (!AddHook.Try(isLogged => Place(hooks, nameof(BuffComponent.AddBuff), new[] { typeof(long), typeof(int) }, nameof(AfterAdd), isLogged))) return;
 
-        if (!hooks.Patch(typeof(CompanionBuffs), typeof(BuffComponent), nameof(BuffComponent.AddBuff), new[] { typeof(long), typeof(int) }, postfix: nameof(AfterAdd), consequence: Consequence)) return;
+        RemoveHook.Try(isLogged => Place(hooks, nameof(BuffComponent.RemoveBuff), new[] { typeof(int) }, nameof(AfterRemove), isLogged));
+    }
 
-        hooks.Patch(typeof(CompanionBuffs), typeof(BuffComponent), nameof(BuffComponent.RemoveBuff), new[] { typeof(int) }, postfix: nameof(AfterRemove), consequence: Consequence);
+    private static bool Place(PatchKit hooks, string method, Type[] parameters, string postfix, bool isLogged)
+    {
+        if (isLogged) return hooks.Patch(typeof(CompanionBuffs), typeof(BuffComponent), method, parameters, postfix: postfix, consequence: Consequence);
+
+        try
+        {
+            hooks.PatchOrThrow(typeof(CompanionBuffs), typeof(BuffComponent), method, parameters, postfix: postfix);
+
+            return true;
+        }
+        catch (Exception)
+        {
+            // Already logged the first time this hook failed.
+            return false;
+        }
     }
 
     /// <summary>Never throws into the game. A companion is never a reward's buff, so adding one does not cascade.</summary>

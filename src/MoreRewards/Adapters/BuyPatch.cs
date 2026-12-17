@@ -63,7 +63,7 @@ internal static class BuyPatch
 
             var row = GameSingleton.Existing<ConfigManager>()?.Get_Config_Talent(talentId);
             var cost = PlanCostRule.CalcDailyPlanCost(row?.LvUpCost ?? 1, LeadingRole.GetSettlementBuyDiscountRatio());
-            var isBought = row != null && ShopPrice.IsBought(__state.Points, __instance.GetSurvivalPoint(), __state.Owned, OwnedCount(), cost, RunGame.Role() is { IsDead: false });
+            var isBought = row != null && ShopPrice.IsBought(__state.Points, __instance.GetSurvivalPoint(), __state.Owned, OwnedCount(), cost, RunGame.Role() is { IsDead: false }, IsBlocked(row));
 
             if (!isBought) return;
 
@@ -83,6 +83,9 @@ internal static class BuyPatch
             _hooks?.Fail(Doing, ex);
         }
     }
+
+    /// <summary>Whether the game's buy turns the reward down for its row, the way OnBuySurvivalPlan checks it.</summary>
+    internal static bool IsBlocked(Config_Talent? row) => row == null || GameKey.IsRowBlockedInDemoTwo(row.DemoTwoMode);
 
     internal static int OwnedCount() => RunGame.Planning()?._SaveCache_k__BackingField?.Count ?? 0;
 

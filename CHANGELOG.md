@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.7
+
+- Fixed: a free reward the game refuses to sell could still pay out its lottery ticket or supply crate.
+- Made for Survival Log 1.2.24330.
+
 ## 0.12.6
 
 - The extra rewards, the drone part blueprints and Wind Collection show up in the end-of-day rewards again. Survival Log 1.2 changed how the day's rewards are drawn, so the mod now adds them to every day's draw, starting on the same day as before.
