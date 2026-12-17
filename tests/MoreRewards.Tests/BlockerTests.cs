@@ -51,6 +51,14 @@ public class BlockerTests
         Assert.NotNull(Blocker.Why(facts, 5, Language.English, allowsEarly: false));
     }
 
+    // A reward the save keeps out (a winter save and an autumn-only card) reads as blocked by the game mode, so an
+    // early buy can't get round it.
+    [Fact]
+    public void Early_buys_never_get_round_a_reward_the_game_mode_keeps_out()
+    {
+        Assert.Equal("Not in this game mode", Blocker.Why(Facts(isModeBlocked: true, missing: new[] { "X" }, isValid: false), 5, Language.English, allowsEarly: true));
+    }
+
     [Fact]
     public void Early_buys_never_get_round_the_day_or_the_character()
     {

@@ -12,7 +12,7 @@
 //   "needs"        the rewards you must own first, such as [31271]
 //   "furniture"    furniture IDs; it is only offered once you can build one of them
 //   "pools"        { "pool ID": weight }: the pools it is drawn from, and how likely next to the others there
-//                  (the game uses 1, or 3 for its start-of-run pools 1020, 1021 and 1022)
+//                  (the game uses 1 in most pools, and 2 or 4 for some rewards in its pools 9201 to 9204)
 //   "fields"       any Config_Talent field, such as { "WebIcon": "../../Res/Furniture/UI_Item_Icon_Furnit_M_900300101.png" }.
 //                  These apply to every level. "IsReget": true lets it be offered and bought again after you own it,
 //                  "EndlessMode": 6 offers it in Endless Mode only (0 is any run), and "PlayerSelectId": [1, 2] gives it
@@ -40,7 +40,7 @@
 // named as the game's tables name them (ConfigName, IntValue0, FloatValue0, EffectConfigId...).
 // The "buffs" and "effects" lists at the bottom always apply.
 //
-// "days" changes which pools a day draws its rewards from: [ { "day": 57, "pools": [ { "pool": 1020, "amount": 2 }, ... ] } ].
+// "days" changes which pools a day draws its rewards from: [ { "day": 57, "pools": [ { "pool": 9231, "amount": 2 }, ... ] } ].
 // The game goes down the list in order and draws "amount" rewards from each pool, never the same one twice, then keeps
 // the first 3, so a pool lower down only comes up when the ones above come up short. With "OptionCount" above 3, the mod
 // draws the other cards from the same pools: a pool with "amount" 2 gives twice as many of them as a pool with 1. More
@@ -58,7 +58,7 @@
 //      "name": { "en": "Small Solar Boost", "zh": "小型太阳能增益" },
 //      "description": { "en": "Increases solar panel power generation efficiency by 10%.", "zh": "太阳能板产电效率 +10%" },
 //      "cost": 5,
-//      "pools": { "1013": 1 },
+//      "pools": { "9231": 1 },
 //      "gives": [{ "effect": "game:AE_PowerSolarEfficiency", "fields": { "FloatValue0": 0.1 } }]
 //    }
 {

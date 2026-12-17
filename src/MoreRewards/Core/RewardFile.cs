@@ -303,7 +303,7 @@ public sealed record RewardFile(IReadOnlyList<RewardEntry> Rewards, IReadOnlyLis
         return levels;
     }
 
-    /// <summary>{ "1013": 1, "1020": 3 }: each pool's ID, and the reward's weight in it.</summary>
+    /// <summary>{ "9231": 1, "9203": 4 }: each pool's ID, and the reward's weight in it.</summary>
     private static IReadOnlyList<PoolEntry> ReadPools(JsonElement entry)
     {
         if (!entry.TryGetProperty("pools", out var pools)) return Array.Empty<PoolEntry>();

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.6
+
+- The extra rewards, the drone part blueprints and Wind Collection show up in the end-of-day rewards again. Survival Log 1.2 changed how the day's rewards are drawn, so the mod now adds them to every day's draw, starting on the same day as before.
+- Morale to Gold II now costs 60, since the game doubled the cost of Morale to Gold.
+- Careful Budgeting III now takes off another 5%, the same as Careful Budgeting II does now. A run that already has it gets the new number.
+- In a Winter save the shop no longer sells the rewards only Autumn saves get, or the rewards that need them, and the other way round.
+- Made for Survival Log 1.2.24330.
+
 ## 0.12.5
 
 - Made for Survival Log 1.2.24311.

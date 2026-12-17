@@ -1,6 +1,7 @@
-// The wind rewards, built like the game's Sunlight Collection I, II and III (31271, 31272, 31273):
-// the same costs, pools and weights, offered once a wind turbine can be built, each level +15%. From level 2 on the
-// card also says what all the levels so far give together.
+// The wind rewards, built like the game's Sunlight Collection I, II and III (31271, 31272, 31273): the same costs,
+// offered once a wind turbine can be built, each level +15%. Sunlight Collection sits in the biggest pool of every day at
+// weight 1, so the wind levels go there too ("anyDay"). From level 2 on the card also says what all the levels so far
+// give together.
 // An entry in the player's rewards file with ID 39001, 39002 or 39003 replaces this one.
 {
   "rewards": [
@@ -15,20 +16,18 @@
         "Icon": "Assets/RuntimeAssets/Texture/Furniture/UI_Item_Icon_Furnit_M_900300101"
       },
       "gives": [{ "effect": "mr:wind-power", "fields": { "FloatValue0": 0.15 } }],
+      "anyDay": 1,
       "levels": [
         {
-          "cost": 10,
-          "pools": { "1013": 1, "1020": 3, "9105": 1, "9106": 1, "9107": 1, "9108": 1, "9110": 1, "9111": 1, "9112": 1, "9130": 1, "9131": 1, "9132": 1, "9133": 1 }
+          "cost": 10
         },
         {
           "cost": 16,
-          "description": { "en": "Increases wind turbine power generation by 15%. In total: +30%.", "zh": "风力发电机产电 +15%（累计+30%）" },
-          "pools": { "1013": 1, "1021": 3, "9105": 1, "9106": 1, "9107": 1, "9108": 1, "9111": 1, "9112": 1, "9130": 1, "9131": 1, "9132": 1, "9133": 1 }
+          "description": { "en": "Increases wind turbine power generation by 15%. In total: +30%.", "zh": "风力发电机产电 +15%（累计+30%）" }
         },
         {
           "cost": 24,
-          "description": { "en": "Increases wind turbine power generation by 15%. In total: +45%.", "zh": "风力发电机产电 +15%（累计+45%）" },
-          "pools": { "1013": 1, "1022": 3, "9107": 1, "9108": 1, "9112": 1, "9132": 1, "9133": 1 }
+          "description": { "en": "Increases wind turbine power generation by 15%. In total: +45%.", "zh": "风力发电机产电 +15%（累计+45%）" }
         }
       ]
     }

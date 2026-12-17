@@ -13,7 +13,7 @@ public enum Language
 /// SurvivalPlanningComponent.IsValidTalentId.
 /// </summary>
 /// <param name="IsAvailable">Config_Talent.Available: the game has the reward switched on.</param>
-/// <param name="IsModeBlocked">The reward's DemoTwoMode or EndlessMode keeps it out of this kind of run.</param>
+/// <param name="IsModeBlocked">The reward's DemoTwoMode or EndlessMode keeps it out of this kind of run, or the save keeps it (or a reward it needs) out (<see cref="SaveBlock"/>).</param>
 /// <param name="OnlyFor">The characters it is for, by name, when it is not for the one being played; empty otherwise.</param>
 /// <param name="MissingNeeds">The rewards it needs first that the player does not have, by name.</param>
 /// <param name="FromDay">The first day it can be offered, 0 for any day.</param>

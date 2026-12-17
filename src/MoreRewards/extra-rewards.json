@@ -1,6 +1,8 @@
-// The extra rewards, added while ExtraRewards is on: 38 new rewards, plus 11 rewards the game has but
-// never offers (Scavenger Drone I and II and the drone part blueprints), now in its pools. Since 1.2.24311 the game
-// switches Scavenger Drone I and II off (Available 0), so it never draws them from a pool; their buff still works.
+// The extra rewards, added while ExtraRewards is on: 38 new rewards, plus the 9 drone part blueprints, which the game
+// has but never offers. Each goes in the biggest pool of every day ("anyDay"), so a game update that moves the pools
+// around, as 1.2.24311 did, takes them along. The new ones wait for their day in "fromDay": 20 for most, 24 for some,
+// 60 for the fourth levels, as before 1.2. The blueprints wait for day 24 and for the part they build on, and the last
+// one keeps the game's day 60.
 // A reward the game retires is kept here with "enabled": false, so a save that bought it still loads it, but it is
 // never offered and gives nothing: Endurance Drone III, since 1.2.24311 turned Endurance Drone into Cargo Hold Expansion.
 // New rewards use IDs 39010 to 39099 and copy the look of the game reward named in "copyFrom". Higher levels of game
@@ -23,12 +25,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      },
+      "fromDay": 20,
+      "anyDay": 1,
       "levels": [
         {
           "cost": 14,
@@ -77,12 +75,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39013,
@@ -107,12 +101,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39014,
@@ -125,7 +115,7 @@
         "en": "Morale turns into Survival Points faster at the end of each day (4:1 to 3:1).",
         "zh": "每日结算时，心态转化生存点效率再提升（由 4:1 变为 3:1）"
       },
-      "cost": 30,
+      "cost": 60,
       "needs": [
         30821
       ],
@@ -137,12 +127,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39015,
@@ -167,11 +153,8 @@
           }
         }
       ],
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 24,
+      "anyDay": 1
     },
     {
       "id": 39016,
@@ -199,12 +182,7 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "anyDay": 1
     },
     {
       "id": 39017,
@@ -214,8 +192,8 @@
         "zh": "精打细算 Lv3"
       },
       "description": {
-        "en": "Rewards at the end of each day cost another 10% less.",
-        "zh": "结算时购买奖励选项再减10%"
+        "en": "Rewards at the end of each day cost another 5% less.",
+        "zh": "结算时购买奖励选项再减5%"
       },
       "cost": 30,
       "needs": [
@@ -225,16 +203,12 @@
         {
           "effect": "game:SettlementDiscount",
           "fields": {
-            "FloatValue0": 0.1
+            "FloatValue0": 0.05
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39018,
@@ -260,10 +234,7 @@
           }
         }
       ],
-      "pools": {
-        "9107": 1,
-        "9108": 1
-      }
+      "anyDay": 1
     },
     {
       "id": 39019,
@@ -289,10 +260,7 @@
           }
         }
       ],
-      "pools": {
-        "9107": 1,
-        "9108": 1
-      }
+      "anyDay": 1
     },
     {
       "id": 39020,
@@ -318,10 +286,7 @@
           }
         }
       ],
-      "pools": {
-        "9107": 1,
-        "9108": 1
-      }
+      "anyDay": 1
     },
     {
       "id": 39021,
@@ -347,10 +312,7 @@
           }
         }
       ],
-      "pools": {
-        "9107": 1,
-        "9108": 1
-      }
+      "anyDay": 1
     },
     {
       "id": 39022,
@@ -376,10 +338,7 @@
           }
         }
       ],
-      "pools": {
-        "9107": 1,
-        "9108": 1
-      }
+      "anyDay": 1
     },
     {
       "id": 39023,
@@ -418,11 +377,8 @@
           }
         }
       ],
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 24,
+      "anyDay": 1
     },
     {
       "id": 39025,
@@ -447,11 +403,8 @@
           }
         }
       ],
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 24,
+      "anyDay": 1
     },
     {
       "id": 39026,
@@ -476,11 +429,8 @@
           }
         }
       ],
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 24,
+      "anyDay": 1
     },
     {
       "id": 39027,
@@ -506,12 +456,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39028,
@@ -537,12 +483,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39029,
@@ -582,12 +524,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39030,
@@ -612,12 +550,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39031,
@@ -651,12 +585,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39032,
@@ -690,11 +620,8 @@
           }
         }
       ],
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 24,
+      "anyDay": 1
     },
     {
       "id": 39033,
@@ -728,12 +655,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39034,
@@ -767,13 +690,8 @@
           }
         }
       ],
-      "pools": {
-        "1024": 1,
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39035,
@@ -862,12 +780,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      },
+      "fromDay": 20,
+      "anyDay": 1,
       "levels": [
         {
           "cost": 15,
@@ -916,12 +830,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      },
+      "fromDay": 20,
+      "anyDay": 1,
       "levels": [
         {
           "cost": 20,
@@ -979,12 +889,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39047,
@@ -1007,12 +913,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39048,
@@ -1038,12 +940,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39049,
@@ -1079,12 +977,8 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 39050,
@@ -1110,100 +1004,52 @@
           }
         }
       ],
-      "pools": {
-        "9105": 1,
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
-    },
-    {
-      "id": 31303,
-      "pools": {
-        "1013": 1,
-        "9105": 1,
-        "9106": 1
-      }
-    },
-    {
-      "id": 31304,
-      "pools": {
-        "1013": 1,
-        "9105": 1,
-        "9106": 1
-      }
+      "fromDay": 20,
+      "anyDay": 1
     },
     {
       "id": 31442,
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 24,
+      "anyDay": 1
     },
     {
       "id": 31443,
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 24,
+      "anyDay": 1
     },
     {
       "id": 31444,
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 24,
+      "anyDay": 1
     },
     {
       "id": 31445,
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 24,
+      "anyDay": 1
     },
     {
       "id": 31446,
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 24,
+      "anyDay": 1
     },
     {
       "id": 31447,
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 24,
+      "anyDay": 1
     },
     {
       "id": 31448,
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 24,
+      "anyDay": 1
     },
     {
       "id": 31449,
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "fromDay": 24,
+      "anyDay": 1
     },
     {
       "id": 31450,
-      "pools": {
-        "9106": 1,
-        "9107": 1,
-        "9108": 1
-      }
+      "anyDay": 1
     }
   ]
 }

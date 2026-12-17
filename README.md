@@ -19,7 +19,7 @@ At the end of each day, Survival Log offers 3 rewards you can buy with survival 
 - **How long a reward lasts**: each card says whether its reward is permanent, one-time, or lasts for a time, such as 「3 DAYS」.
 - **No repeats on refresh** (off by default): a refresh shows rewards you have not seen yet that day.
 - **Tomorrow's interest**: the footer shows the interest you will get when the day ends.
-- **The shop** (off by default): a 「Shop」 button opens a searchable list of every reward you can get, by category and by permanent, one-time or temporary. You set the prices and limits. By default shop prices are 25% above card prices and go up 15% with each purchase until the next day, you can buy 2 rewards a day, and you can buy a reward before the one it needs at double the price. Rewards you cannot buy now are greyed out with the reason, or hidden.
+- **The shop** (off by default): a 「Shop」 button opens a searchable list of every reward you can get, by category and by permanent, one-time or temporary. You set the prices and limits. By default shop prices are 25% above card prices and go up 15% with each purchase until the next day, you can buy 2 rewards a day, and you can buy a reward before the one it needs at double the price. A Winter save can't buy the rewards only Autumn saves get, or the rewards that need them, and the other way round. Rewards you cannot buy now are greyed out with the reason, or hidden.
 - **UI size**: Exiled's Toolkit's UI size setting (`UiScale`) draws the shop, the ban list and the settings bigger or smaller, as far as each still fits on the screen. The buttons on the cards and in the footer keep the game's size. More Rewards also has a `UiScale` setting under Interface that sets a size for this mod alone. At 0, the default, it follows the Toolkit's.
 - **Room for every card**: up to 5 rewards sit in one row. More are spread over even rows with smaller cards, and the area scrolls if they still do not fit.
 - **Nothing changes until you set it**: with the default settings you get the game's 3 rewards, its refresh cost and its interest.
@@ -37,7 +37,6 @@ More Rewards does not edit game files. Extra locks, bans and shop purchases are 
 
 ## Known issues and limits
 
-- Some days give a fixed set of rewards instead of drawing them. Those days are left as the game has them.
 - If a day's reward groups run out, you get fewer rewards than you asked for. The log says how many short it was.
 - If a refresh finds no new rewards at all, it stays empty and costs nothing, the same as without the mod. It is not filled up with the rewards you already saw.
 - The new refresh cost applies a moment after the game starts, once the game has loaded its cost.
@@ -52,7 +51,7 @@ More Rewards does not edit game files. Extra locks, bans and shop purchases are 
 
 ## Requirements
 
-- Survival Log 1.2.24311. It is built for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.2.24330. It is built for this version, so a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game, version `6.0.0-be.788`.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.30.1 or newer. More Rewards does not load without it. It applies settings changed on the Mod Manager's Mods screen without restarting the game, lets each world keep its own settings, and its UI size setting sizes the shop, the ban list and the settings.
 - Optional: Wind Power 0.9.3 or newer, for the wind rewards.
@@ -85,7 +84,7 @@ See [CONFIG.md](CONFIG.md) for every setting and the full refresh cost table.
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for a line starting `===== More Rewards 0.12.4 started`. It says whether the mod is on and what the interest limit is. Turning `Enabled` off or on in game writes `turned off` or `turned on`. The lines after it say what took effect: the interest limit (`interest is now up to 20 survival points a day`), how many rewards and the refresh cost (`10 rewards, refresh cost automatic`), the interest rate, and `hooked the end-of-day rewards`. Changing one of these on the Mods screen writes its line again. Once a game is loaded, a line says `interest rate is now 10%`.
+Check `BepInEx\LogOutput.log` for a line starting `===== More Rewards 0.12.6 started`. It says whether the mod is on and what the interest limit is. Turning `Enabled` off or on in game writes `turned off` or `turned on`. The lines after it say what took effect: the interest limit (`interest is now up to 20 survival points a day`), how many rewards and the refresh cost (`10 rewards, refresh cost automatic`), the interest rate, and `hooked the end-of-day rewards`. Changing one of these on the Mods screen writes its line again. Once a game is loaded, a line says `interest rate is now 10%`.
 
 Each time a day ends or you refresh, the log gets a line saying how many rewards the game offered and how many the mod added. Shortly after the game starts, a line says what a refresh costs now. The reward lines are written when `OptionCount` is above 3 or a lock or ban changed the offer, and the cost line only when the mod changes the cost.
 

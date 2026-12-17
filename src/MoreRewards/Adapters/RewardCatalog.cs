@@ -104,7 +104,7 @@ internal sealed class RewardCatalog
 
         foreach (var row in table.Rows)
         {
-            var facts = Facts(row, planning, book, character);
+            var facts = Facts(row, table, planning, book, character);
             var why = Blocker.Why(facts, day, language, settings.ShopLocked);
 
             if (why == null || !settings.ShopHidesUnavailable)
@@ -124,7 +124,7 @@ internal sealed class RewardCatalog
     {
         if (PlanRowOf(id) is not { } row) return null;
 
-        var facts = Facts(row, planning, book, ConfigManager.GetCurrentPlayerSelectId());
+        var facts = Facts(row, Table(), planning, book, ConfigManager.GetCurrentPlayerSelectId());
         var why = Blocker.Why(facts, day, language, settings.ShopLocked);
 
         return (why, PlanCostRule.CalcDailyPlanCost(row.LvUpCost, LeadingRole.GetSettlementBuyDiscountRatio()), why == null && facts.MissingNeeds.Count > 0);
@@ -179,11 +179,15 @@ internal sealed class RewardCatalog
         return new TableKey(table.Pointer.ToInt64(), text?.Pointer.ToInt64() ?? 0, _edits());
     }
 
-    /// <summary>What a run changes about the reward: read every time.</summary>
-    private static RewardFacts Facts(PlanRow row, SurvivalPlanningComponent planning, RunBook book, int character)
+    /// <summary>
+    /// What a run changes about the reward: read every time. A reward the save keeps out, or one that needs such a
+    /// reward, counts as blocked by the game mode, so the shop never sells it early.
+    /// </summary>
+    private static RewardFacts Facts(PlanRow row, PlanTable table, SurvivalPlanningComponent planning, RunBook book, int character)
     {
         var onlyFor = row.Characters.Count > 0 && !row.Characters.Contains(character) ? row.CharacterNames : Array.Empty<string>();
-        var isModeBlocked = GameKey.IsRowBlockedInDemoTwo(row.DemoTwoMode) || GameKey.IsRowBlockedInEndless(row.EndlessMode);
+        var isModeBlocked = GameKey.IsRowBlockedInDemoTwo(row.DemoTwoMode) || GameKey.IsRowBlockedInEndless(row.EndlessMode)
+            || SaveBlock.Of(row.Id, table.NeedsById, GameKey.IsPlanCardBlockedForCurrentSave);
 
         return new RewardFacts(row.IsAvailable, book.IsBanned(row.Id), planning.HasActivated(row.Id), row.IsReget, isModeBlocked,
             onlyFor, Missing(row, planning), row.FromDay, planning.IsValidTalentId(row.Id, false));

@@ -24,8 +24,10 @@ public static class WarmUp
 
         var bans = book.Bans(new[] { 1, 2, 3 });
         var tally = book.Shop(1, settings.ShopReset);
-        var line = RewardLine.Of(1, new Dictionary<int, IReadOnlyList<int>> { [1] = new[] { 2 }, [2] = Array.Empty<int>() });
+        var needs = new Dictionary<int, IReadOnlyList<int>> { [1] = new[] { 2 }, [2] = Array.Empty<int>() };
+        var line = RewardLine.Of(1, needs);
 
+        SaveBlock.Of(1, needs, id => id == 2);
         book.Unban(1, line);
 
         foreach (var language in new[] { Language.English, Language.Chinese })

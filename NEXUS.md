@@ -36,7 +36,6 @@ Works in English and Chinese.
 
 [size=5]Known issues[/size]
 [list]
-[*]Some days give a fixed set of rewards instead of drawing them. Those days are left as the game has them.[/*]
 [*]If a day's reward groups run out, you get fewer rewards than you asked for.[/*]
 [*]If a refresh finds no new rewards at all, it stays empty and costs nothing, the same as without the mod. It is not filled up with the rewards you already saw.[/*]
 [*]The new refresh cost applies a moment after the game starts, once the game has loaded its own cost.[/*]
@@ -52,7 +51,7 @@ Works in English and Chinese.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24311. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24330. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url] (BepInEx 6.0.0-be.788, IL2CPP). Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.30.1 or newer. More Rewards does not load without it. It applies settings changed on the Mod Manager's Mods screen without restarting the game, lets each world keep its own settings, and its UI size setting sizes the shop, the ban list and the settings.[/*]
 [*]Optional: Wind Power 0.9.3 or newer, for the wind rewards.[/*]
@@ -129,7 +128,6 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-MoreRewar
 
 [size=5]已知问题[/size]
 [list]
-[*]有些日子提供的是固定的一组规划卡，不是随机抽取的。这些日子保持游戏原样。[/*]
 [*]如果当天的卡组已经抽完，得到的规划卡会比设置的少。[/*]
 [*]如果一次刷新完全抽不到新卡，结果会是空的，也不花生存点，和游戏原本一样，不会拿已经看过的卡来补满。[/*]
 [*]新的刷新花费会在游戏启动片刻后、游戏读取完它自己的花费时生效。[/*]
@@ -144,7 +142,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-MoreRewar
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24311。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24330。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]（BepInEx 6.0.0-be.788，IL2CPP），请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.30.1 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效，让每个存档可以有自己的设置，它的界面大小设置还能调整商店、禁用列表和设置窗口的大小。[/*]
 [*]可选：Wind Power 0.9.3 或更新版本，用于风力规划卡。[/*]

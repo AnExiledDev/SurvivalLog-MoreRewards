@@ -33,9 +33,9 @@ public class ExtraRewardsTests
         Assert.All(made.SelectMany(reward => reward.Ids), id => Assert.InRange(id, FirstId, LastId));
     }
 
-    /// <summary>An entry for a game reward only puts it in pools, so ExtraRewards never changes what the game's rewards do.</summary>
+    /// <summary>An entry for a game reward only puts it in the draw, so ExtraRewards never changes what the game's rewards do.</summary>
     [Fact]
-    public void An_extra_entry_for_a_game_reward_only_adds_pools()
+    public void An_extra_entry_for_a_game_reward_only_puts_it_in_the_draw()
     {
         var game = Extra().Rewards.Where(reward => reward.CopyFrom == null).ToList();
 
@@ -43,13 +43,36 @@ public class ExtraRewardsTests
         Assert.All(game, reward =>
         {
             Assert.InRange(reward.Id, 30000, FirstId - 1);
-            Assert.NotEmpty(reward.Pools);
+            Assert.True(reward.AnyDay > 0 || reward.Pools.Count > 0, $"reward {reward.Id} is in no pool");
             Assert.Empty(reward.Gives);
             Assert.Empty(reward.Fields);
             Assert.Null(reward.Levels);
             Assert.Null(reward.Name);
             Assert.Null(reward.Cost);
         });
+    }
+
+    // Before 1.2 the blueprints sat in pools the game drew from day 24 on. The last one also needs day 60 in the game's
+    // table, which a fromDay would overwrite.
+    [Fact]
+    public void The_drone_part_blueprints_wait_until_day_24_and_the_last_keeps_the_game_day()
+    {
+        var blueprints = Extra().Rewards.Where(reward => reward.CopyFrom == null).ToDictionary(reward => reward.Id);
+
+        Assert.Equal(Enumerable.Range(31442, 9), blueprints.Keys.Order());
+        Assert.All(Enumerable.Range(31442, 8), id => Assert.Equal(24, blueprints[id].FromDay));
+        Assert.Null(blueprints[31450].FromDay);
+    }
+
+    // Before 1.2 the extra rewards sat in the pools the game draws from day 20, 24 and 60 on. Since 1.2 the game draws
+    // its main pool from day 1, so each one names its first day.
+    [Fact]
+    public void Every_new_extra_reward_in_the_draw_waits_until_day_20_or_later()
+    {
+        var drawn = Extra().Rewards.Where(reward => reward.Enabled && reward.CopyFrom != null && (reward.AnyDay > 0 || reward.Pools.Count > 0)).ToList();
+
+        Assert.NotEmpty(drawn);
+        Assert.All(drawn, reward => Assert.True(reward.FromDay >= 20, $"reward {reward.Id} can be offered from day {reward.FromDay ?? 1}"));
     }
 
     [Fact]
@@ -156,6 +179,92 @@ public class ExtraRewardsGameTests
         Assert.Empty(plan.Problems);
     }
 
+    // 1.2 moved every reward to new pools and stopped drawing the old ones, which left the extra and wind rewards in
+    // pools no day uses. The game keeps only the first 3 cards of a day's draw (GetRandomSurvivalPlanIds), so a pool
+    // counts as drawn when it starts inside those 3 on some day.
+    [Fact]
+    public void Every_offered_extra_and_wind_reward_goes_in_a_pool_the_game_draws()
+    {
+        var file = ExtraRewardsTests.Extra().Over(RewardFile.Parse(RewardFileTests.Resource("MoreRewards.wind-rewards.json")));
+        var tables = DumpTables.Load();
+        var plan = RewardPlan.Build(file, tables);
+        var drawn = tables.GameDays().SelectMany(DrawnPools).ToHashSet();
+        var offered = file.Rewards.Where(reward => reward.Enabled && (reward.AnyDay > 0 || reward.Pools.Count > 0)).SelectMany(reward => reward.Ids).ToList();
+
+        Assert.NotEmpty(offered);
+        Assert.All(plan.Pools, edit => Assert.Contains(edit.Pool, drawn));
+        Assert.All(offered, id => Assert.Contains(plan.Pools, edit => edit.Reward == id));
+    }
+
+    // A level the mod adds on top of a game reward costs at least what the game's top level costs. 1.2 doubled
+    // Morale to Gold to 48, which left Morale to Gold II at 30, cheaper than the level it needs.
+    [Fact]
+    public void No_higher_level_costs_less_than_the_game_level_it_needs()
+    {
+        var tables = DumpTables.Load();
+        var higher = ExtraRewardsTests.Extra().Rewards.Where(reward => reward.Enabled && reward.CopyFrom is { } copy && reward.Needs is [var need] && need == copy).ToList();
+
+        Assert.NotEmpty(higher);
+        Assert.All(higher, reward =>
+        {
+            var cost = reward.Levels?[0].Cost ?? reward.Cost;
+
+            Assert.True(cost >= tables.Cost(reward.CopyFrom!.Value), $"reward {reward.Id} costs {cost}, less than {tables.Cost(reward.CopyFrom!.Value)} for {reward.CopyFrom}");
+        });
+    }
+
+    // Careful Budgeting III adds the same discount again, as the header of extra-rewards.json says the higher levels
+    // do. 1.2 cut Careful Budgeting II from 8% to 5%.
+    [Fact]
+    public void Careful_budgeting_three_adds_the_discount_careful_budgeting_two_gives()
+    {
+        const int carefulBudgetingTwo = 30242;
+        const int carefulBudgetingThree = 39017;
+        var tables = DumpTables.Load();
+        var three = Assert.Single(ExtraRewardsTests.Extra().Rewards, reward => reward.Id == carefulBudgetingThree);
+        var give = Assert.Single(three.Gives);
+        var discount = Assert.IsType<FieldValue.Number>(give.Fields.Single(set => set.Field == "FloatValue0").Value).Value;
+
+        Assert.Equal(carefulBudgetingTwo, three.CopyFrom);
+        Assert.Equal(tables.EffectNumber(carefulBudgetingTwo, "FloatValue0"), discount, 6);
+    }
+
+    // The wind rewards are built like Sunlight Collection I, II and III, so each level is drawn from the pools the game
+    // draws the same Sunlight level from, at the same weight.
+    [Fact]
+    public void Each_wind_level_is_drawn_from_the_pools_of_its_sunlight_level()
+    {
+        const int sunlightOne = 31271;
+        const int windOne = 39001;
+        var tables = DumpTables.Load();
+        var plan = RewardPlan.Build(RewardFile.Parse(RewardFileTests.Resource("MoreRewards.wind-rewards.json")), tables);
+        var drawn = tables.GameDays().SelectMany(DrawnPools).ToHashSet();
+
+        Assert.Empty(plan.Problems);
+
+        for (var level = 0; level < 3; level++)
+        {
+            var sunlight = tables.PoolsHolding(sunlightOne + level).Where(pool => drawn.Contains(pool.Group)).OrderBy(pool => pool.Group).ToList();
+            var wind = plan.Pools.Where(edit => edit.Reward == windOne + level).Select(edit => new PoolEntry(edit.Pool, edit.Weight)).OrderBy(pool => pool.Group).ToList();
+
+            Assert.NotEmpty(sunlight);
+            Assert.Equal(sunlight, wind);
+        }
+    }
+
+    private static IEnumerable<int> DrawnPools(DayEntry day)
+    {
+        const int gameCards = 3;
+        var before = 0;
+
+        foreach (var pool in day.Pools)
+        {
+            if (pool.Amount > 0 && before < gameCards) yield return pool.Pool;
+
+            before += pool.Amount;
+        }
+    }
+
     [Fact]
     public void Unoffered_extras_build_switched_off_and_in_no_pool()
     {
@@ -208,19 +317,23 @@ public class ExtraRewardsGameTests
         private const int RewardType = 2;
 
         private readonly Dictionary<int, JsonElement> _talents;
+        private readonly Dictionary<int, JsonElement> _buffRows;
         private readonly HashSet<int> _buffs;
         private readonly Dictionary<int, JsonElement> _effects;
         private readonly Dictionary<int, JsonElement> _conditions;
+        private readonly Dictionary<int, JsonElement> _groups;
         private readonly Dictionary<int, int> _pools;
         private readonly List<DayEntry> _days;
 
         private DumpTables(Func<string, Dictionary<int, JsonElement>> table)
         {
             _talents = table("Config_Talent");
-            _buffs = table("Config_Buff").Keys.ToHashSet();
+            _buffRows = table("Config_Buff");
+            _buffs = _buffRows.Keys.ToHashSet();
             _effects = table("Config_Effect");
             _conditions = table("Config_ConditionSet");
-            _pools = table("Config_RandomGroup").ToDictionary(pool => pool.Key, pool => Ints(pool.Value, "IdList").Count);
+            _groups = table("Config_RandomGroup");
+            _pools = _groups.ToDictionary(pool => pool.Key, pool => Ints(pool.Value, "IdList").Count);
             _days = Rows("Config_DailyRandom").Select(Day).ToList();
         }
 
@@ -259,6 +372,24 @@ public class ExtraRewardsGameTests
         }
 
         public IReadOnlyList<DayEntry> GameDays() => _days;
+
+        /// <summary>Each pool that holds the reward, with the reward's weight there.</summary>
+        public IEnumerable<PoolEntry> PoolsHolding(int id) =>
+            _groups.SelectMany(group => Ints(group.Value, "IdList").Select((held, i) => (held, i)).Where(pair => pair.held == id)
+                .Select(pair => new PoolEntry(group.Key, Ints(group.Value, "CountList")[pair.i])));
+
+        /// <summary>The Survival Points a game reward costs.</summary>
+        public int Cost(int id) => _talents[id].GetProperty("LvUpCost").GetInt32();
+
+        /// <summary>A number field of the first effect on a game reward's buff.</summary>
+        public double EffectNumber(int id, string field)
+        {
+            var buff = RewardBuff(id);
+            var effects = _buffRows[buff].GetProperty("EffectConfigId");
+            var effect = effects.ValueKind == JsonValueKind.Array ? effects[0].GetInt32() : effects.GetInt32();
+
+            return _effects[effect].GetProperty(field).GetDouble();
+        }
 
         public int PoolSize(int pool) => _pools.TryGetValue(pool, out var size) ? size : 0;
 

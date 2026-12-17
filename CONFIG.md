@@ -30,10 +30,10 @@ With `ExtraRewards` on, these rewards come up on the end-of-day cards. "From" is
 | Day Planner III | 22 | day 20 | Gives you 1 more Survival Point each day. In total: +3. |
 | Mission Bonus II | 30 | day 20 | Gives you 1 more Survival Point each time you complete a mission. In total: +2. |
 | Crisis Bonus II | 36 | day 20 | During a crisis, you get 2 more Survival Points at the end of each day. In total: +5. |
-| Morale to Gold II | 30 | day 20 | Morale turns into Survival Points faster at the end of each day (4:1 to 3:1). |
+| Morale to Gold II | 60 | day 20 | Morale turns into Survival Points faster at the end of each day (4:1 to 3:1). |
 | Know What's What II | 36 | day 24 | Your home food gives 1 Survival Point for every 300 Satiety stored, down from 500. Still up to 3 a day. |
 | Pay in Blood | 1 | day 20 | Lose 15 Life and get 4 Survival Points. |
-| Careful Budgeting III | 30 | day 20 | Rewards at the end of each day cost another 10% less. |
+| Careful Budgeting III | 30 | day 20 | Rewards at the end of each day cost another 5% less. |
 | Iron Defense IV | 36 | day 60 | Zombies do another 10% less damage to doors, windows and defenses. |
 | Deadly Traps IV | 36 | day 60 | Spikes, electric traps, chainsaws and other defenses do another 15% more damage. |
 | Diesel Craftsman IV | 36 | day 60 | Diesel generators make another 15% more power. |
@@ -67,7 +67,7 @@ With `ExtraRewards` on, these rewards come up on the end-of-day cards. "From" is
 
 The day 30, 60 and 100 airdrops take a card on their day, for free.
 
-`ExtraRewards` also puts the 9 drone part blueprints in the draw from about day 20. The game has them but never offers them. They keep the game's costs.
+`ExtraRewards` also puts the 9 drone part blueprints in the draw from day 24. The game has them but never offers them. Each one shows up once you have the drone part it builds on, and the last one waits for day 60, as the game has it. They keep the game's costs.
 
 A reward in your rewards file with the same ID replaces the one from the mod. That is what the Rewards tab saves when you change one.
 
@@ -154,7 +154,7 @@ The buttons show only on cards you can still act on: not bought and not locked. 
 | `ShopPerDay` | `2` | How many shop purchases you can make in a day, 0 to 99. `0` is no limit. |
 | `ShopLocked` | `true` | `true` lets you buy a reward in the shop before you have the reward it needs, at double the price. |
 
-A shop price is the card price times (100 + `ShopMarkup` + `ShopIncrease` x purchases since the last reset) / 100, rounded up. With the defaults, a reward that costs 8 on a card costs 10 in the shop, then 12 after one purchase, then 13 after two. The shop lists rewards by category, with a search box, a filter for permanent, one-time or temporary rewards, and a switch to show only what you can buy now. Rewards you cannot buy say why: you own it, it needs another reward first, it is banned this run, not available yet, and so on.
+A shop price is the card price times (100 + `ShopMarkup` + `ShopIncrease` x purchases since the last reset) / 100, rounded up. With the defaults, a reward that costs 8 on a card costs 10 in the shop, then 12 after one purchase, then 13 after two. The shop lists rewards by category, with a search box, a filter for permanent, one-time or temporary rewards, and a switch to show only what you can buy now. Rewards you cannot buy say why: you own it, it needs another reward first, it is banned this run, not available yet, and so on. A Winter save can't buy the rewards only Autumn saves get, or the rewards that need them, even with `ShopLocked` on, and the other way round.
 
 ## How many rewards fit
 

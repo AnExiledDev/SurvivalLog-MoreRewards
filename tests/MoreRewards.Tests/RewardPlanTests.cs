@@ -56,7 +56,7 @@ public class RewardPlanTests
             return this;
         }
 
-        /// <summary>Adds Sunlight Collection III and every pool the wind rewards use.</summary>
+        /// <summary>Adds Sunlight Collection III, the level the third wind reward copies.</summary>
         public FakeTables WithSunlightThree()
         {
             Rewards.Add(31273);
@@ -64,8 +64,6 @@ public class RewardPlanTests
             Buffs.Add(312730);
             Conditions.Add(31273);
             Tiers[31272] = 31273;
-
-            foreach (var pool in new[] { 1021, 1022, 9105, 9106, 9107, 9108, 9110, 9111, 9112, 9130, 9131, 9132, 9133 }) PoolIds.Add(pool);
 
             return this;
         }
@@ -401,19 +399,6 @@ public class RewardPlanTests
         Assert.Equal(("Increases wind turbine power generation by 15%. In total: +45%.", "风力发电机产电 +15%（累计+45%）"), (card(39003).En, card(39003).Zh));
     }
 
-    /// <summary>Sunlight Collection's pools in the game's Data Dump, card by card.</summary>
-    [Fact]
-    public void Each_wind_reward_is_in_the_same_pools_as_its_sunlight_card_with_the_same_weights()
-    {
-        var plan = RewardPlan.Build(RewardFile.Parse(RewardFileTests.Resource("MoreRewards.wind-rewards.json")), new FakeTables().WithSunlightThree());
-        var both = new[] { 9105, 9106, 9111, 9130, 9131 };
-        var all = new[] { 9107, 9108, 9112, 9132, 9133 };
-
-        Assert.Equal(Pools((1013, 1), (1020, 3), (9110, 1)).Concat(Ones(both)).Concat(Ones(all)).OrderBy(pool => pool.Group), PoolsOf(plan, 39001));
-        Assert.Equal(Pools((1013, 1), (1021, 3)).Concat(Ones(both)).Concat(Ones(all)).OrderBy(pool => pool.Group), PoolsOf(plan, 39002));
-        Assert.Equal(Pools((1013, 1), (1022, 3)).Concat(Ones(all)).OrderBy(pool => pool.Group), PoolsOf(plan, 39003));
-    }
-
     private static IEnumerable<PoolEntry> PoolsOf(RewardPlan plan, int reward) =>
         plan.Pools.Where(pool => pool.Reward == reward).Select(pool => new PoolEntry(pool.Pool, pool.Weight)).OrderBy(pool => pool.Group);
 
@@ -700,6 +685,4 @@ public class RewardPlanTests
     }
 
     private static IEnumerable<PoolEntry> Pools(params (int Group, int Weight)[] pools) => pools.Select(pool => new PoolEntry(pool.Group, pool.Weight));
-
-    private static IEnumerable<PoolEntry> Ones(IEnumerable<int> groups) => groups.Select(group => new PoolEntry(group, 1));
 }
