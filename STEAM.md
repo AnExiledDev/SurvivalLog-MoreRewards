@@ -10,10 +10,10 @@ Description (Steam BBCode):
 [h2]Before you subscribe[/h2]
 [list]
 [*]This is a BepInEx mod. Install BepInEx 6 first with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]this guide[/url]. The game's mod menu can't load it.[/*]
-[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.30.1 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game and adds a Rewards tab.[/*]
+[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.33.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game and adds a Rewards tab.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*]Subscribing doesn't put it in the game, and unsubscribing doesn't take it out. The guide shows how.[/*]
-[*]Made for Survival Log 1.2.24330. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
 [/list]
 
 At the end of each day, Survival Log offers 3 rewards you can buy with survival points. More Rewards lets you raise that to any number up to 20, from the same rewards the game draws from. You can also lock several, ban the ones you don't want and open a shop. Out of the box it changes nothing: you get the game's 3 rewards, its refresh cost and its interest.
@@ -42,10 +42,10 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\more-rewards.log.
 [h2]简体中文[/h2]
 [list]
 [*]这是一个 BepInEx 模组。请先按[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]这篇教程[/url]安装 BepInEx 6。游戏的模组菜单无法加载它。[/*]
-[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.30.1 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置，并多一个「奖励」页。[/*]
+[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.33.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置，并多一个「奖励」页。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*]订阅不会把它装进游戏，取消订阅也不会移除它。教程里有做法。[/*]
-[*]适用于 Survival Log 1.2.24330。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 每天结束时，Survival Log 会提供 3 张可以用生存点购买的规划卡。More Rewards 让你把数量提高到最多 20 张，卡都来自游戏原本抽卡的同一批卡组。还可以锁定多张、禁用不想要的卡，以及打开商店。默认不做任何改动：仍是游戏原本的 3 张规划卡、刷新花费和回息。

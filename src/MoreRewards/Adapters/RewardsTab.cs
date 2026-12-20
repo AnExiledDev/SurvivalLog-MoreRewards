@@ -18,9 +18,6 @@ internal sealed class RewardsTab
     private const string Resource = "MoreRewards.rewards-tab.js";
     private const string Global = "window.__slmrRewards";
 
-    private static readonly LocalText Saved = new("Saved. The changes apply now.", "已保存，修改立即生效。");
-    private static readonly LocalText NotSaved = new("Not saved:", "未保存：");
-
     private readonly string _path;
     private readonly RewardTables _tables;
     private readonly Func<BuiltInRewards> _builtIn;
@@ -98,13 +95,13 @@ internal sealed class RewardsTab
             _log($"rewards tab saved the rewards file ({text.Length} characters); the old one is {_path}.bak");
             _reload();
 
-            return RewardsPage.SavedCall(true, Pick(Saved));
+            return RewardsPage.SavedCall(true, Texts.Tab.Saved.Pick(GameLanguage.IsChinese()));
         }
         catch (Exception ex)
         {
             _log("rewards tab: could not save the rewards file: " + ex.Message);
 
-            return RewardsPage.SavedCall(false, Pick(NotSaved) + " " + ex.Message);
+            return RewardsPage.SavedCall(false, Texts.Tab.NotSaved.Say(GameLanguage.IsChinese(), ex.Message));
         }
     }
 
@@ -112,8 +109,6 @@ internal sealed class RewardsTab
     {
         foreach (var problem in problems) _log("rewards tab save refused: " + problem);
 
-        return RewardsPage.SavedCall(false, Pick(NotSaved) + " " + string.Join("; ", problems));
+        return RewardsPage.SavedCall(false, Texts.Tab.NotSaved.Say(GameLanguage.IsChinese(), string.Join("; ", problems)));
     }
-
-    private static string Pick(LocalText text) => GameLanguage.IsChinese() ? text.Zh : text.En;
 }

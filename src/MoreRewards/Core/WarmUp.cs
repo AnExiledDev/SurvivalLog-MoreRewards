@@ -45,7 +45,7 @@ public static class WarmUp
             PageData.SetupCall(new PageSetup(language, settings, 1, book.Locks(), new Dictionary<int, RewardLife> { [1] = life }, 0.05f, 10));
             PageData.BansCall(bans.Select(ban => new BanRow(ban.Head, new[] { "a" }, BanRefund.Of(ban, 2, 50))).ToList(), 50, language);
             PageData.SettingsCall(new[] { new SettingRow("A.B", "A", "B", SettingKind.Choice, "x", 0, 1, new[] { "x" }, "d", false, true) }, language);
-            PageData.ToastCall(Blocker.Say(language, "a", "b"));
+            PageData.ToastCall(Texts.Toast.Banned.Say(language.IsChinese(), Blocker.List(new[] { "a", "b" }, language)));
         }
 
         PageReply.Read("a note\n" + PageReply.NeedsSetup);

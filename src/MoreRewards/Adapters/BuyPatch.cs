@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ExiledToolkit.Game;
+using ExiledToolkit.Kit;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
 using MoreRewards.Core;
@@ -24,14 +25,14 @@ internal static class BuyPatch
     private static readonly Random Dice = new();
 
     private static Action<string> _log = _ => { };
-    private static Action<string, string> _tell = (_, _) => { };
+    private static Action<string> _tell = _ => { };
     private static Func<IReadOnlyList<MrGrant>> _grants = () => Array.Empty<MrGrant>();
     private static PatchKit? _hooks;
 
     /// <summary>The points held and the rewards owned before a buy. Not read when the hook before it failed.</summary>
     internal readonly record struct BuyMark(int Points, int Owned, bool IsRead);
 
-    public static void Apply(PatchKit hooks, Func<IReadOnlyList<MrGrant>> grants, Action<string, string> tell, Action<string> log)
+    public static void Apply(PatchKit hooks, Func<IReadOnlyList<MrGrant>> grants, Action<string> tell, Action<string> log)
     {
         _hooks = hooks;
         _grants = grants;
@@ -97,7 +98,7 @@ internal static class BuyPatch
 
             if (won > 0) results.AddSurvivalPoint(won);
 
-            _tell($"Lottery ticket: {won} survival points", $"彩票：{won} 生存点");
+            _tell(Texts.Toast.Lottery.Say(GameLanguage.IsChinese(), won));
             _log($"lottery ticket paid {won} survival points ({range.Least} to {range.Most})");
         }
     }
@@ -113,7 +114,7 @@ internal static class BuyPatch
         if (world == null || config == null || role == null || world._ItemManager is not { } bag) return;
 
         var hour = world._GameTimeManager?.GetHour() ?? 0;
-        var given = new List<string>();
+        var given = new List<FilledPhrase>();
         var droppedAny = false;
 
         foreach (var (item, count) in crate)
@@ -126,15 +127,16 @@ internal static class BuyPatch
             if (dropped > 0) world._DropItemManager?.DropItem(item, dropped, hour, timeLeft);
 
             droppedAny |= dropped > 0;
-            given.Add($"{count} {ConstantTextTools.GetLocalText(row.ItemName) ?? item.ToString()}");
+            given.Add(Texts.Toast.CrateItem.With(count, ConstantTextTools.GetLocalText(row.ItemName) ?? item.ToString()));
         }
 
         if (given.Count == 0) return;
 
-        var list = string.Join(", ", given);
+        var isChinese = GameLanguage.IsChinese();
+        var list = string.Join(Texts.ListComma.Pick(isChinese), given.Select(item => item.Pick(isChinese)));
 
-        _tell($"Supply crate: {list}" + (droppedAny ? " (your bag was full, so some are on the ground)" : ""), $"补给箱：{list}" + (droppedAny ? "（背包已满，部分物品掉在地上）" : ""));
-        _log($"supply crate gave {list}" + (droppedAny ? ", some on the ground" : ""));
+        _tell((droppedAny ? Texts.Toast.CrateFull : Texts.Toast.Crate).Say(isChinese, list));
+        _log($"supply crate gave {string.Join(", ", given.Select(item => item.En))}" + (droppedAny ? ", some on the ground" : ""));
     }
 
     /// <returns>How many went in; the game adds one at a time, and stops at the first that does not fit.</returns>

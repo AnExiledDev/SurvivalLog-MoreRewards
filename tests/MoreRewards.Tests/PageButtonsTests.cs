@@ -79,7 +79,33 @@ public class PageButtonsTests
     {
         var page = new PageScript();
 
-        Assert.Equal(label, page.Text($"window.__slmorerewards.lifeLabel({seconds}, '{lang}').text"));
+        page.Words(isChinese: lang == "zh");
+
+        Assert.Equal(label, page.Text($"window.__slmorerewards.lifeLabel({seconds}).text"));
+    }
+
+    [Fact]
+    public void The_shop_header_puts_its_numbers_inside_whole_sentences_in_the_game_language()
+    {
+        var page = Rewards("[{id: 11, state: 'affordable', pinned: false}]");
+
+        page.Words(isChinese: true);
+        page.Run("fire(frame.contentDocument.querySelector('.mr-shop-btn'), 'click'); window.__slmorerewards.shop({lang: 'zh', points: 20, rise: 25, left: 3, rows: [shopRow(5, 'Axe', 6)]});");
+
+        Assert.Equal("当前价格：卡片价格 +25%每次购买再涨 15%，每天重置 \u00B7 今日还可购买 3", page.Text("frame.contentDocument.querySelector('.rate').textContent"));
+        Assert.Equal("+25%,15%,3", page.Text("frame.contentDocument.querySelector('.rate').querySelectorAll('b').map(function (b) { return b.textContent; }).join(',')"));
+        Assert.StartsWith("拥有生存点：20", page.Text("frame.contentDocument.querySelector('.shop-ft').textContent"));
+    }
+
+    [Fact]
+    public void The_ban_list_joins_names_with_the_comma_of_the_game_language()
+    {
+        var page = Rewards("[{id: 11, state: 'affordable', pinned: false}]");
+
+        page.Words(isChinese: true);
+        page.Run("fire(frame.contentDocument.querySelector('.mr-bans-btn'), 'click'); window.__slmorerewards.bans({lang: 'zh', refund: 50, rows: [{id: 30012, names: ['斧头', '锯子'], refund: 3}]});");
+
+        Assert.Equal("斧头、锯子+3解除", page.Text("frame.contentDocument.querySelector('.mr-ban').textContent"));
     }
 
     [Fact]
@@ -440,9 +466,9 @@ public class PageButtonsTests
         var page = new PageScript();
         const string data = "{points: 20, left: null, rows: [shopRow(1, 'Axe', 5), shopRow(2, 'Bow', 3), shopRow(3, 'Cart', 1, 'Banned this run'), shopRow(4, 'Dam', 50)]}";
 
-        Assert.Equal("2,1,4,3", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', cat: 'all'}}, 'en').rows.map(function (e) {{ return e.row.id; }}).join(',')"));
-        Assert.Equal("2,1", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', cat: 'all', onlyBuyable: true}}, 'en').rows.map(function (e) {{ return e.row.id; }}).join(',')"));
-        Assert.True(page.Is($"window.__slmorerewards.shopList({data}, {{query: '', cat: 'all'}}, 'en').rows[2].isPoor"));
+        Assert.Equal("2,1,4,3", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', cat: 'all'}}).rows.map(function (e) {{ return e.row.id; }}).join(',')"));
+        Assert.Equal("2,1", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', cat: 'all', onlyBuyable: true}}).rows.map(function (e) {{ return e.row.id; }}).join(',')"));
+        Assert.True(page.Is($"window.__slmorerewards.shopList({data}, {{query: '', cat: 'all'}}).rows[2].isPoor"));
     }
 
     [Fact]
@@ -451,7 +477,7 @@ public class PageButtonsTests
         var page = new PageScript();
         const string data = "{points: 20, left: null, rows: [shopRow(1, 'Axe', 5), shopRow(2, 'Bow', 3)]}";
 
-        Assert.Equal("1", page.Text($"window.__slmorerewards.shopList({data}, {{query: '  AXE does '}}, 'en').rows.map(function (e) {{ return e.row.id; }}).join(',')"));
+        Assert.Equal("1", page.Text($"window.__slmorerewards.shopList({data}, {{query: '  AXE does '}}).rows.map(function (e) {{ return e.row.id; }}).join(',')"));
     }
 
     [Fact]
@@ -460,8 +486,8 @@ public class PageButtonsTests
         var page = new PageScript();
         const string data = "{points: 20, left: null, rows: [shopRow(1, 'Axe', 5, null, 'traps'), shopRow(2, 'Bow', 3, null, 'food'), shopRow(3, 'Cart', 3, null, 'food')]}";
 
-        Assert.Equal("all3,food2,traps1", page.Text($"window.__slmorerewards.shopList({data}, {{query: ''}}, 'en').cats.map(function (c) {{ return c.key + c.count; }}).join(',')"));
-        Assert.Equal("all", page.Text($"window.__slmorerewards.shopList({data}, {{query: 'axe', cat: 'food'}}, 'en').cat"));
+        Assert.Equal("all3,food2,traps1", page.Text($"window.__slmorerewards.shopList({data}, {{query: ''}}).cats.map(function (c) {{ return c.key + c.count; }}).join(',')"));
+        Assert.Equal("all", page.Text($"window.__slmorerewards.shopList({data}, {{query: 'axe', cat: 'food'}}).cat"));
     }
 
     [Fact]
@@ -470,10 +496,10 @@ public class PageButtonsTests
         var page = new PageScript();
         const string data = "{points: 99, left: null, rows: [shopRow(1, 'Axe', 5, null, 'body', -1), shopRow(2, 'Bow', 3, null, 'body', 0), shopRow(3, 'Cart', 4, null, 'body', 86400), shopRow(4, 'Dam', 6, null, 'body', 259200)]}";
 
-        Assert.Equal("all4,perm1,once1,timed2", page.Text($"window.__slmorerewards.shopList({data}, {{query: ''}}, 'en').lives.map(function (c) {{ return c.key + c.count; }}).join(',')"));
-        Assert.Equal("3,4", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', life: 'timed'}}, 'en').rows.map(function (e) {{ return e.row.id; }}).join(',')"));
-        Assert.Equal("1", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', life: 'perm'}}, 'en').rows.map(function (e) {{ return e.row.id; }}).join(',')"));
-        Assert.Equal("2", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', life: 'once'}}, 'en').rows.map(function (e) {{ return e.row.id; }}).join(',')"));
+        Assert.Equal("all4,perm1,once1,timed2", page.Text($"window.__slmorerewards.shopList({data}, {{query: ''}}).lives.map(function (c) {{ return c.key + c.count; }}).join(',')"));
+        Assert.Equal("3,4", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', life: 'timed'}}).rows.map(function (e) {{ return e.row.id; }}).join(',')"));
+        Assert.Equal("1", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', life: 'perm'}}).rows.map(function (e) {{ return e.row.id; }}).join(',')"));
+        Assert.Equal("2", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', life: 'once'}}).rows.map(function (e) {{ return e.row.id; }}).join(',')"));
     }
 
     [Fact]
@@ -482,11 +508,11 @@ public class PageButtonsTests
         var page = new PageScript();
         const string data = "{points: 99, left: null, rows: [shopRow(1, 'Axe', 5, null, 'traps', -1), shopRow(2, 'Bow', 3, null, 'food', 0), shopRow(3, 'Cart', 4, null, 'food', -1)]}";
 
-        Assert.Equal("all2,perm1,once1", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', cat: 'food'}}, 'en').lives.map(function (c) {{ return c.key + c.count; }}).join(',')"));
-        Assert.Equal("all2,food1,traps1", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', life: 'perm'}}, 'en').cats.map(function (c) {{ return c.key + c.count; }}).join(',')"));
-        Assert.Equal("all", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', cat: 'traps', life: 'once'}}, 'en').cat"));
-        Assert.Equal("all", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', life: 'timed'}}, 'en').life"));
-        Assert.Equal("2", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', cat: 'traps', life: 'once'}}, 'en').rows.map(function (e) {{ return e.row.id; }}).join(',')"));
+        Assert.Equal("all2,perm1,once1", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', cat: 'food'}}).lives.map(function (c) {{ return c.key + c.count; }}).join(',')"));
+        Assert.Equal("all2,food1,traps1", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', life: 'perm'}}).cats.map(function (c) {{ return c.key + c.count; }}).join(',')"));
+        Assert.Equal("all", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', cat: 'traps', life: 'once'}}).cat"));
+        Assert.Equal("all", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', life: 'timed'}}).life"));
+        Assert.Equal("2", page.Text($"window.__slmorerewards.shopList({data}, {{query: '', cat: 'traps', life: 'once'}}).rows.map(function (e) {{ return e.row.id; }}).join(',')"));
     }
 
     [Fact]
@@ -509,7 +535,7 @@ public class PageButtonsTests
         var page = new PageScript();
         const string data = "{points: 20, left: 0, rows: [shopRow(1, 'Axe', 5)]}";
 
-        Assert.Equal("No shop purchases left today", page.Text($"window.__slmorerewards.shopList({data}, {{query: ''}}, 'en').rows[0].why"));
+        Assert.Equal("No shop purchases left today", page.Text($"window.__slmorerewards.shopList({data}, {{query: ''}}).rows[0].why"));
     }
 
     [Fact]

@@ -7,15 +7,15 @@ using GameCore.HotUpdate;
 using Il2CppInterop.Runtime.InteropTypes;
 using MoreRewards.Core;
 using Il2CppInts = Il2CppSystem.Collections.Generic.List<int>;
-using LanguageMap = Il2CppSystem.Collections.Generic.Dictionary<string, string>;
 
 namespace MoreRewards.Adapters;
 
 /// <summary>
 /// Writes the rewards files into the game's tables (effects, buffs, condition sets, rewards and reward pools) and its
-/// language maps, once the game has loaded them. It writes again when the game loads the tables afresh, and when a
+/// text tables, once the game has loaded them. It writes again when the game reloads the tables, and when a
 /// setting changes what applies: then it first puts back everything it wrote, so a reward turned off leaves the pools
-/// and the game's rows as they were. A reward it made stays in the table, out of the pools, so a save that owns it
+/// and the game's rows as they were. The text alone is written again when the player picks a translation pack, since
+/// the game then builds a new text table for it. A reward it made stays in the table, out of the pools, so a save that owns it
 /// still finds it. Each change is reported to Exiled's Toolkit, so Mod Manager can tell when another mod changes the
 /// same rows.
 /// </summary>
@@ -29,6 +29,8 @@ internal sealed class RewardTables
     private readonly List<Action> _takeBack = new();
     private readonly HashSet<(Table, int)> _made = new();
     private (IntPtr Talents, IntPtr Buffs, IntPtr Effects, IntPtr Conditions, IntPtr Pools, IntPtr Days) _applied;
+    private (IntPtr English, IntPtr Chinese, IntPtr Pack) _textAt;
+    private IReadOnlyList<TextEntry> _lines = Array.Empty<TextEntry>();
     private bool _isStale = true;
     private float _nextCheckAt;
 
@@ -73,11 +75,18 @@ internal sealed class RewardTables
 
         if (talents.Count == 0 || buffs.Count == 0 || effects.Count == 0 || pools.Count == 0) return;
 
-        if (!GameText.IsLoaded(cache._EnglishLanguageMap_k__BackingField, cache._ChineseLanguageMap_k__BackingField)) return;
+        // The game loads its text after its tables. Read before that, every game reward shows its text key
+        // (Talent_Name_30011) in the Rewards tab, and the names from the rewards file have nowhere to go.
+        if (GameText.Of(config) is not { } text) return;
 
         var tables = (talents.Pointer, buffs.Pointer, effects.Pointer, conditions.Pointer, pools.Pointer, days.Pointer);
 
-        if (tables == _applied && !_isStale) return;
+        if (tables == _applied && !_isStale)
+        {
+            if (text.Pointers != _textAt) Write(text, _lines);
+
+            return;
+        }
 
         if (tables == _applied) Undo();
         else Forget();
@@ -87,7 +96,7 @@ internal sealed class RewardTables
 
         try
         {
-            Write(config, cache, talents, buffs, effects, conditions, pools, days);
+            Write(config, cache, text, talents, buffs, effects, conditions, pools, days);
         }
         catch
         {
@@ -102,6 +111,7 @@ internal sealed class RewardTables
     private void Write(
         ConfigManager config,
         CustomCache cache,
+        GameText text,
         Il2CppSystem.Collections.Generic.Dictionary<int, Config_Talent> talents,
         Il2CppSystem.Collections.Generic.Dictionary<int, Config_Buff> buffs,
         Il2CppSystem.Collections.Generic.Dictionary<int, Config_Effect> effects,
@@ -133,7 +143,8 @@ internal sealed class RewardTables
 
         foreach (var edit in plan.Days) Day(days[edit.Day], edit);
 
-        WriteTexts(cache, plan.Texts);
+        _lines = plan.Texts;
+        Write(text, _lines);
         LastDayPatch.Use(plan.LastDays);
         OfferPatch.UseAlwaysOffered(plan.AlwaysOffered);
         Grants = plan.Grants;
@@ -344,26 +355,13 @@ internal sealed class RewardTables
         _ => nameof(Config_Talent),
     };
 
-    /// <summary>The game reads text from the map of the language in use; that may be one of these two or a third.</summary>
-    private static void WriteTexts(CustomCache cache, IReadOnlyList<TextEntry> texts)
+    /// <summary>Puts the rewards' names and descriptions in every text table the game has, and notes which tables those were.</summary>
+    private void Write(GameText text, IReadOnlyList<TextEntry> lines)
     {
-        var english = cache._EnglishLanguageMap_k__BackingField;
-        var chinese = cache._ChineseLanguageMap_k__BackingField;
-        var current = cache._LanguageMap_k__BackingField;
+        foreach (var line in lines) text.Write(line.Key, line.En, line.Zh);
 
-        foreach (var text in texts)
-        {
-            if (english != null) english[text.Key] = text.En;
-
-            if (chinese != null) chinese[text.Key] = text.Zh;
-
-            if (current != null && !IsSame(current, english) && !IsSame(current, chinese)) current[text.Key] = IsChinese(cache) ? text.Zh : text.En;
-        }
+        _textAt = text.Pointers;
     }
-
-    private static bool IsSame(LanguageMap map, LanguageMap? other) => other != null && map.Pointer == other.Pointer;
-
-    private static bool IsChinese(CustomCache cache) => cache._LanguageMap_k__BackingField?.Pointer == cache._ChineseLanguageMap_k__BackingField?.Pointer;
 
     private void Report(RewardPlan plan, List<string> problems)
     {

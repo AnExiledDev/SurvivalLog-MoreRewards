@@ -1,0 +1,88 @@
+using System.Text.RegularExpressions;
+using ExiledToolkit.Kit;
+using MoreRewards.Core;
+using Xunit;
+
+namespace MoreRewards.Tests;
+
+public class TextsTests
+{
+    // A line with its Chinese missing, or a {0} only one language has, shows the player a broken sentence.
+    [Fact]
+    public void Every_line_has_both_languages_with_the_same_slots()
+    {
+        Assert.NotEmpty(TextsCheck.Collect(typeof(Texts)));
+        Assert.Empty(TextsCheck.Problems(typeof(Texts)));
+    }
+
+    // page.js keeps only the English. A line it shows that the words leave out stays English for every player.
+    [Fact]
+    public void Every_line_the_page_shows_is_in_its_words()
+    {
+        var words = PageData.Words.Phrases.Select(phrase => phrase.En)
+            .Concat(PageData.Words.Counts.SelectMany(counted => new[] { counted.One.En, counted.Many.En }))
+            .ToHashSet();
+
+        Assert.NotEmpty(PageLines());
+        Assert.Empty(PageLines().Where(line => !words.Contains(line)));
+    }
+
+    // A word the page never shows is left over from an old version of the page, or the page lost a line.
+    [Fact]
+    public void Every_word_sent_to_the_page_is_on_it()
+    {
+        var page = PageScriptText();
+        var sections = Texts.Page.Sections.Select(section => section.En).ToHashSet();
+        var words = PageData.Words.Phrases.Select(phrase => phrase.En)
+            .Concat(PageData.Words.Counts.SelectMany(counted => new[] { counted.One.En, counted.Many.En }))
+            .Where(en => !sections.Contains(en));
+
+        Assert.Empty(words.Where(en => !page.Contains("'" + en + "'")));
+    }
+
+    [Fact]
+    public void A_list_of_names_uses_the_comma_of_its_language()
+    {
+        Assert.Equal("Axe, Saw", Blocker.List(new[] { "Axe", "Saw" }, Language.English));
+        Assert.Equal("斧头、锯子", Blocker.List(new[] { "斧头", "锯子" }, Language.Chinese));
+    }
+
+    // The crate toast names each item with its count where each language puts it.
+    [Fact]
+    public void A_supply_crate_item_puts_its_count_where_each_language_reads_it()
+    {
+        var item = Texts.Toast.CrateItem.With(3, "Rope");
+
+        Assert.Equal("3 Rope", item.Pick(false));
+        Assert.Equal("Rope x3", item.Pick(true));
+    }
+
+    // The quoted English of every tr(), boldLine(), timed() and chip on the page.
+    private static IReadOnlyList<string> PageLines()
+    {
+        var page = PageScriptText();
+        var literal = @"'((?:[^'\\]|\\.)*)'";
+        var patterns = new[]
+        {
+            @"\btr\(" + literal,
+            @"\bboldLine\(\w+, " + literal,
+            @"\btimed\([^,]+, " + literal + ", " + literal,
+            @"\['\w+', " + literal + @"\]",
+            @"\b(?:day|week|never): " + literal,
+            @"\btr\(\w+ \? " + literal + " : " + literal,
+        };
+
+        return patterns
+            .SelectMany(pattern => Regex.Matches(page, pattern).SelectMany(match => match.Groups.Cast<Group>().Skip(1).Where(group => group.Success).Select(group => group.Value)))
+            .Distinct()
+            .ToList();
+    }
+
+    private static string PageScriptText()
+    {
+        using var stream = typeof(TextsTests).Assembly.GetManifestResourceStream("MoreRewards.page.js") ?? throw new InvalidOperationException("page.js is not embedded in the test assembly");
+        using var reader = new StreamReader(stream);
+
+        return reader.ReadToEnd();
+    }
+}

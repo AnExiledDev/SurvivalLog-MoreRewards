@@ -24,8 +24,15 @@ internal sealed class PageScript
         Install();
     }
 
-    /// <summary>What the plugin sends when the page answers that the script is missing.</summary>
-    public void Install() => _engine.Execute(Resource("MoreRewards.page.js"));
+    /// <summary>What the plugin sends when the page answers that the script is missing: the Toolkit's text.js, then page.js.</summary>
+    public void Install()
+    {
+        _engine.Execute(Resource("ExiledToolkit.text.js"));
+        _engine.Execute(Resource("MoreRewards.page.js"));
+    }
+
+    /// <summary>The page's words for one language, as the plugin sends them with the setup.</summary>
+    public void Words(bool isChinese) => _engine.Execute(MoreRewards.Core.PageData.Words.Script(isChinese));
 
     /// <summary>The Toolkit's page API arriving after More Rewards' script.</summary>
     public void LoadToolkit() => _engine.Execute(Resource("ExiledToolkit.api.js"));

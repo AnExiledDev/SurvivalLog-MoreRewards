@@ -15,12 +15,12 @@ using MoreRewards.Core;
 namespace MoreRewards;
 
 [BepInPlugin(Guid, "More Rewards", Version)]
-[BepInDependency(ExiledToolkit.Plugin.Guid, ">=0.30.1")]
+[BepInDependency(ExiledToolkit.Plugin.Guid, ">=0.33.0")]
 [BepInDependency(WindLink.Guid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.morerewards";
-    private const string Version = "0.12.7";
+    private const string Version = "0.12.8";
     private const long MaxLogBytes = 1024 * 1024;
     private const string RewardsFileName = "MoreRewards.Rewards.json";
 
@@ -227,7 +227,7 @@ public sealed class Plugin : BasePlugin
         actions = new RewardActions(page, catalog, interest, board, budget, log.Write);
         OfferPatch.Apply(hooks, log.Write);
         ListPatch.Apply(hooks, log.Write);
-        BuyPatch.Apply(hooks, grants, actions.Tell, log.Write);
+        BuyPatch.Apply(hooks, grants, actions.Toast, log.Write);
         RewardsTicker.Checks.Add(page.Tick);
         RewardsTicker.Checks.Add(actions.Tick);
         RewardsTicker.Checks.Add(catalog.Tick);

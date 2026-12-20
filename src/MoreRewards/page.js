@@ -145,50 +145,23 @@
     '.toast2{position:fixed;left:50%;top:40px;transform:translateX(-50%);z-index:300;background:rgba(20,16,12,0.95);border:1px solid var(--border-highlight);color:var(--text-main);padding:10px 22px;font-size:16px}'
   ];
 
-  var TEXT = {
-    perm: ['PERMANENT', '永久'],
-    once: ['ONE-TIME', '一次性'],
-    ban: ['Ban', '禁用'],
-    lock: ['Lock: keep it through refreshes and into tomorrow', '锁定：刷新和第二天都会保留它'],
-    unlock: ['Locked: kept through refreshes and into tomorrow. Click again to unlock.', '已锁定：刷新和第二天都会保留。再点一次解除锁定。'],
-    full: ['All locks are in use. Unlock a card first.', '锁定已用完，先解除一张的锁定。'],
-    interest: ['Interest tomorrow: +', '明日利息：+'],
-    cashOut: ['Cash when you leave: $', '离开时换成现金：$'],
-    shop: ['SHOP', '商 店'],
-    pricesNow: ['Prices now: card price ', '当前价格：卡片价格 '],
-    eachBuy: ['Each purchase adds ', '每次购买再涨 '],
-    day: ['resets every day', '每天重置'],
-    week: ['resets every 7 days', '每 7 天重置'],
-    never: ['never resets', '不重置'],
-    left: ['purchases left today: ', '今日还可购买 '],
-    search: ['Search rewards by name or what they do', '搜索奖励名称或描述'],
-    onlyBuyable: ['Only what I can buy', '只看可购买'],
-    own: ['Survival points: ', '拥有生存点：'],
-    shopNote: ['You can buy any reward the game could offer you here, even ones that would not show up today.', '游戏可能给你的任何奖励都能在这里买到，今天不会出现的也可以。'],
-    buy: ['BUY', '购买'],
-    early: ['Needs another reward first: double price', '还没获得前置奖励：双倍价格'],
-    noBuys: ['No shop purchases left today', '今日购买次数已用完'],
-    none: ['No reward matches.', '没有匹配的奖励。'],
-    bans: ['BANS', '禁用列表'],
-    bansNote: ['Removing a ban lets its rewards be offered again and gives back ', '解除禁用后，这些奖励可以再次出现，并退还禁用花费的 '],
-    bansNoteEnd: ['% of what it cost.', '%。'],
-    noBans: ['Nothing is banned this run.', '本局没有禁用任何奖励。'],
-    remove: ['REMOVE', '解除'],
-    settings: ['SETTINGS', '设 置'],
-    settingsNote: ['More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.', '更多奖励的设置。修改会保存并立即生效，标明需要重启的除外。'],
-    restart: ['takes effect after a restart', '重启游戏后生效'],
-    on: ['ON', '开'],
-    off: ['OFF', '关']
-  };
+  // The page keeps only the English. The mod sends the words for the game's language as window.__slmorerewardsWords
+  // (Texts.Page in the mod), and tr() looks each line up there.
 
-  var SECTIONS = { General: '通用', Rewards: '奖励', Interest: '利息', Locks: '锁定', Cards: '卡片', Shop: '商店' };
-
-  var CATS = [['all', 'All', '全部'], ['body', 'Body', '身体'], ['food', 'Food', '食物'], ['farming', 'Farming', '种植'], ['recipes', 'Recipes', '配方'],
-    ['cooking', 'Cooking', '烹饪'], ['traps', 'Traps', '陷阱'], ['trade', 'Trade', '交易'], ['power', 'Power', '电力'], ['airdrops', 'Airdrops', '空投'],
-    ['skills', 'Skills', '技能'], ['defense', 'Defense', '防御'], ['storage', 'Storage', '储物'], ['crafting', 'Crafting', '制作'], ['speed', 'Speed', '速度']];
+  // The shop's category chips, keyed by the category the mod gives a reward.
+  var CATS = [['all', 'All'], ['body', 'Body'], ['food', 'Food'], ['farming', 'Farming'], ['recipes', 'Recipes'], ['cooking', 'Cooking'],
+    ['traps', 'Traps'], ['trade', 'Trade'], ['power', 'Power'], ['airdrops', 'Airdrops'], ['skills', 'Skills'], ['defense', 'Defense'],
+    ['storage', 'Storage'], ['crafting', 'Crafting'], ['speed', 'Speed']];
 
   // The shop's how-long-it-lasts filter, keyed by the kind lifeLabel gives.
-  var LIVES = [['all', 'All', '全部'], ['perm', 'Permanent', '永久'], ['once', 'One-time', '一次性'], ['timed', 'Temporary', '限时']];
+  var LIVES = [['all', 'All'], ['perm', 'Permanent'], ['once', 'One-time'], ['timed', 'Temporary']];
+
+  // How the shop's price rise resets, by the setting's value.
+  var RESETS = {
+    day: 'Each purchase adds {0}, resets every day',
+    week: 'Each purchase adds {0}, resets every 7 days',
+    never: 'Each purchase adds {0}, never resets'
+  };
 
   var notes = [];
   var shownShape = '';
@@ -231,11 +204,11 @@
   // What the shop lists for a search: the category chips and the how-long-it-lasts chips with their counts, and the
   // rows in the chosen category and kind, the ones that can be bought first, cheapest first. Each set of counts follows
   // the other filter, and a choice with nothing in it falls back to all. With no buys left today every row says so.
-  function shopList(data, view, lang) {
+  function shopList(data, view) {
     var query = (view.query || '').trim().toLowerCase();
-    var noBuys = data.left === 0 ? say(TEXT.noBuys, lang) : null;
+    var noBuys = data.left === 0 ? tr('No shop purchases left today') : null;
     var matching = data.rows.map(function (row) {
-      return { row: row, life: lifeLabel(row.life, lang).kind, why: row.why || noBuys, isPoor: !row.why && !noBuys && row.price > data.points };
+      return { row: row, life: lifeLabel(row.life).kind, why: row.why || noBuys, isPoor: !row.why && !noBuys && row.price > data.points };
     }).filter(function (entry) {
       if (view.onlyBuyable && (entry.why || entry.isPoor)) return false;
 
@@ -256,9 +229,9 @@
 
     return {
       cat: cat,
-      cats: chipsOf(CATS, catCounts, lang),
+      cats: chipsOf(CATS, catCounts),
       life: life,
-      lives: chipsOf(LIVES, lifeCounts, lang),
+      lives: chipsOf(LIVES, lifeCounts),
       rows: rows
     };
   }
@@ -275,35 +248,41 @@
     return counts;
   }
 
-  function chipsOf(list, counts, lang) {
-    return list.filter(function (c) { return counts[c[0]]; }).map(function (c) { return { key: c[0], label: lang === 'zh' ? c[2] : c[1], count: counts[c[0]] }; });
+  function chipsOf(list, counts) {
+    return list.filter(function (c) { return counts[c[0]]; }).map(function (c) { return { key: c[0], label: tr(c[1]), count: counts[c[0]] }; });
   }
 
   // A card's or shop row's label from how long its reward lasts, in game seconds: below 0 is permanent, 0 is one-time,
   // and anything else is how long, in whole days from 2 days up, otherwise in hours or minutes.
-  function lifeLabel(seconds, lang) {
-    var isZh = lang === 'zh';
+  function lifeLabel(seconds) {
+    if (seconds === undefined || seconds === null || seconds < 0) return { kind: 'perm', text: tr('PERMANENT') };
 
-    if (seconds === undefined || seconds === null || seconds < 0) return { kind: 'perm', text: say(TEXT.perm, lang) };
+    if (seconds === 0) return { kind: 'once', text: tr('ONE-TIME') };
 
-    if (seconds === 0) return { kind: 'once', text: say(TEXT.once, lang) };
+    if (seconds >= 2 * 86400 && seconds % 86400 === 0) return timed(seconds / 86400, '{0} DAY', '{0} DAYS');
 
-    var count = Math.round(seconds / 60);
-    var unit = isZh ? '分钟' : ' MIN';
+    if (seconds % 3600 === 0) return timed(seconds / 3600, '{0} HOUR', '{0} HOURS');
 
-    if (seconds >= 2 * 86400 && seconds % 86400 === 0) {
-      count = seconds / 86400;
-      unit = isZh ? '天' : ' DAYS';
-    } else if (seconds % 3600 === 0) {
-      count = seconds / 3600;
-      unit = isZh ? '小时' : count === 1 ? ' HOUR' : ' HOURS';
-    }
-
-    return { kind: 'timed', text: isZh ? '持续' + count + unit : count + unit };
+    return timed(Math.round(seconds / 60), '{0} MIN', '{0} MIN');
   }
 
-  function say(text, lang) {
-    return text[lang === 'zh' ? 1 : 0];
+  function timed(count, one, many) {
+    return { kind: 'timed', text: window.ExiledText.count(window.__slmorerewardsWords, one, many, count) };
+  }
+
+  // A line in the game's language, with {0}, {1}, ... filled in from the rest of the arguments.
+  function tr(en) {
+    return window.ExiledText.tr.apply(null, [window.__slmorerewardsWords].concat(Array.prototype.slice.call(arguments)));
+  }
+
+  // Adds a line to parent with each {n} filled in from values, in bold.
+  function boldLine(parent, en, values) {
+    var doc = parent.ownerDocument;
+
+    tr(en).split(/\{(\d+)\}/).forEach(function (part, i) {
+      if (i % 2) parent.appendChild(el(doc, 'b', '', String(values[+part])));
+      else if (part) parent.appendChild(el(doc, 'span', '', part));
+    });
   }
 
   // ---------- Talking to the plugin ----------
@@ -434,10 +413,6 @@
 
   function lang() {
     return setupData ? setupData.lang : 'en';
-  }
-
-  function t(text) {
-    return say(text, lang());
   }
 
   // ---------- The rewards page ----------
@@ -591,7 +566,7 @@
   }
 
   function addLife(cardEl, card) {
-    var label = lifeLabel(setupData.life ? setupData.life[card.id] : undefined, lang());
+    var label = lifeLabel(setupData.life ? setupData.life[card.id] : undefined);
 
     cardEl.insertBefore(el(cardEl.ownerDocument, 'span', 'mr-life ' + label.kind, label.text), cardEl.firstChild);
   }
@@ -599,7 +574,7 @@
   function addActs(cardEl, card, slot) {
     var doc = cardEl.ownerDocument;
     var acts = el(doc, 'div', 'mr-acts');
-    var ban = acts.appendChild(button(doc, 'ban', t(TEXT.ban), function () { post('ban|' + card.id + '|' + slotIndex(slot)); }));
+    var ban = acts.appendChild(button(doc, 'ban', tr('Ban'), function () { post('ban|' + card.id + '|' + slotIndex(slot)); }));
 
     if (setupData.banCost > 0) ban.appendChild(el(doc, 'b', '', String(setupData.banCost)));
 
@@ -614,7 +589,8 @@
 
     if (!tip || !tip.isConnected) tip = cardEl.__slmrTip = cardEl.querySelector('.pin-tip');
 
-    var text = card.pinned ? t(TEXT.unlock) : locked < setupData.maxLocked ? t(TEXT.lock) + ' (' + locked + '/' + setupData.maxLocked + ')' : t(TEXT.full);
+    var text = card.pinned ? tr('Locked: kept through refreshes and into tomorrow. Click again to unlock.') : locked < setupData.maxLocked
+      ? tr('Lock: keep it through refreshes and into tomorrow ({0}/{1})', locked, setupData.maxLocked) : tr('All locks are in use. Unlock a card first.');
 
     if (!tip || tip.textContent === text) return;
 
@@ -651,9 +627,9 @@
 
   function footLines(left, points) {
     var foot = ownChild(left, '__slmrFoot', '.mr-foot') || (left.__slmrFoot = left.appendChild(el(left.ownerDocument, 'div', 'mr-foot')));
-    var lines = [t(TEXT.interest) + interest(points, setupData.rate, setupData.cap)];
+    var lines = [tr('Interest tomorrow: +{0}', interest(points, setupData.rate, setupData.cap))];
 
-    if (setupData.cashOut > 0) lines.push(t(TEXT.cashOut) + points * setupData.cashOut);
+    if (setupData.cashOut > 0) lines.push(tr('Cash when you leave: ${0}', points * setupData.cashOut));
 
     var key = lines.join('\n');
 
@@ -676,20 +652,20 @@
     removeChildren(box);
 
     if (setupData.shop) {
-      box.appendChild(button(doc, 'ghost-btn mr-shop-btn', t(TEXT.shop), function () {
+      box.appendChild(button(doc, 'ghost-btn mr-shop-btn', tr('SHOP'), function () {
         isShopAsked = true;
         post('shop');
       }));
     }
 
     if (setupData.ban) {
-      box.appendChild(button(doc, 'ghost-btn mr-bans-btn', t(TEXT.bans), function () {
+      box.appendChild(button(doc, 'ghost-btn mr-bans-btn', tr('BANS'), function () {
         asked.bans = true;
         post('bans');
       }));
     }
 
-    box.appendChild(button(doc, 'ghost-btn mr-set-btn', t(TEXT.settings), function () {
+    box.appendChild(button(doc, 'ghost-btn mr-set-btn', tr('SETTINGS'), function () {
       asked.settings = true;
       post('settings');
     }));
@@ -818,33 +794,29 @@
     var rate = panel.querySelector('.rate');
     var foot = panel.querySelector('.shop-ft');
 
-    panel.querySelector('h2').textContent = t(TEXT.shop);
-    panel.querySelector('input').placeholder = t(TEXT.search);
-    panel.querySelector('.only-buyable').textContent = t(TEXT.onlyBuyable);
+    panel.querySelector('h2').textContent = tr('SHOP');
+    panel.querySelector('input').placeholder = tr('Search rewards by name or what they do');
+    panel.querySelector('.only-buyable').textContent = tr('Only what I can buy');
 
     removeChildren(rate);
-    rate.appendChild(el(doc, 'span', '', t(TEXT.pricesNow)));
-    rate.appendChild(el(doc, 'b', '', '+' + shopData.rise + '%'));
+    boldLine(rate, 'Prices now: card price {0}', ['+' + shopData.rise + '%']);
     rate.appendChild(doc.createElement('br'));
-    rate.appendChild(el(doc, 'span', '', t(TEXT.eachBuy)));
-    rate.appendChild(el(doc, 'b', '', setupData ? setupData.shopIncrease + '%' : ''));
-    rate.appendChild(el(doc, 'span', '', ', ' + t(TEXT[setupData ? setupData.shopReset : 'day'] || TEXT.day)));
+    boldLine(rate, RESETS[setupData ? setupData.shopReset : 'day'] || RESETS.day, [setupData ? setupData.shopIncrease + '%' : '']);
 
     if (shopData.left !== null && shopData.left !== undefined) {
-      rate.appendChild(el(doc, 'span', '', DOT + t(TEXT.left)));
-      rate.appendChild(el(doc, 'b', '', String(shopData.left)));
+      rate.appendChild(el(doc, 'span', '', DOT));
+      boldLine(rate, 'purchases left today: {0}', [shopData.left]);
     }
 
     removeChildren(foot);
-    foot.appendChild(el(doc, 'span', '', t(TEXT.own)));
-    foot.appendChild(el(doc, 'b', '', String(shopData.points)));
+    boldLine(foot, 'Survival points: {0}', [shopData.points]);
     foot.appendChild(el(doc, 'span', 'sp'));
-    foot.appendChild(el(doc, 'span', '', t(TEXT.shopNote)));
+    foot.appendChild(el(doc, 'span', '', tr('You can buy any reward the game could offer you here, even ones that would not show up today.')));
   }
 
   function drawShopList(panel) {
     var doc = panel.ownerDocument;
-    var view = shopList(shopData, shopView, lang());
+    var view = shopList(shopData, shopView);
     var cats = panel.querySelector('.shop-cats');
     var list = panel.querySelector('.shop-list');
 
@@ -855,7 +827,7 @@
     drawChips(panel, cats, view.cats, view.cat, 'cat');
     removeChildren(list);
 
-    if (!view.rows.length) list.appendChild(el(doc, 'div', 'shop-none', t(TEXT.none)));
+    if (!view.rows.length) list.appendChild(el(doc, 'div', 'shop-none', tr('No reward matches.')));
 
     view.rows.forEach(function (entry) { list.appendChild(shopRow(doc, entry)); });
   }
@@ -893,7 +865,7 @@
     }
 
     if (setupData && setupData.labels) {
-      var label = lifeLabel(row.life, lang());
+      var label = lifeLabel(row.life);
 
       name.appendChild(el(doc, 'span', 'tag ' + label.kind, label.text));
     }
@@ -901,12 +873,12 @@
     text.appendChild(el(doc, 'div', 'd', row.desc));
 
     if (entry.why) text.appendChild(el(doc, 'div', 'why', entry.why));
-    else if (row.early) text.appendChild(el(doc, 'div', 'early', t(TEXT.early)));
+    else if (row.early) text.appendChild(el(doc, 'div', 'early', tr('Needs another reward first: double price')));
 
     price.appendChild(el(doc, 's', '', String(row.cost)));
     price.appendChild(el(doc, 'span', '', String(row.price)));
 
-    if (!entry.why && !entry.isPoor) buy.appendChild(button(doc, '', t(TEXT.buy), function () { post('shopbuy|' + row.id); }));
+    if (!entry.why && !entry.isPoor) buy.appendChild(button(doc, '', tr('BUY'), function () { post('shopbuy|' + row.id); }));
 
     line.appendChild(text);
     line.appendChild(buy);
@@ -962,25 +934,25 @@
   function drawBans(doc) {
     if (!bansData) return;
 
-    var list = openPane(doc, 'bans', t(TEXT.bans), t(TEXT.bansNote) + bansData.refund + t(TEXT.bansNoteEnd));
+    var list = openPane(doc, 'bans', tr('BANS'), tr('Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.', bansData.refund));
 
-    if (!bansData.rows.length) list.appendChild(el(doc, 'div', 'mr-pane-none', t(TEXT.noBans)));
+    if (!bansData.rows.length) list.appendChild(el(doc, 'div', 'mr-pane-none', tr('Nothing is banned this run.')));
 
     bansData.rows.forEach(function (row) {
       var line = list.appendChild(el(doc, 'div', 'mr-row mr-ban'));
 
-      line.appendChild(el(doc, 'div', 'txt')).appendChild(el(doc, 'div', 'n', row.names.join(lang() === 'zh' ? '、' : ', ')));
+      line.appendChild(el(doc, 'div', 'txt')).appendChild(el(doc, 'div', 'n', row.names.join(tr(', '))));
 
       if (row.refund > 0) line.appendChild(el(doc, 'span', 'r', '+' + row.refund));
 
-      line.appendChild(button(doc, '', t(TEXT.remove), function () { post('unban|' + row.id); }));
+      line.appendChild(button(doc, '', tr('REMOVE'), function () { post('unban|' + row.id); }));
     });
   }
 
   function drawSettings(doc) {
     if (!settingsData) return;
 
-    var list = openPane(doc, 'settings', t(TEXT.settings), t(TEXT.settingsNote));
+    var list = openPane(doc, 'settings', tr('SETTINGS'), tr('More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.'));
     var section = '';
 
     settingsData.rows.forEach(function (row) {
@@ -988,7 +960,7 @@
 
       if (row.section !== section) {
         section = row.section;
-        list.appendChild(el(doc, 'h3', '', lang() === 'zh' && SECTIONS[section] ? SECTIONS[section] : section));
+        list.appendChild(el(doc, 'h3', '', tr(section)));
       }
 
       list.appendChild(settingRow(doc, row));
@@ -1001,14 +973,14 @@
     var name = text.appendChild(el(doc, 'div', 'n', row.name));
     var controls = line.appendChild(el(doc, 'div', 'ctl'));
 
-    if (row.restart) name.appendChild(el(doc, 'span', 'rs', t(TEXT.restart)));
+    if (row.restart) name.appendChild(el(doc, 'span', 'rs', tr('takes effect after a restart')));
 
     text.appendChild(el(doc, 'div', 'd', row.desc));
 
     if (row.kind === 'bool') {
       var isOn = row.value === 'true';
 
-      controls.appendChild(button(doc, isOn ? 'on' : 'off', t(isOn ? TEXT.on : TEXT.off), function () { setSetting(row, isOn ? 'false' : 'true'); }));
+      controls.appendChild(button(doc, isOn ? 'on' : 'off', tr(isOn ? 'ON' : 'OFF'), function () { setSetting(row, isOn ? 'false' : 'true'); }));
     } else if (row.kind === 'choice') {
       var chips = controls.appendChild(el(doc, 'div', 'chips'));
 

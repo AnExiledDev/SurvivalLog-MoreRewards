@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.8
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.33.0 or newer.
+- If you play with a community translation pack, the names and descriptions of the rewards the mod adds or changes now show. Before, you could see text keys in their place.
+
 ## 0.12.7
 
 - Fixed: a free reward the game refuses to sell could still pay out its lottery ticket or supply crate.

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Threading;
 using ExiledToolkit.Web;
 using MoreRewards.Core;
@@ -111,13 +112,14 @@ internal sealed class RewardPage
     /// <summary>The web view's callback; it only stores the answer for the next frame.</summary>
     private void TakeReply(string? result) => Interlocked.Exchange(ref _reply, result ?? "");
 
-    private string Script()
-    {
-        if (_script != null) return _script;
+    /// <summary>page.js, after the Toolkit's text.js, which it shows its words with.</summary>
+    private string Script() => _script ??= Read(typeof(WebPage).Assembly, WebPage.Text) + "\n;" + Read(typeof(RewardPage).Assembly, ScriptResource);
 
-        using var stream = typeof(RewardPage).Assembly.GetManifestResourceStream(ScriptResource) ?? throw new InvalidOperationException(ScriptResource + " is not embedded");
+    private static string Read(Assembly assembly, string resource)
+    {
+        using var stream = assembly.GetManifestResourceStream(resource) ?? throw new InvalidOperationException(resource + " is not embedded");
         using var reader = new StreamReader(stream);
 
-        return _script = reader.ReadToEnd();
+        return reader.ReadToEnd();
     }
 }

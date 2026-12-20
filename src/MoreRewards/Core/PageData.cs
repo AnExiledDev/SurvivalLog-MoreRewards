@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using ExiledToolkit.Web;
 
 namespace MoreRewards.Core;
 
@@ -45,7 +46,12 @@ public static class PageData
     /// <summary>The mod was turned off: the page takes its buttons off the rewards screen.</summary>
     public const string OffCall = "window.__slmorerewards && window.__slmorerewards.off()";
 
-    public static string SetupCall(PageSetup setup) => "window.__slmorerewards && window.__slmorerewards.setup(" + Setup(setup) + ")";
+    /// <summary>The words page.js shows (<see cref="Texts.Page"/>), sent with every setup so they follow the game's language.</summary>
+    public static readonly PageWords Words = new("window.__slmorerewardsWords",
+        Texts.Page.Lines.Concat(Texts.Page.Sections).Concat(Texts.Page.Categories.Select(chip => chip.Label)).Concat(Texts.Page.Lives.Select(chip => chip.Label)),
+        Texts.Page.Counts);
+
+    public static string SetupCall(PageSetup setup) => Words.Script(setup.Language.IsChinese()) + "window.__slmorerewards && window.__slmorerewards.setup(" + Setup(setup) + ")";
 
     public static string ShopCall(IReadOnlyList<ShopRow> rows, int points, int? leftToday, int rise, Language language) =>
         ShopOf(rows).Call(points, leftToday, rise, language);

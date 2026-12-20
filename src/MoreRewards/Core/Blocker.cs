@@ -35,29 +35,34 @@ public static class Blocker
     /// <param name="allowsEarly">The shop sells rewards before their needs are met (at double price).</param>
     public static string? Why(RewardFacts facts, int day, Language language, bool allowsEarly = false)
     {
-        if (!facts.IsAvailable) return Say(language, "Switched off in the game", "游戏中已关闭");
+        var isChinese = language.IsChinese();
 
-        if (facts.IsBanned) return Say(language, "Banned this run", "本局已禁用");
+        if (!facts.IsAvailable) return Texts.Why.SwitchedOff.Pick(isChinese);
 
-        if (facts.IsOwned && !facts.IsReget) return Say(language, "You own it", "已拥有");
+        if (facts.IsBanned) return Texts.Why.Banned.Pick(isChinese);
 
-        if (facts.IsModeBlocked) return Say(language, "Not in this game mode", "当前模式不可用");
+        if (facts.IsOwned && !facts.IsReget) return Texts.Why.Owned.Pick(isChinese);
 
-        if (facts.OnlyFor.Count > 0) return language == Language.Chinese ? "仅限 " + string.Join("、", facts.OnlyFor) : "For " + string.Join(", ", facts.OnlyFor) + " only";
+        if (facts.IsModeBlocked) return Texts.Why.ModeBlocked.Pick(isChinese);
 
-        if (facts.FromDay > day) return language == Language.Chinese ? "第 " + facts.FromDay + " 天起" : "From day " + facts.FromDay;
+        if (facts.OnlyFor.Count > 0) return Texts.Why.OnlyFor.Say(isChinese, List(facts.OnlyFor, language));
+
+        if (facts.FromDay > day) return Texts.Why.FromDay.Say(isChinese, facts.FromDay);
 
         if (facts.MissingNeeds.Count > 0)
         {
             if (allowsEarly) return null;
 
-            return language == Language.Chinese ? "需要先获得 " + string.Join("、", facts.MissingNeeds) : "Needs " + string.Join(", ", facts.MissingNeeds) + " first";
+            return Texts.Why.Needs.Say(isChinese, List(facts.MissingNeeds, language));
         }
 
-        return facts.IsValid ? null : Say(language, "Not available yet", "暂不可用");
+        return facts.IsValid ? null : Texts.Why.NotYet.Pick(isChinese);
     }
 
-    public static string NoBuysLeft(Language language) => Say(language, "No shop purchases left today", "今日购买次数已用完");
+    public static string NoBuysLeft(Language language) => Texts.Why.NoBuysLeft.Pick(language.IsChinese());
 
-    public static string Say(Language language, string english, string chinese) => language == Language.Chinese ? chinese : english;
+    /// <summary>The names one after another, with the comma the language uses.</summary>
+    public static string List(IEnumerable<string> names, Language language) => string.Join(Texts.ListComma.Pick(language.IsChinese()), names);
+
+    public static bool IsChinese(this Language language) => language == Language.Chinese;
 }

@@ -184,7 +184,7 @@ internal sealed class RewardActions
                 Ac_RogueSelect_WebPinChanged.SendAction(results._pinnedPlanId);
                 break;
             case LockMove.Full:
-                Toast(Say($"All {maxLocked} locks are in use", $"{maxLocked} 个锁定已全部使用"));
+                Tell(Texts.Toast.LocksFull.With(maxLocked));
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(id), id, "unknown lock move");
@@ -207,7 +207,7 @@ internal sealed class RewardActions
 
         if (settings.BanCost > 0 && !results.TrySpendSurvivalPoint(settings.BanCost))
         {
-            Toast(Say($"Banning costs {settings.BanCost} survival points", $"禁用需要 {settings.BanCost} 生存点"));
+            Tell(Texts.Toast.BanCost.With(settings.BanCost));
 
             return;
         }
@@ -219,14 +219,12 @@ internal sealed class RewardActions
         if (isFree) LiveScreen.UseFreeBan();
 
         Release(results, gone);
-        Toast(Say("Banned: ", "已禁用：") + Names(gone) + (isFree ? FreeBansText(LiveScreen.FreeBansLeft) : ""));
+        Tell(isFree ? Texts.Toast.BannedFree.With(Names(gone), LiveScreen.FreeBansLeft) : Texts.Toast.Banned.With(Names(gone)));
         SwapOut(results, planning, state, RunGame.Day(), gone);
     }
 
-    private static string FreeBansText(int left) => Say($" (free ban, {left} left)", $"（免费禁用，剩余 {left} 次）");
-
-    /// <summary>Shows <paramref name="english"/> or <paramref name="chinese"/> on the rewards screen, for the game's language.</summary>
-    public void Tell(string english, string chinese) => Toast(Say(english, chinese));
+    /// <summary>Shows <paramref name="line"/> on the rewards screen, in the game's language.</summary>
+    private void Tell(FilledPhrase line) => Toast(line.Pick(GameLanguage.IsChinese()));
 
     private void SendBans()
     {
@@ -250,7 +248,7 @@ internal sealed class RewardActions
             Refund(results, refund);
 
             _log($"unbanned {string.Join(", ", ban.Members)}, refunded {refund} survival points");
-            Toast(Say("Ban removed: ", "已解除禁用：") + Names(ban.Members) + (refund > 0 ? Say($" (+{refund} survival points)", $"（+{refund} 生存点）") : ""));
+            Tell(refund > 0 ? Texts.Toast.UnbannedRefund.With(Names(ban.Members), refund) : Texts.Toast.Unbanned.With(Names(ban.Members)));
         }
 
         SendBans();
@@ -268,7 +266,7 @@ internal sealed class RewardActions
         SendSettings();
     }
 
-    private string Names(IEnumerable<int> ids) => string.Join(Say(", ", "、"), ids.Select(_catalog.NameOf));
+    private string Names(IEnumerable<int> ids) => Blocker.List(ids.Select(_catalog.NameOf), CurrentLanguage());
 
     /// <summary>Pays points back as an undone spend, so the run's points gained and spent (and the achievements on them) do not grow.</summary>
     private static void Refund(SurvivalResultsManager results, int points)
@@ -398,7 +396,7 @@ internal sealed class RewardActions
 
         if (results.GetSurvivalPoint() < price || (extra > 0 && !results.TrySpendSurvivalPoint(extra)))
         {
-            Toast(Say($"Not enough survival points ({price} needed)", $"生存点不足（需要 {price}）"));
+            Tell(Texts.Toast.TooPoor.With(price));
 
             return;
         }
@@ -446,11 +444,10 @@ internal sealed class RewardActions
         return shown != null && slot >= 0 && slot < shown.Count && shown[slot] == id;
     }
 
-    private void Toast(string text) => _page.Send(PageData.ToastCall(text));
+    /// <summary>Shows <paramref name="text"/>, already in the game's language, on the rewards screen.</summary>
+    public void Toast(string text) => _page.Send(PageData.ToastCall(text));
 
     private static Language CurrentLanguage() => GameLanguage.IsChinese() ? Language.Chinese : Language.English;
-
-    private static string Say(string english, string chinese) => Blocker.Say(CurrentLanguage(), english, chinese);
 
     /// <summary>A shop list being built, and what it was asked with; the points held are read when it is sent.</summary>
     private sealed record ShopOrder(SlicedJob Job, ShopJson Json, ScreenSettings Settings, ShopTally Tally, Language Language);
