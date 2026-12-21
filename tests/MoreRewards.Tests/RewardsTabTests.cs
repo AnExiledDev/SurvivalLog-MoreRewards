@@ -1,11 +1,14 @@
+using ExiledToolkit.Web;
 using Jint;
+using MoreRewards.Core;
 using Xunit;
 
 namespace MoreRewards.Tests;
 
 /// <summary>
 /// rewards-tab.js as the plugin ships it, on the reward editor from Exiled's Toolkit's source (editor.js), run in
-/// Jint. Only what the tab sets up when it loads: drawing it needs a page.
+/// Jint with the words the plugin puts on the page ahead of them. Only what the tab sets up when it loads: drawing it
+/// needs a page.
 /// </summary>
 public class RewardsTabTests
 {
@@ -14,10 +17,116 @@ public class RewardsTabTests
     public RewardsTabTests()
     {
         _engine.Execute("var window = this;");
+        _engine.Execute(Resource("ExiledToolkit.text.js"));
+        _engine.Execute(EditorWords.ChineseScript);
         _engine.Execute(Resource("ExiledToolkit.editor.js"));
         // Keep the tab's side (T) and its editor (ed) so the tests can reach them, and what T said when make ran.
         _engine.Execute("var make = window.ExiledEditor.make; window.ExiledEditor.make = function (t) { window.T = t; window.addsUpAtMake = t.levelsAddUp; window.ed = make(t); return window.ed; };");
+        _engine.Execute(RewardsTabTexts.Words().ChineseScript);
         _engine.Execute(Resource("MoreRewards.rewards-tab.js"));
+    }
+
+    // The game reads the reward files in English and Chinese only, so every line the tab writes for the mod's effects
+    // needs its Chinese in RewardFileText. A missing one writes English into the Chinese file.
+    [Fact]
+    public void Every_effect_the_mod_adds_writes_its_lines_in_both_languages()
+    {
+        var problems = Text("""
+            ed.FX.filter(function (f) { return f.src === 'mr'; }).map(function (f) {
+              var v = {};
+              f.params.forEach(function (p) { v[p.key] = Array.isArray(p.def) ? p.def[0] : p.def; });
+              var out = [];
+              [f.desc(v, false), f.line(v, false)].forEach(function (t) { if (/[{}\u4e00-\u9fff]/.test(t)) out.push(f.id + ' en: ' + t); });
+              [f.desc(v, true), f.line(v, true)].forEach(function (t) { if (/[A-Za-z{}]/.test(t)) out.push(f.id + ' zh: ' + t); });
+              if (!/[\u4e00-\u9fff]/.test(f.desc(v, true))) out.push(f.id + ' zh desc: ' + f.desc(v, true));
+              return out.join('\n');
+            }).filter(Boolean).join('\n')
+            """);
+
+        Assert.True(problems == "", problems);
+    }
+
+    // A count reads right at 1 in English. Each of these can be set to 1 in the tab.
+    [Theory]
+    [InlineData("mr:more-cards", "The rewards screen shows 1 more card.", "生存规划多显示1张卡片")]
+    [InlineData("mr:more-locks", "Lock 1 more card on the rewards screen.", "可多锁定1张卡片")]
+    [InlineData("mr:free-refresh", "1 free refresh every day.", "每天1次免费刷新")]
+    [InlineData("mr:ban-tokens", "1 free ban of cards you never want to see.", "获得1次免费禁用")]
+    public void An_effect_with_a_number_of_one_reads_right(string id, string english, string chinese)
+    {
+        _engine.Execute($"var v = {{ IntValue0: 1 }}; var f = ed.FX_BY_ID['{id}'];");
+
+        Assert.Equal(english, Text("f.desc(v, false)"));
+        Assert.Equal(chinese, Text("f.desc(v, true)"));
+    }
+
+    [Fact]
+    public void The_level_lines_read_right_at_one()
+    {
+        Assert.Equal("1 free a day", Text("ed.FX_BY_ID['mr:free-refresh'].line({ IntValue0: 1 }, false)"));
+        Assert.Equal("1 item", Text("ed.FX_BY_ID['mr:supply-crate'].line({ Items: [5] }, false)"));
+        Assert.Equal("3 items", Text("ed.FX_BY_ID['mr:supply-crate'].line({ Items: [5, 6, 7] }, false)"));
+        Assert.Equal("3件", Text("ed.FX_BY_ID['mr:supply-crate'].line({ Items: [5, 6, 7] }, true)"));
+    }
+
+    // The card preview shows the cost the way the game's card will.
+    [Fact]
+    public void The_card_preview_says_1_survival_point()
+    {
+        Load("""{ "rewards": [ { "id": 31271 } ] }""");
+        _engine.Execute("T.st.pvLang = 'en'; T.st.lv = 0; T.st.entries[0].levels[0].cost = 1;");
+
+        Assert.Contains("Cost <b>1</b> survival point<", Text("T.previewHtml(T.st.entries[0])"));
+
+        _engine.Execute("T.st.entries[0].levels[0].cost = 2;");
+
+        Assert.Contains("Cost <b>2</b> survival points<", Text("T.previewHtml(T.st.entries[0])"));
+    }
+
+    [Fact]
+    public void A_reward_in_the_list_says_how_many_levels_it_has()
+    {
+        Load("""{ "rewards": [ { "id": 31271 }, { "id": 40001 } ] }""", game: """
+            game.concat([ { id: 40001, levels: [
+              { id: 40001, cost: 10, name: { en: 'Two', zh: '二' }, pools: { 9102: 5 } },
+              { id: 40002, cost: 12, name: { en: 'Two II', zh: '二 Lv2' }, pools: { 9102: 5 } } ] } ])
+            """);
+
+        Assert.Contains("1 level<", Text("T.rowsHtml()"));
+        Assert.Contains("2 levels<", Text("T.rowsHtml()"));
+
+        _engine.Execute("T.st.lang = 'zh';");
+
+        Assert.Contains("2级<", Text("T.rowsHtml()"));
+    }
+
+    // A pool that holds only this reward says "1 reward", and "not in the day draw" when it is in none of the days.
+    [Fact]
+    public void A_pool_with_one_reward_says_1_reward()
+    {
+        Load("""{ "rewards": [ { "id": 31301, "pools": { "4242": 2 } } ] }""");
+
+        Assert.Contains("1 reward, not in the day draw</small>", Text("T.poolsHtml(T.st.entries[0])"));
+    }
+
+    // The plugin puts the tab's words on the page again whenever it sends its scripts again, as a new object, and a
+    // translation adds its words to that object. The tab must read the words from the page each time, or it keeps the
+    // first ones and a translation never shows.
+    [Fact]
+    public void The_tab_shows_a_translation_put_on_the_page_after_it_loaded()
+    {
+        const string title = "window.__modmanagerTabs[window.__modmanagerTabs.length - 1].title";
+
+        Assert.Equal("Rewards", Text(title + ".en"));
+        Assert.Equal("奖励", Text(title + ".zh"));
+
+        _engine.Execute(RewardsTabTexts.Words().ChineseScript);
+        _engine.Execute("window.__slmrRewardsWords.pack = { 'Rewards': 'Belohnungen', 'END-OF-DAY REWARDS': 'BELOHNUNGEN AM TAGESENDE', 'Pool {0}': 'Topf {0}' };");
+
+        Assert.Equal("Belohnungen", Text(title + ".en"));
+        Assert.Equal("Belohnungen", Text(title + ".zh"));
+        Assert.Equal("BELOHNUNGEN AM TAGESENDE", Text("ed.L('END-OF-DAY REWARDS')"));
+        Assert.Equal("Topf 9102", Text("ed.Lf('Pool {0}', 9102)"));
     }
 
     // Each wind reward level is a talent of its own, and the game adds them up. A new Better wind turbines effect that
@@ -176,7 +285,7 @@ public class RewardsTabTests
         Assert.Equal(10, Weight(9102, 31301));
         Assert.Equal(3, Weight(9103, 31301));
         Assert.Equal(0, Weight(9121, 31301));
-        Assert.Contains("pools 9102 at weight 10", Text("T.poolsHtml(T.st.entries[0])"));
+        Assert.Contains("pool 9102 at weight 10. That is a day's biggest pool.", Text("T.poolsHtml(T.st.entries[0])"));
     }
 
     // With 5 cards a day the test draw shows 5: the always offered reward first, then the game's picks and More

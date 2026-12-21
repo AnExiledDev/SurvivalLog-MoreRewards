@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.12.10
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.41.0 or newer.
+- With a community translation pack, the Rewards tab shows the pack's words too: its name, buttons and labels, and the names of the effects More Rewards adds.
+- The Rewards tab says "1 level", "1 reward" and "Cost 1 survival point" where it said "1 levels", "1 rewards" and "Cost 1 survival points".
+- The level table reads "To max level: 12 points", with a colon.
+- The free refresh reward's level line reads "2 free a day" instead of "2/day", and the supply crate's line says "1 item" for a crate with one item.
+- The effect picker's title is CHOOSE WHAT IT GIVES, the same as the button that opens it.
+- With one main pool, the "Any day" note says "pool 9102" instead of "pools 9102".
+- In Chinese, the supply crate's line no longer shows the English word "items", and the More power and More locks labels use the same words as the rest of the reward editor.
+
 ## 0.12.9
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.

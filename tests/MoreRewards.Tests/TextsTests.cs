@@ -1,5 +1,7 @@
 using System.Text.RegularExpressions;
+using ExiledToolkit.Core;
 using ExiledToolkit.Kit;
+using ExiledToolkit.Web;
 using MoreRewards.Core;
 using Xunit;
 
@@ -13,6 +15,34 @@ public class TextsTests
     {
         Assert.NotEmpty(TextsCheck.Collect(typeof(Texts)));
         Assert.Empty(TextsCheck.Problems(typeof(Texts)));
+        Assert.NotEmpty(TextsCheck.Collect(typeof(RewardsTabTexts), typeof(RewardFileText)));
+        Assert.Empty(TextsCheck.Problems(typeof(RewardsTabTexts), typeof(RewardFileText)));
+    }
+
+    // The Rewards tab's Chinese comes ahead of the reward editor's on its page, so a line both have must have the same
+    // Chinese, or the editor's effects change their Chinese on this page only.
+    [Fact]
+    public void The_rewards_tab_lines_agree_with_each_other_and_the_reward_editor()
+    {
+        var counts = RewardsTabTexts.Counts().SelectMany(counted => new[] { counted.One, counted.Many });
+        var tab = RewardsTabTexts.Shown().Concat(counts).Concat(RewardFileText.Lines).Select((phrase, i) => ("Rewards tab " + i, phrase));
+        var editor = EditorWords.Shown().Concat(EditorGameText.Lines.Select(line => new Phrase(line.En, line.Zh))).Select((phrase, i) => ("Reward editor " + i, phrase));
+
+        var problems = TextsCheck.Problems(tab.Concat(editor));
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
+    }
+
+    // rewards-tab.js keeps only the English. A screen line missing from the tab's words stays English in Chinese.
+    [Fact]
+    public void Every_line_the_rewards_tab_shows_is_in_its_words()
+    {
+        var tab = RewardsTabScriptText();
+        var words = RewardsTabTexts.Shown().Concat(RewardsTabTexts.Counts().SelectMany(counted => new[] { counted.One, counted.Many }))
+            .Concat(RewardFileText.Lines).Concat(EditorWords.Shown()).Select(phrase => phrase.En).ToHashSet();
+        var shown = Regex.Matches(tab, @"\b(?:L|Lf)\('((?:[^'\\]|\\.)*)'").Select(match => match.Groups[1].Value.Replace("\\'", "'"));
+
+        Assert.NotEmpty(shown);
+        Assert.Empty(shown.Where(en => !words.Contains(en)).Distinct());
     }
 
     // page.js keeps only the English. A line it shows that the words leave out stays English for every player.
@@ -87,6 +117,14 @@ public class TextsTests
             .SelectMany(pattern => Regex.Matches(page, pattern).SelectMany(match => match.Groups.Cast<Group>().Skip(1).Where(group => group.Success).Select(group => group.Value)))
             .Distinct()
             .ToList();
+    }
+
+    private static string RewardsTabScriptText()
+    {
+        using var stream = typeof(TextsTests).Assembly.GetManifestResourceStream("MoreRewards.rewards-tab.js") ?? throw new InvalidOperationException("rewards-tab.js is not embedded in the test assembly");
+        using var reader = new StreamReader(stream);
+
+        return reader.ReadToEnd();
     }
 
     private static string PageScriptText()

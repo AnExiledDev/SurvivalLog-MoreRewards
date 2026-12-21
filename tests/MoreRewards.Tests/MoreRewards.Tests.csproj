@@ -19,6 +19,10 @@
     <Compile Include="$(ToolkitSrc)\Core\Phrase.cs" Link="Toolkit\Phrase.cs" />
     <Compile Include="$(ToolkitSrc)\Core\PageWords.cs" Link="Toolkit\PageWords.cs" />
     <Compile Include="$(ToolkitSrc)\Core\TextsCheck.cs" Link="Toolkit\TextsCheck.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\EditorTabWords.cs" Link="Toolkit\EditorTabWords.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\EditorWords.cs" Link="Toolkit\EditorWords.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\EditorTexts.cs" Link="Toolkit\EditorTexts.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\EditorGameText.cs" Link="Toolkit\EditorGameText.cs" />
   </ItemGroup>
 
   <!-- The page script, as the plugin ships it, run in Jint with the Toolkit's page API against a fake Root.html. -->

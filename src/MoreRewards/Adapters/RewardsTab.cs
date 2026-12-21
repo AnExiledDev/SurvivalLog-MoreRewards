@@ -39,6 +39,7 @@ internal sealed class RewardsTab
         _page = new ToolkitPage(typeof(RewardsTab).Assembly, Resource, Global, RewardsPage.Prefix + RewardsPage.NoScript, log)
         {
             ToolkitScripts = new[] { ToolkitPage.Editor },
+            EditorTab = RewardsTabTexts.Words(),
         };
     }
 

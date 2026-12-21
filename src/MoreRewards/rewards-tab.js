@@ -4,14 +4,17 @@
 // vuplex.postMessage("slmod|morerewards|rewards|...") and is answered through window.__slmrRewards.
 (function () {
   if (window.__slmrRewards) return;
-  if (!window.ExiledEditor || window.ExiledEditor.version < 1) return;
+  if (!window.ExiledEditor || window.ExiledEditor.version < 3) return;
 
-  // The shared editor from Exiled's Toolkit. It reads this tab's side from T, filled in below. Each level is a talent
-  // of its own, and the game adds its numbers to the levels below it. That goes in before make, since make words a few
-  // effects as a raise per level for it.
-  const T = { levelsAddUp: true };
+  // The shared editor from Exiled's Toolkit. It reads this tab's side from T, filled in below, and the tab's words from
+  // T.words. The plugin puts them on the page ahead of this script, and puts them there again whenever it sends the
+  // scripts again, so T.words reads them from the page each time. Each level is a talent of its own, and the game adds
+  // its numbers to the levels below it. That goes in before make, since make words a few effects as a raise per level
+  // for it.
+  const T = { levelsAddUp: true, get words() { return window.__slmrRewardsWords; } };
   const {
-    FX, FX_BY_ID, GAME_PREFIX, L, MAX_GIVES, MAX_LEVELS, NO_SCRIPT, REWARD_ICONS, TOAST_MS, VARS, adopt, afterRemove,
+    FX, FX_BY_ID, GAME_PREFIX, L, Lf, Ln, listOn, say, zhOf, packWords, itemCount, MAX_GIVES, MAX_LEVELS, NO_SCRIPT,
+    REWARD_ICONS, TOAST_MS, VARS, adopt, afterRemove,
     autoDesc, autoLevelText, availableOptions, baseText, cat, choose, chooseButton, clampLevel, clone, closeIcons,
     closeOverlays, closePicker, closeToast, defaultAt, descOf, descTarget, discard, display, editorHtml, entryOf,
     entryOrGhost, esc, escapeTab, fieldName, fixedFrom, fmt, fromRoot, fx, fxIcon, fxName, givesChanged, h,
@@ -27,7 +30,9 @@
   const PREFIX = 'slmod|morerewards|rewards|';
   const GUID = 'com.dev.survivallog.morerewards';
   const TAB_ID = 'rewards';
-  const TITLE = { en: 'Rewards', zh: '奖励' };
+  // The tab's title in Mod Manager's tab bar, which asks for it in English or Chinese. A translation pack's word wins.
+  const titleIn = zh => Object.prototype.hasOwnProperty.call(packWords(), 'Rewards') ? packWords().Rewards : zh ? zhOf('Rewards') : 'Rewards';
+  const TITLE = { get en() { return titleIn(false); }, get zh() { return titleIn(true); } };
   const FILE_NAME = 'MoreRewards.Rewards.json';
   const STYLE_ID = 'slmr-rewards-css';
   // New rewards take IDs from here; 39001 to 39003 are the wind rewards, and 39010 to 39099 the extra rewards.
@@ -166,49 +171,48 @@
 
   // Offered only with Wind Power installed; it multiplies Wind Power's turbines.
   fx({ id: 'mr:wind-power', src: 'mr', mr: 'wind-power', needs: 'windPower', cat: 'home', scripts: [],
-    en: 'Better wind turbines', zh: '风力增效', what: ['Wind turbines make more power. Needs Wind Power.', '风力发电机产电更多。需要Wind Power模组。'],
-    params: [pct('FloatValue0', 'More power', '产电增加', [15, 15, 15])],
+    en: 'Better wind turbines', what: 'Wind turbines make more power. Needs Wind Power.',
+    params: [pct('FloatValue0', 'More power', [15, 15, 15])],
     line: v => '+' + fmt(v.FloatValue0) + '%',
-    desc: (v, zh) => zh ? '风力发电机产电提高' + fmt(v.FloatValue0) + '%' : 'Wind turbine output increased by ' + fmt(v.FloatValue0) + '%.' });
-
-  const n = v => fmt(isNum(v) ? v : 0);
+    desc: 'Wind turbine output increased by {0}%.' });
 
   fx({ id: 'mr:investor', src: 'mr', mr: 'investor', cat: 'money', scripts: [],
-    en: 'Higher interest', zh: '更高回息', what: ['Your survival points earn more interest each day, and the most a day can pay goes up.', '每天生存点的回息更多，单日回息上限也提高。'],
-    params: [num('IntValue0', 'More interest', '回息增加', ['%', '%'], [2, 2, 2]), num('IntValue1', 'Higher limit', '上限增加', ['points', '点'], [5, 5, 5])],
-    line: v => '+' + n(v.IntValue0) + '% / +' + n(v.IntValue1),
-    desc: (v, zh) => zh ? '生存点回息比例提高' + n(v.IntValue0) + '%，回息上限提高' + n(v.IntValue1) + '点' : 'Interest on survival points +' + n(v.IntValue0) + '%, and the most it pays a day +' + n(v.IntValue1) + '.' });
+    en: 'Higher interest', what: 'Your survival points earn more interest each day, and the most a day can pay goes up.',
+    params: [num('IntValue0', 'More interest', '%', [2, 2, 2]), num('IntValue1', 'Higher limit', 'points', [5, 5, 5])],
+    line: v => '+' + fmt(v.IntValue0) + '% / +' + fmt(v.IntValue1),
+    desc: 'Interest on survival points +{0}%, and the most it pays a day +{1}.' });
   fx({ id: 'mr:more-cards', src: 'mr', mr: 'more-cards', cat: 'money', scripts: [],
-    en: 'More cards to pick from', zh: '更多可选卡片', what: ['The end of the day and each refresh show more cards, up to 20.', '每天结束时和每次刷新显示更多卡片，最多 20 张。'],
-    params: [num('IntValue0', 'More cards', '卡片增加', ['', ''], [1, 1, 1])],
-    line: v => '+' + n(v.IntValue0),
-    desc: (v, zh) => zh ? '生存规划多显示' + n(v.IntValue0) + '张卡片' : 'The rewards screen shows ' + n(v.IntValue0) + ' more card' + (v.IntValue0 === 1 ? '' : 's') + '.' });
+    en: 'More cards to pick from', what: 'The end of the day and each refresh show more cards, up to 20.',
+    params: [num('IntValue0', 'More cards', '', [1, 1, 1])],
+    line: v => '+' + fmt(v.IntValue0),
+    desc: 'The rewards screen shows {0|more card}.' });
   fx({ id: 'mr:more-locks', src: 'mr', mr: 'more-locks', cat: 'money', scripts: [],
-    en: 'More locks', zh: '更多锁定', what: ['You can lock more cards on the rewards screen. One card is always left unlocked.', '生存规划界面可以锁定更多卡片。总会留一张不锁定。'],
-    params: [num('IntValue0', 'More locks', '锁定增加', ['', ''], [1])],
-    line: v => '+' + n(v.IntValue0),
-    desc: (v, zh) => zh ? '可多锁定' + n(v.IntValue0) + '张卡片' : 'Lock ' + n(v.IntValue0) + ' more card' + (v.IntValue0 === 1 ? '' : 's') + ' on the rewards screen.' });
+    en: 'More locks', what: 'You can lock more cards on the rewards screen. One card is always left unlocked.',
+    params: [num('IntValue0', 'More locks', '', [1])],
+    line: v => '+' + fmt(v.IntValue0),
+    desc: 'Lock {0|more card} on the rewards screen.' });
+  // plural() only adds an s, so "refreshes" gets a line of its own.
   fx({ id: 'mr:free-refresh', src: 'mr', mr: 'free-refresh', cat: 'money', scripts: [],
-    en: 'Free refreshes', zh: '免费刷新', what: ['The first refreshes each day cost nothing.', '每天前几次刷新不花生存点。'],
-    params: [num('IntValue0', 'Free a day', '每天免费', ['', ''], [1])],
-    line: v => n(v.IntValue0) + '/day',
-    desc: (v, zh) => zh ? '每天' + n(v.IntValue0) + '次免费刷新' : n(v.IntValue0) + ' free refresh' + (v.IntValue0 === 1 ? '' : 'es') + ' every day.' });
+    en: 'Free refreshes', what: 'The first refreshes each day cost nothing.',
+    params: [num('IntValue0', 'Free a day', '', [1])],
+    line: '{0} free a day',
+    desc: (v, zh) => say(zh, v.IntValue0 === 1 ? '{0} free refresh every day.' : '{0} free refreshes every day.', v.IntValue0) });
   fx({ id: 'mr:ban-tokens', src: 'mr', mr: 'ban-tokens', cat: 'money', scripts: [],
-    en: 'Free bans', zh: '免费禁用', what: ['Ban cards for free, even with the ban button turned off in the settings. Each one is used up.', '可以免费禁用卡片，即使设置里关闭了禁用按钮。每次用掉一个。'],
-    params: [num('IntValue0', 'Free bans', '免费禁用', ['', ''], [3])],
-    line: v => n(v.IntValue0),
-    desc: (v, zh) => zh ? '获得' + n(v.IntValue0) + '次免费禁用' : n(v.IntValue0) + ' free ban' + (v.IntValue0 === 1 ? '' : 's') + ' of cards you never want to see.' });
+    en: 'Free bans', what: 'Ban cards for free, even with the ban button turned off in the settings. Each one is used up.',
+    params: [num('IntValue0', 'Free bans', '', [3])],
+    line: v => fmt(v.IntValue0),
+    desc: '{0|free ban} of cards you never want to see.' });
   fx({ id: 'mr:lottery', src: 'mr', mr: 'lottery', cat: 'money', scripts: [],
-    en: 'Lottery', zh: '彩票', what: ['Pays out a random number of survival points when bought.', '购买时随机获得生存点。'],
-    params: [num('IntValue0', 'Least', '最少', ['points', '点'], [0], { stack: 'each' }), num('IntValue1', 'Most', '最多', ['points', '点'], [15], { stack: 'each' })],
-    line: v => n(v.IntValue0) + '-' + n(v.IntValue1),
-    desc: (v, zh) => zh ? '随机获得' + n(v.IntValue0) + '到' + n(v.IntValue1) + '生存点' : 'Win ' + n(v.IntValue0) + ' to ' + n(v.IntValue1) + ' survival points.' });
+    en: 'Lottery', what: 'Pays out a random number of survival points when bought.',
+    params: [num('IntValue0', 'Least', 'points', [0], { stack: 'each' }), num('IntValue1', 'Most', 'points', [15], { stack: 'each' })],
+    line: v => fmt(v.IntValue0) + '-' + fmt(v.IntValue1),
+    desc: 'Win {0} to {1} survival points.' });
   // The items are a list of item IDs (Items) and how many of each (Counts); the tab keeps them as the file has them.
   fx({ id: 'mr:supply-crate', src: 'mr', mr: 'supply-crate', cat: 'items', scripts: [],
-    en: 'Supply crate', zh: '补给箱', what: ['Puts a set list of items in your bag when bought. Change the items in MoreRewards.Rewards.json.', '购买时把固定的物品放进背包。物品在 MoreRewards.Rewards.json 中修改。'],
+    en: 'Supply crate', what: 'Puts a set list of items in your bag when bought. Change the items in MoreRewards.Rewards.json.',
     params: [],
-    line: v => (isArr(v.Items) ? v.Items.length : 0) + ' items',
-    desc: (v, zh) => zh ? '获得一箱补给' : 'A crate of supplies.' });
+    line: (v, zh) => itemCount(isArr(v.Items) ? v.Items.length : 0, zh),
+    desc: 'A crate of supplies.' });
 
   FX.forEach(f => { FX_BY_ID[f.id] = f; });
 
@@ -607,7 +611,7 @@
     if (!src || !id) return null;
 
     const e = entryFromRaw({
-      id, enabled: true, copyFrom: srcId, name: { en: src.name.en + ' (copy)', zh: src.name.zh + '（副本）' },
+      id, enabled: true, copyFrom: srcId, name: { en: say(false, '{0} (copy)', src.name.en), zh: say(true, '{0} (copy)', src.name.zh) },
       levels: src.levels.map((l, i) => ({ cost: l.cost, pools: levelPools(src, i) }))
     }, -1);
 
@@ -626,7 +630,7 @@
     const copyFrom = freshCopyFrom();
     const src = st.byId[copyFrom];
     const e = entryFromRaw({
-      id, enabled: true, copyFrom, name: { en: 'New reward', zh: '新奖励' },
+      id, enabled: true, copyFrom, name: { en: 'New reward', zh: zhOf('New reward') },
       fields: { WebIcon: '../../' + icon.icon, Icon: icon.unityIcon },
       levels: [5, 10, 15].map((cost, i) => ({ cost, pools: levelPools(src, i) })), gives: []
     }, -1);
@@ -700,7 +704,7 @@
 
   const gameDay = day => st.gameDays.find(x => x.day === day) || null;
   const dayPools = day => st.dayEdits[day] || (gameDay(day) ? gameDay(day).pools : []);
-  const dayName = day => L('Day ' + day, '第' + day + '天');
+  const dayName = day => Lf('Day {0}', day);
 
   // A day that matches the game's again is dropped from the file.
   function setDayPools(day, pools) {
@@ -854,22 +858,23 @@
     const last = st.gameDays.length ? st.gameDays[st.gameDays.length - 1].day : -1;
     const runText = r => r.to === last ? r.from + '+' : r.from === r.to ? String(r.from) : r.from + '-' + r.to;
 
-    if (runs.length === 1 && runs[0].from === first && runs[0].to === last) return L('Every day', '每天');
+    if (runs.length === 1 && runs[0].from === first && runs[0].to === last) return L('Every day');
 
     if (runs.length > 4) {
       const total = runs.reduce((n, r) => n + r.days, 0);
       const from = runs[0].from;
       const to = runs[runs.length - 1].to;
 
-      return L(total + ' days in ' + from + '-' + to, '第' + from + '-' + to + '天中的' + total + '天');
+      // More than 4 runs, so never 1 day.
+      return Lf('{0} days in {1}-{2}', total, from, to);
     }
 
     const isOneDay = runs.length === 1 && runs[0].from === runs[0].to && runs[0].to !== last;
 
-    return L((isOneDay ? 'Day ' : 'Days ') + runs.map(runText).join(', '), '第' + runs.map(runText).join('、') + '天');
+    return isOneDay ? Lf('Day {0}', runText(runs[0])) : Lf('Days {0}', listOn(runs.map(runText)));
   }
 
-  const rewardCount = n => st.lang === 'zh' ? n + '个奖励' : n + (n === 1 ? ' reward' : ' rewards');
+  const rewardCount = n => Ln('{0} reward', '{0} rewards', n);
 
   // Whether a reward can come up on a day by its first and last day.
   const isInDays = (r, day) => !r || ((r.fromDay <= 0 || day >= r.fromDay) && (r.toDay <= 0 || day <= r.toDay));
@@ -959,13 +964,13 @@
       const total = dayPools(x.day).reduce((sum, p) => sum + p.amount, 0);
 
       return '<div class="dy' + (x.day === st.day ? ' is-sel' : '') + '" data-a="day" data-v="' + x.day + '"><span>' + dayName(x.day) +
-        (st.dayEdits[x.day] ? ' ' + tag('is-chg', 'CHANGED', '已修改') : '') + '</span><small>' + total + '</small></div>';
+        (st.dayEdits[x.day] ? ' ' + tag('is-chg', 'CHANGED') : '') + '</span><small>' + total + '</small></div>';
     }).join('');
-    const empty = st.gameDays.length ? '' : '<div class="nnote">' + L('The game sent no day table.', '游戏没有发来每日抽取表。') + '</div>';
+    const empty = st.gameDays.length ? '' : '<div class="nnote">' + L('The game sent no day table.') + '</div>';
 
     return '<div class="mr-main">' +
-      '<div class="mr-list"><div class="col-h">' + L('DAYS', '天数') + '<small>' + st.gameDays.length + '</small></div>' + empty + rows +
-      '<div class="nnote">' + L('After the last day, the game keeps using the last one.', '最后一天之后，游戏一直用最后一天的设置。') + '</div></div>' +
+      '<div class="mr-list"><div class="col-h">' + L('DAYS') + '<small>' + st.gameDays.length + '</small></div>' + empty + rows +
+      '<div class="nnote">' + L('After the last day, the game keeps using the last one.') + '</div></div>' +
       '<div class="ed">' + (gameDay(st.day) ? dayHtml(st.day) : '') + '</div>' +
       '</div>';
   }
@@ -978,55 +983,56 @@
     const rows = pools.map((p, i) => {
       const count = poolMembers(p.pool, index).length;
       const runs = poolDayRuns(p.pool);
-      const biggest = p.pool === main ? tag('src-game', 'BIGGEST', '最大') : '';
-      const up = i > 0 ? '<b data-a="dpup" data-v="' + p.pool + '" title="' + L('Draw earlier', '提前抽取') + '">&#9650;</b>' : '<b></b>';
-      const down = i < pools.length - 1 ? '<b data-a="dpdn" data-v="' + p.pool + '" title="' + L('Draw later', '推后抽取') + '">&#9660;</b>' : '';
+      const biggest = p.pool === main ? tag('src-game', 'BIGGEST') : '';
+      const countText = count ? rewardCount(count) : L('empty');
+      const up = i > 0 ? '<b data-a="dpup" data-v="' + p.pool + '" title="' + L('Draw earlier') + '">&#9650;</b>' : '<b></b>';
+      const down = i < pools.length - 1 ? '<b data-a="dpdn" data-v="' + p.pool + '" title="' + L('Draw later') + '">&#9660;</b>' : '';
 
       return '<div class="pl-row dpl"><span class="pl-id" data-a="peek" data-v="' + p.pool + '">' + (st.peek === p.pool ? '&#9660; ' : '&#9654; ') +
-        L('Pool', '卡池') + ' ' + p.pool + biggest + '<small>' + (count ? rewardCount(count) : L('empty', '空')) + (runs.length ? L(', ', '，') + daysText(runs) : '') + '</small></span>' +
+        Lf('Pool {0}', p.pool) + biggest + '<small>' + (runs.length ? Lf('{0}, {1}', countText, daysText(runs)) : countText) + '</small></span>' +
         '<span class="mv">' + up + down + '</span>' +
-        stepper('d:' + p.pool, p.amount, L('drawn', '个'), false) +
-        '<span class="x" data-a="rmdpool" data-v="' + p.pool + '" title="' + L('Remove', '移除') + '">&#x2715;</span></div>' +
+        stepper('d:' + p.pool, p.amount, L('drawn'), false) +
+        '<span class="x" data-a="rmdpool" data-v="' + p.pool + '" title="' + L('Remove') + '">&#x2715;</span></div>' +
         (st.peek === p.pool ? membersHtml(p.pool) : '');
     }).join('');
-    const add = free.length ? poolButton('day', L('ADD A POOL', '添加卡池')) : '';
-    const reset = st.dayEdits[day] ? '<span class="gbtn dim" data-a="dayreset">' + L('BACK TO THE GAME\'S', '恢复游戏原设') + '</span>' : '';
-    const none = pools.length ? '' : '<div class="nnote">' + L('No pools, so this day offers nothing.', '没有卡池，这一天什么都不会出现。') + '</div>';
+    const add = free.length ? poolButton('day', L('ADD A POOL')) : '';
+    const reset = st.dayEdits[day] ? '<span class="gbtn dim" data-a="dayreset">' + L('BACK TO THE GAME\'S') + '</span>' : '';
+    const none = pools.length ? '' : '<div class="nnote">' + L('No pools, so this day offers nothing.') + '</div>';
 
     return '<div class="sec-h">' + esc(dayName(day)).toUpperCase() + '</div>' +
       '<div class="nnote">' + drawNote() + '</div>' +
       '<div class="pl">' + rows + none + '<div class="pl-add">' + add + reset + '</div></div>' +
-      '<div class="sec-h">' + L('TEST DRAW', '试抽') + '</div>' +
-      '<div class="nnote">' + L('Uses the pools and weights in this tab, unsaved changes too, and the first and last days. It does not know what you own, your character or your needs, so the game may skip some of these.', '使用本页的卡池和权重，包括没保存的修改，也看开始和最后一天。它不知道你拥有什么、你的角色和条件，所以游戏可能会跳过其中一些。') + '</div>' +
-      '<div class="pl-add"><span class="gbtn" data-a="draw">' + L('DRAW', '抽取') + '</span></div>' + drawnHtml();
+      '<div class="sec-h">' + L('TEST DRAW') + '</div>' +
+      '<div class="nnote">' + L('Uses the pools and weights in this tab, unsaved changes too, and the first and last days. It does not know what you own, your character or your needs, so the game may skip some of these.') + '</div>' +
+      '<div class="pl-add"><span class="gbtn" data-a="draw">' + L('DRAW') + '</span></div>' + drawnHtml();
   }
 
   // How a day's cards are drawn, with the number of cards OptionCount gives.
   function drawNote() {
-    const game = L('At the end of this day the game goes down this list in order and draws that many rewards from each pool, never the same one twice. It keeps the first 3, so a pool lower down only comes up when the ones above come up short.', '这一天结束时，游戏按顺序从每个卡池抽出设定数量的奖励，不会重复。它只留前 3 个，所以下面的卡池只在上面的抽不够时才会出现。');
-    const more = st.cards > 3 ? ' ' + L('You get ' + st.cards + ' cards a day (OptionCount), so More Rewards draws the other ' + (st.cards - 3) + ' from these pools. A pool that draws 2 gives twice as many of them as a pool that draws 1. More cards means every reward comes up more often.', '你每天有 ' + st.cards + ' 张卡（OptionCount），所以更多奖励会从这些卡池再抽 ' + (st.cards - 3) + ' 张。抽 2 张的卡池给的是抽 1 张的两倍。卡越多，每个奖励出现得越常。') : '';
-    const always = st.entries.some(e => e.enabled && !e.removed && e.rules.always) ? ' ' + L('Always offered rewards take the first cards.', '必定出现的奖励占前几张卡。') : '';
+    const game = L('At the end of this day the game goes down this list in order and draws that many rewards from each pool, never the same one twice. It keeps the first 3, so a pool lower down only comes up when the ones above come up short.');
+    const more = st.cards > 3 ? ' ' + Lf('You get {0} cards a day (OptionCount), so More Rewards draws the other {1} from these pools. A pool that draws 2 gives twice as many of them as a pool that draws 1. More cards means every reward comes up more often.', st.cards, st.cards - 3) : '';
+    const always = st.entries.some(e => e.enabled && !e.removed && e.rules.always) ? ' ' + L('Always offered rewards take the first cards.') : '';
 
-    return game + more + always + ' ' + L('Click a pool to see what is in it.', '点卡池可以看里面有什么。');
+    return game + more + always + ' ' + L('Click a pool to see what is in it.');
   }
 
   function membersHtml(pool) {
     const members = poolMembers(pool);
     const total = members.reduce((sum, m) => sum + m.weight, 0);
 
-    if (!members.length) return '<div class="pm"><div>' + L('Nothing is in this pool.', '这个卡池是空的。') + '</div></div>';
+    if (!members.length) return '<div class="pm"><div>' + L('Nothing is in this pool.') + '</div></div>';
 
-    return '<div class="pm">' + members.map(m => '<div>' + esc(m.name) + '<span>' + L('weight', '权重') + ' ' + m.weight + '</span><span>' +
+    return '<div class="pm">' + members.map(m => '<div>' + esc(m.name) + '<span>' + Lf('weight {0}', m.weight) + '</span><span>' +
       Math.round(m.weight * 1000 / total) / 10 + '%</span></div>').join('') + '</div>';
   }
 
   function drawnHtml() {
     if (!st.drawn) return '';
 
-    if (!st.drawn.length) return '<div class="nnote">' + L('Nothing came up: these pools are empty.', '什么都没抽到：这些卡池是空的。') + '</div>';
+    if (!st.drawn.length) return '<div class="nnote">' + L('Nothing came up: these pools are empty.') + '</div>';
 
     return '<div class="pl">' + st.drawn.map(p => '<div class="pl-row drw' + (p.isShown ? '' : ' is-cut') + '"><span class="drw-n"><img src="' + esc(p.icon) + '" alt=""><span>' + esc(p.name) + '</span></span>' +
-      '<span class="nm2">' + (p.pool ? L('Pool', '卡池') + ' ' + p.pool : L('Always offered', '必定出现')) + '</span><span class="nm2">' + (p.isShown ? '' : L('not shown', '不显示')) + '</span></div>').join('') + '</div>';
+      '<span class="nm2">' + (p.pool ? Lf('Pool {0}', p.pool) : L('Always offered')) + '</span><span class="nm2">' + (p.isShown ? '' : L('not shown')) + '</span></div>').join('') + '</div>';
   }
 
   // ===== Saving =====
@@ -1173,15 +1179,15 @@
 
   // Why the tab will not save right now, or '' when it can.
   function saveBlocker() {
-    if (!st.file) return L('The rewards file could not be read, so this tab will not save over it.', '无法读取奖励文件，本页不会覆盖它。');
+    if (!st.file) return L('The rewards file could not be read, so this tab will not save over it.');
 
     const empty = st.entries.find(e => !e.removed && e.fresh && !e.gives.length);
 
-    if (empty) return L('Choose what it gives first: ', '请先选择效果：') + nameOf(empty, st.lang);
+    if (empty) return Lf('Choose what it gives first: {0}', nameOf(empty, st.lang));
 
     const unpooled = st.entries.find(e => !e.removed && e.enabled && e.kind === 'new' && e.levels.some(l => !Object.keys(poolsOf(l)).length));
 
-    if (unpooled) return L('Put every level in a pool first, or it is never offered: ', '请先把每一级放进卡池，否则永远不会出现：') + nameOf(unpooled, st.lang);
+    if (unpooled) return Lf('Put every level in a pool first, or it is never offered: {0}', nameOf(unpooled, st.lang));
 
     return '';
   }
@@ -1216,7 +1222,7 @@
     if (list) st.listScroll = list.scrollTop;
 
     st.edOpen = open;
-    root.innerHTML = topHtml() + bannersHtml() + (st.data ? mainHtml() : '<div class="mr-wait">' + L('Reading the rewards...', '正在读取奖励...') + '</div>');
+    root.innerHTML = topHtml() + bannersHtml() + (st.data ? mainHtml() : '<div class="mr-wait">' + L('Reading the rewards...') + '</div>');
     fitHeight();
 
     const newList = root.querySelector('.mr-list');
@@ -1232,18 +1238,18 @@
   function topHtml() {
     const fileCount = st.entries.filter(e => !e.removed).length;
     const allCount = allIds().length;
-    const chip = (v, en, zh, n) => '<span data-a="view" data-v="' + v + '"' + (st.view === v ? ' class="is-on"' : '') + '>' + L(en, zh) + ' ' + n + '</span>';
+    const chip = (v, label) => '<span data-a="view" data-v="' + v + '"' + (st.view === v ? ' class="is-on"' : '') + '>' + label + '</span>';
 
     return '<div class="mr-top">' +
-      '<div class="mr-head"><div class="mr-title">' + L('END-OF-DAY REWARDS', '每日奖励') + '</div>' +
-      '<div class="mr-sub">' + L('What each reward costs, its levels, what it gives and the pools it comes from. Saving applies at once.', '每个奖励的消耗、等级、效果和所在卡池。保存后立即生效。') + '</div></div>' +
-      '<span class="key-btn" data-a="discard">' + L('DISCARD', '放弃') + '</span>' +
-      '<span class="key-btn' + (st.dirty ? ' is-due' : '') + '" data-a="save">' + L('SAVE', '保存') + '</span>' +
+      '<div class="mr-head"><div class="mr-title">' + L('END-OF-DAY REWARDS') + '</div>' +
+      '<div class="mr-sub">' + L('What each reward costs, its levels, what it gives and the pools it comes from. Saving applies at once.') + '</div></div>' +
+      '<span class="key-btn" data-a="discard">' + L('DISCARD') + '</span>' +
+      '<span class="key-btn' + (st.dirty ? ' is-due' : '') + '" data-a="save">' + L('SAVE') + '</span>' +
       '</div>' +
       '<div class="mr-bar">' +
-      '<div class="mr-chips">' + chip('file', 'CHANGED', '已修改', fileCount) + chip('all', 'ALL REWARDS', '全部奖励', allCount) + chip('days', 'DAY DRAW', '每日抽取', st.gameDays.length) + '</div>' +
+      '<div class="mr-chips">' + chip('file', Lf('CHANGED {0}', fileCount)) + chip('all', Lf('ALL REWARDS {0}', allCount)) + chip('days', Lf('DAY DRAW {0}', st.gameDays.length)) + '</div>' +
       (st.view === 'days' ? '<span class="sp"></span>' : searchHtml()) +
-      '<span class="new-btn" data-a="new">+ ' + L('NEW REWARD', '新建奖励') + '</span>' +
+      '<span class="new-btn" data-a="new">+ ' + L('NEW REWARD') + '</span>' +
       '</div>';
   }
 
@@ -1253,7 +1259,7 @@
     if (st.problems.length) html += '<div class="mr-probs">' + st.problems.map(esc).join('<br>') + '</div>';
 
     if (st.data && !st.file) {
-      html += '<div class="mr-bad">' + L('The rewards file could not be read, so this tab will not save over it. Fix or delete MoreRewards.Rewards.json, then restart the game.', '无法读取奖励文件，本页不会覆盖它。请修复或删除 MoreRewards.Rewards.json，然后重启游戏。') + '</div>';
+      html += '<div class="mr-bad">' + L('The rewards file could not be read, so this tab will not save over it. Fix or delete MoreRewards.Rewards.json, then restart the game.') + '</div>';
     }
 
     return html;
@@ -1290,19 +1296,19 @@
 
     if (!ids.length && st.q.trim()) empty = noMatchHtml();
     else if (!ids.length) {
-      empty = '<div class="nomatch">' + L('You have not changed any rewards yet.', '还没有改过任何奖励。') +
-        '<br><span class="gbtn dim" data-a="view" data-v="all">' + L('SHOW ALL REWARDS', '查看全部奖励') + '</span></div>';
+      empty = '<div class="nomatch">' + L('You have not changed any rewards yet.') +
+        '<br><span class="gbtn dim" data-a="view" data-v="all">' + L('SHOW ALL REWARDS') + '</span></div>';
     }
 
-    return '<div class="col-h">' + L(isAll ? 'ALL REWARDS' : 'CHANGED', isAll ? '全部奖励' : '已修改') + '<small>' + ids.length + '</small></div>' + empty + ids.map(rowHtml).join('');
+    return '<div class="col-h">' + (isAll ? L('ALL REWARDS') : L('CHANGED')) + '<small>' + ids.length + '</small></div>' + empty + ids.map(rowHtml).join('');
   }
 
   function rowTag(e, id) {
-    if (!e) return st.builtIn[id] ? tag('src-mr', 'MORE REWARDS', '更多奖励') : '';
+    if (!e) return st.builtIn[id] ? tag('src-mr', 'MORE REWARDS') : '';
 
-    if (isOwn(e)) return tag('new', 'NEW', '新');
+    if (isOwn(e)) return tag('new', 'NEW');
 
-    return tag('is-chg', 'CHANGED', '已修改');
+    return tag('is-chg', 'CHANGED');
   }
 
   function rowHtml(id) {
@@ -1321,12 +1327,12 @@
 
     if (e && !e.enabled) cls.push('is-off');
 
-    const toggle = e ? '<label class="setting-toggle" title="' + esc(e.kind === 'changed' ? L('Switch your changes on or off', '开关你的修改') : L('Switch this reward on or off', '开关此奖励')) + '">' +
+    const toggle = e ? '<label class="setting-toggle" title="' + esc(e.kind === 'changed' ? L('Switch your changes on or off') : L('Switch this reward on or off')) + '">' +
       '<input type="checkbox" data-a="tog" data-v="' + id + '"' + (e.enabled ? ' checked' : '') + '><span class="track"></span><span class="knob"></span></label>' : '<span></span>';
 
     return '<div class="' + cls.join(' ') + '" data-a="sel" data-v="' + id + '">' +
       '<img src="' + esc(icon) + '" alt="">' +
-      '<div><div class="nm">' + esc(name) + '</div>' + (desc ? '<div class="ds">' + esc(desc) + '</div>' : '') + '<div class="mt">' + rowTag(e, id) + '<span class="lvn">' + (st.lang === 'zh' ? count + '级' : count + (count === 1 ? ' level' : ' levels')) + '</span></div></div>' +
+      '<div><div class="nm">' + esc(name) + '</div>' + (desc ? '<div class="ds">' + esc(desc) + '</div>' : '') + '<div class="mt">' + rowTag(e, id) + '<span class="lvn">' + Ln('{0} level', '{0} levels', count) + '</span></div></div>' +
       toggle + '</div>';
   }
 
@@ -1335,7 +1341,8 @@
   // The selected level's card. In the game every level is a reward of its own, so the card shows only that level.
   function previewHtml(e) {
     const lang = st.pvLang;
-    const Lp = (en, zh) => lang === 'zh' ? zh : en;
+    // The card shows the reward as the game will, so it uses the text written to the game's files.
+    const Lp = (en, ...args) => say(lang === 'zh', en, ...args);
     const n = e.levels.length;
     const i = Math.max(0, Math.min(st.lv, n - 1));
     const desc = descOf(e, i, lang);
@@ -1344,8 +1351,8 @@
     return '<div class="pv">' +
       '<img src="' + esc(e.icon) + '" alt="">' +
       '<div><div class="pv-name">' + esc(levelNameOf(e, i, lang)) + '</div>' +
-      (desc ? '<div class="pv-desc">' + esc(desc) + '</div>' : '<div class="pv-desc is-empty">' + Lp('Pick what it gives and its description shows up here.', '选好效果后，描述会显示在这里。') + '</div>') +
-      '<div class="pv-cost">' + Lp('Cost', '消耗') + ' <b>' + numText(cost) + '</b> ' + Lp('survival points', '生存点') + '</div></div>' +
+      (desc ? '<div class="pv-desc">' + esc(desc) + '</div>' : '<div class="pv-desc is-empty">' + Lp('Pick what it gives and its description shows up here.') + '</div>') +
+      '<div class="pv-cost">' + Lp(cost === 1 ? 'Cost {0} survival point' : 'Cost {0} survival points', '<b>' + numText(cost) + '</b>') + '</div></div>' +
       '</div>';
   }
 
@@ -1353,18 +1360,18 @@
     const note = text => '<div class="nnote">' + text + '</div>';
     let html;
 
-    if (e.frozen && !ghost) html = note(L('This reward uses parts of the file the tab cannot edit. Change it in MoreRewards.Rewards.json.', '此奖励使用了本页无法编辑的文件内容。请在 MoreRewards.Rewards.json 中修改。'));
-    else if (ghost && e.kind === 'builtIn' && st.extraIds.has(e.id)) html = note(L('More Rewards adds this reward while ExtraRewards is on. Change it here and your version replaces it.', '开启ExtraRewards时，更多奖励会加入此奖励。在这里修改后，你的版本会替换它。'));
-    else if (ghost && e.kind === 'builtIn') html = note(L('More Rewards adds this reward while Wind Power is installed. Change it here and your version replaces it.', '安装Wind Power时，更多奖励会加入此奖励。在这里修改后，你的版本会替换它。'));
-    else if (ghost) html = note(L('This is one of the game\'s rewards, and it hasn\'t been changed.', '这是游戏中的奖励，没有改动过。'));
-    else if (e.kind === 'builtIn') html = note(L('Your version of a reward More Rewards adds. Reset puts back the mod\'s.', '你修改过的更多奖励自带奖励。重置可恢复模组的版本。'));
-    else if (e.fresh) html = note(L('A reward of your own. Pick its icon, name, effects and pools. The description is made from the numbers.', '你自己的奖励。选图标、名称、效果和卡池。描述会根据数字生成。'));
-    else if (e.kind === 'new') html = note(L('A new reward, copied from', '一个新奖励，复制自') + ' <b>' + esc(e.copySrc ? textIn(e.copySrc.name, st.lang) : '#' + e.copyFrom) + '</b>');
-    else html = note(L('You can change what it gives, its cost, levels and text here.', '这里可以改效果、消耗、等级和文字。'));
+    if (e.frozen && !ghost) html = note(L('This reward uses parts of the file the tab cannot edit. Change it in MoreRewards.Rewards.json.'));
+    else if (ghost && e.kind === 'builtIn' && st.extraIds.has(e.id)) html = note(L('More Rewards adds this reward while ExtraRewards is on. Change it here and your version replaces it.'));
+    else if (ghost && e.kind === 'builtIn') html = note(L('More Rewards adds this reward while Wind Power is installed. Change it here and your version replaces it.'));
+    else if (ghost) html = note(L('This is one of the game\'s rewards, and it hasn\'t been changed.'));
+    else if (e.kind === 'builtIn') html = note(L('Your version of a reward More Rewards adds. Reset puts back the mod\'s.'));
+    else if (e.fresh) html = note(L('A reward of your own. Pick its icon, name, effects and pools. The description is made from the numbers.'));
+    else if (e.kind === 'new') html = note(Lf('A new reward, copied from {0}', '<b>' + esc(e.copySrc ? textIn(e.copySrc.name, st.lang) : '#' + e.copyFrom) + '</b>'));
+    else html = note(L('You can change what it gives, its cost, levels and text here.'));
 
-    if (!ghost && !e.frozen && e.givesLocked) html += note(L('You can change this reward\'s cost, levels and text here, but not what it gives.', '这里可以修改此奖励的消耗、等级和文字，但不能修改它的效果。'));
+    if (!ghost && !e.frozen && e.givesLocked) html += note(L('You can change this reward\'s cost, levels and text here, but not what it gives.'));
 
-    if (hasNoScript(e)) html += note(L('The game\'s code runs this reward, so there is no effect to show. Any effect you add works on top of it.', '此奖励由游戏的代码运行，没有可显示的效果。添加的效果会额外生效。'));
+    if (hasNoScript(e)) html += note(L('The game\'s code runs this reward, so there is no effect to show. Any effect you add works on top of it.'));
 
     return html;
   }
@@ -1372,41 +1379,41 @@
   function lookHtml(e) {
     const name = e.name || { en: '', zh: '' };
 
-    return '<div class="sec-h">' + L('LOOK', '外观') + '<small>' + L('Icon and name', '图标和名称') + '</small></div>' +
+    return '<div class="sec-h">' + L('LOOK') + '<small>' + L('Icon and name') + '</small></div>' +
       '<div class="look">' +
-      '<div class="look-ic" data-a="icon"><img src="' + esc(e.icon) + '" alt=""><span>' + L('CHANGE', '更换') + '</span></div>' +
+      '<div class="look-ic" data-a="icon"><img src="' + esc(e.icon) + '" alt=""><span>' + L('CHANGE') + '</span></div>' +
       '<div class="look-f">' +
-      '<span></span><span class="k">English</span><span class="k">中文</span>' +
-      '<span class="k">' + L('Name', '名称') + '</span>' +
+      '<span></span><span class="k">English</span><span class="k">中文</span>' + // text-rules: each column is named in its own language
+      '<span class="k">' + L('Name') + '</span>' +
       '<input data-a="txt" data-k="name:en" value="' + esc(name.en) + '">' +
       '<input data-a="txt" data-k="name:zh" value="' + esc(name.zh) + '">' +
       '</div></div>';
   }
 
   function srcTag(f) {
-    return f.src === 'mr' ? tag('src-mr', 'MORE REWARDS', '更多奖励') : tag('src-game', 'GAME', '游戏');
+    return f.src === 'mr' ? tag('src-mr', 'MORE REWARDS') : tag('src-game', 'GAME');
   }
 
   function givesHtml(e) {
     const editable = canEditGives(e);
     const canRemove = editable && (e.fresh || e.gives.length > 1);
-    const head = '<div class="sec-h">' + L('WHAT IT GIVES', '效果') + '<small>' + L('Effects from the game and More Rewards', '来自游戏和更多奖励的效果') + '</small></div>';
+    const head = '<div class="sec-h">' + L('WHAT IT GIVES') + '<small>' + L('Effects from the game and More Rewards') + '</small></div>';
 
     if (!e.gives.length) {
       if (!editable) return '';
 
-      return head + '<div class="gv"><div class="gv-empty">' + L('Nothing yet. A reward needs at least one effect.', '还没有效果。奖励至少需要一个效果。') +
-        '<br><span class="gbtn" data-a="add">' + L('CHOOSE WHAT IT GIVES', '选择效果') + '</span></div></div>';
+      return head + '<div class="gv"><div class="gv-empty">' + L('Nothing yet. A reward needs at least one effect.') +
+        '<br><span class="gbtn" data-a="add">' + L('CHOOSE WHAT IT GIVES') + '</span></div></div>';
     }
 
     const rows = e.gives.map((g, gi) => '<div class="gv-row">' +
       '<img src="' + esc(fxIcon(g.fx)) + '" alt="">' +
-      '<div><div class="gv-n">' + esc(fxName(g.fx, st.lang === 'zh')) + srcTag(g.fx) + '</div><div class="gv-w">' + esc(L(g.fx.what[0], g.fx.what[1])) + '</div></div>' +
+      '<div><div class="gv-n">' + esc(fxName(g.fx, st.lang === 'zh')) + srcTag(g.fx) + '</div><div class="gv-w">' + esc(L(g.fx.what[0])) + '</div></div>' +
       '<div class="gv-picks">' + picksOf(g.fx).map(p => pickHtml(e, g, gi, p)).join('') + '</div>' +
-      (editable ? '<a data-a="chg" data-c="' + gi + '">' + L('CHANGE', '更换') + '</a>' : '<span></span>') +
-      (canRemove ? '<span class="x" data-a="rm" data-c="' + gi + '" title="' + L('Remove', '移除') + '">&#x2715;</span>' : '<span></span>') +
+      (editable ? '<a data-a="chg" data-c="' + gi + '">' + L('CHANGE') + '</a>' : '<span></span>') +
+      (canRemove ? '<span class="x" data-a="rm" data-c="' + gi + '" title="' + L('Remove') + '">&#x2715;</span>' : '<span></span>') +
       '</div>').join('');
-    const add = editable && e.gives.length < MAX_GIVES ? '<div class="gv-add" data-a="add">+ ' + L('ADD ANOTHER EFFECT', '再添加一个效果') + '</div>' : '';
+    const add = editable && e.gives.length < MAX_GIVES ? '<div class="gv-add" data-a="add">+ ' + L('ADD ANOTHER EFFECT') + '</div>' : '';
 
     return head + '<div class="gv">' + rows + add + '</div>';
   }
@@ -1418,8 +1425,8 @@
     const canAdd = n < MAX_LEVELS;
 
     return '<div class="lvs">' + chips +
-      (canAdd ? '<span class="is-add" data-a="addlv">+ ' + L('LEVEL', '等级') + '</span>' : '') +
-      '<span class="total">' + L('To max level', '升满共需') + ' <b>' + numText(total) + '</b> ' + L('points', '点') + '</span></div>' +
+      (canAdd ? '<span class="is-add" data-a="addlv">+ ' + L('LEVEL') + '</span>' : '') +
+      '<span class="total">' + Ln('To max level: {0} point', 'To max level: {0} points', total, '<b>' + numText(total) + '</b>') + '</span></div>' +
       levelTableHtml(e) + chainHtml(e) + switchedOffHtml(e) + poolsHtml(e) + offeredHtml(e);
   }
 
@@ -1434,16 +1441,16 @@
     const many = e.gives.length > 1;
     const sums = addsUp(e);
     const zh = st.lang === 'zh';
-    const head = '<tr><th>' + L('LEVEL', '等级') + '</th><th>' + L('COST', '消耗') + '</th>' +
+    const head = '<tr><th>' + L('LEVEL') + '</th><th>' + L('COST') + '</th>' +
       cols.map(c => '<th>' + esc(L(c.p.en, c.p.zh).toUpperCase()) + (many ? '<small>' + esc(fxName(c.g.fx, zh)) + '</small>' : '') +
-        (sums ? '<small>' + L('this level', '本级') + '</small>' : '') + '</th>').join('') +
-      (sums ? '<th>' + L('IN TOTAL', '累计') + '</th>' : '') + '<th></th></tr>';
+        (sums ? '<small>' + L('this level') + '</small>' : '') + '</th>').join('') +
+      (sums ? '<th>' + L('IN TOTAL') + '</th>' : '') + '<th></th></tr>';
     const rows = e.levels.map((l, i) => '<tr' + (i === st.lv ? ' class="is-on"' : '') + '>' +
       '<td class="l" data-a="lv" data-v="' + i + '">Lv.' + (i + 1) + '</td>' +
       '<td>' + stepper('c:' + i, l.cost, '', false) + '</td>' +
       cols.map(c => '<td>' + stepper('g:' + c.gi + ':' + c.p.key + ':' + i, c.g.per[c.p.key][i], unitOf(c.p), valuesLocked) + '</td>').join('') +
       (sums ? '<td class="t">' + esc(totalText(e, i, zh)) + '</td>' : '') +
-      (i > 0 && i === n - 1 ? '<td class="x" data-a="rmlv" title="' + L('Remove', '移除') + '">&#x2715;</td>' : '<td></td>') +
+      (i > 0 && i === n - 1 ? '<td class="x" data-a="rmlv" title="' + L('Remove') + '">&#x2715;</td>' : '<td></td>') +
       '</tr>').join('');
 
     return '<table class="lt">' + head + rows + '</table>' + (sums ? totalNoteHtml(e) : '');
@@ -1452,7 +1459,7 @@
   function chainHtml(e) {
     if (e.levels.length < 2) return '';
 
-    return '<div class="nnote">' + L('In the game each level is a reward of its own, with its own name, text and cost. A level only comes up once the player owns the one below it.', '游戏里每一级都是单独的奖励，有自己的名称、描述和消耗。玩家拥有前一级后，才会出现下一级。') + '</div>';
+    return '<div class="nnote">' + L('In the game each level is a reward of its own, with its own name, text and cost. A level only comes up once the player owns the one below it.') + '</div>';
   }
 
   function switchedOffHtml(e) {
@@ -1460,7 +1467,7 @@
 
     if (!e.game || n >= e.game.levels.length) return '';
 
-    return '<div class="nnote">' + L('The game\'s levels above Lv.' + n + ' are switched off, so they are never offered. + LEVEL puts them back.', '游戏在 Lv.' + n + ' 以上的等级已关闭，不会再出现。点「+ 等级」可以加回来。') + '</div>';
+    return '<div class="nnote">' + Lf('The game\'s levels above Lv.{0} are switched off, so they are never offered. + LEVEL puts them back.', n) + '</div>';
   }
 
   // The pools the selected level is drawn from. A game level keeps the game's pools; you can add more and set weights.
@@ -1474,47 +1481,52 @@
     const about = id => {
       const runs = poolDayRuns(id);
 
-      return '<small>' + rewardCount(poolMembers(id, index).length) + L(', ', '，') + (runs.length ? daysText(runs) : L('not in the day draw', '不在每日抽取中')) + '</small>';
+      return '<small>' + Lf('{0}, {1}', rewardCount(poolMembers(id, index).length), runs.length ? daysText(runs) : L('not in the day draw')) + '</small>';
     };
-    const rows = ids.map(id => '<div class="pl-row"><span class="pl-id">' + L('Pool', '卡池') + ' ' + id + (id in l.gamePools ? tag('src-game', 'GAME', '游戏') : '') + about(id) + '</span>' +
-      stepper('p:' + id + ':' + i, pools[id], L('weight', '权重'), false) +
-      (id in l.gamePools ? '<span></span>' : '<span class="x" data-a="rmpool" data-v="' + id + '" title="' + L('Remove', '移除') + '">&#x2715;</span>') + '</div>').join('');
-    const add = free.length ? poolButton('reward', L('ADD TO A POOL', '加入卡池')) : '';
-    const same = e.levels.length > 1 ? '<span class="gbtn dim" data-a="poolsall">' + L('USE THESE POOLS FOR EVERY LEVEL', '所有等级使用这些卡池') + '</span>' : '';
-    const none = ids.length || e.rules.anyDay > 0 ? '' : '<div class="nnote">' + L('Not in any pool, so the game never offers this level.', '不在任何卡池中，游戏永远不会提供这一级。') + '</div>';
+    const rows = ids.map(id => '<div class="pl-row"><span class="pl-id">' + Lf('Pool {0}', id) + (id in l.gamePools ? tag('src-game', 'GAME') : '') + about(id) + '</span>' +
+      stepper('p:' + id + ':' + i, pools[id], L('weight'), false) +
+      (id in l.gamePools ? '<span></span>' : '<span class="x" data-a="rmpool" data-v="' + id + '" title="' + L('Remove') + '">&#x2715;</span>') + '</div>').join('');
+    const add = free.length ? poolButton('reward', L('ADD TO A POOL')) : '';
+    const same = e.levels.length > 1 ? '<span class="gbtn dim" data-a="poolsall">' + L('USE THESE POOLS FOR EVERY LEVEL') + '</span>' : '';
+    const none = ids.length || e.rules.anyDay > 0 ? '' : '<div class="nnote">' + L('Not in any pool, so the game never offers this level.') + '</div>';
     const main = mainPools().filter(id => !(l.pools && id in l.pools));
     const mainInOrder = main.slice().sort((a, b) => a - b);
-    const anyDay = e.rules.anyDay > 0 && main.length ? '<div class="nnote">' + L('"Any day" also puts it in pools ' + mainInOrder.join(', ') + ' at weight ' + e.rules.anyDay + '. Those are the biggest pools of each day.', '「任何一天」还会把它以权重 ' + e.rules.anyDay + ' 加入卡池 ' + mainInOrder.join('、') + '。这些是每天最大的卡池。') + '</div>' : '';
+    const poolList = listOn(mainInOrder.map(String));
+    // The number of pools is not in the line, so one sentence for one pool and one for more is all it needs.
+    const anyDayText = main.length === 1 ?
+      Lf('"Any day" also puts it in pool {1} at weight {0}. That is a day\'s biggest pool.', e.rules.anyDay, poolList) :
+      Lf('"Any day" also puts it in pools {1} at weight {0}. Those are the biggest pools of each day.', e.rules.anyDay, poolList);
+    const anyDay = e.rules.anyDay > 0 && main.length ? '<div class="nnote">' + anyDayText + '</div>' : '';
 
-    return '<div class="sec-h">' + L('POOLS', '卡池') + ' (Lv.' + (i + 1) + ')<small>' + L('Where the game draws it from. A higher weight comes up more often.', '游戏从哪些卡池抽取它。权重越高越常出现。') + '</small></div>' +
+    return '<div class="sec-h">' + Lf('POOLS (Lv.{0})', i + 1) + '<small>' + L('Where the game draws it from. A higher weight comes up more often.') + '</small></div>' +
       '<div class="pl">' + rows + none + '<div class="pl-add">' + add + same + '</div></div>' + anyDay +
-      (Object.keys(l.gamePools).length ? '<div class="nnote">' + L('You can\'t remove the game\'s pools, only change their weight.', '游戏原有的卡池不能移除，只能改权重。') + '</div>' : '');
+      (Object.keys(l.gamePools).length ? '<div class="nnote">' + L('You can\'t remove the game\'s pools, only change their weight.') + '</div>' : '');
   }
 
   // The rules on level 1: when it can come up, for which runs and characters, what it needs first, and buying it again.
   function offeredHtml(e) {
     const base = e.base;
     const r = e.rules;
-    const row = (key, en, zh, own, game) => '<span class="k">' + L(en, zh) + '</span>' +
-      '<input data-a="ids" data-k="' + key + '" value="' + esc(own ? own.join(', ') : '') + '" placeholder="' + esc(game.length ? game.join(', ') : L('none', '无')) + '">' +
-      '<span class="nm2">' + esc((own || game).map(id => idName(id)).join(', ')) + '</span>';
-    const fromDay = r.fromDay > 0 ? L('Offered from day ' + r.fromDay, '第' + r.fromDay + '天起出现') : L('Offered from the first day', '从第一天起出现');
-    const toDay = r.toDay <= 0 ? L('No last day', '没有最后一天') : r.toDay < r.fromDay ? L('Before its first day, so it is never offered', '早于开始的那天，所以永远不会出现') : L('Not offered after day ' + r.toDay, '第' + r.toDay + '天之后不再出现');
-    const anyDay = r.anyDay > 0 ? L('In the biggest pool of every day at this weight', '以这个权重加入每天最大的卡池') : L('Off. Give it a weight to add it to the biggest pool of every day.', '关闭。给它一个权重，就会加入每天最大的卡池。');
-    const also = base && base.also.length ? '<span class="k">' + L('Also needs', '还需要') + '</span><span class="ro">' + esc(base.also.join('; ')) + '</span>' +
-      '<span class="nm2">' + L('Set by the game', '游戏设定') + '</span>' : '';
+    const row = (key, en, own, game) => '<span class="k">' + L(en) + '</span>' +
+      '<input data-a="ids" data-k="' + key + '" value="' + esc(own ? own.join(', ') : '') + '" placeholder="' + esc(game.length ? game.join(', ') : L('none')) + '">' +
+      '<span class="nm2">' + esc(listOn((own || game).map(id => idName(id)))) + '</span>';
+    const fromDay = r.fromDay > 0 ? Lf('Offered from day {0}', r.fromDay) : L('Offered from the first day');
+    const toDay = r.toDay <= 0 ? L('No last day') : r.toDay < r.fromDay ? L('Before its first day, so it is never offered') : Lf('Not offered after day {0}', r.toDay);
+    const anyDay = r.anyDay > 0 ? L('In the biggest pool of every day at this weight') : L('Off. Give it a weight to add it to the biggest pool of every day.');
+    const also = base && base.also.length ? '<span class="k">' + L('Also needs') + '</span><span class="ro">' + esc(base.also.join('; ')) + '</span>' +
+      '<span class="nm2">' + L('Set by the game') + '</span>' : '';
 
-    return '<div class="sec-h">' + L('WHEN IT IS OFFERED', '出现条件') + '<small>' + L('When the game can offer it, and to whom.', '游戏什么时候、给谁提供它。') + '</small></div>' +
+    return '<div class="sec-h">' + L('WHEN IT IS OFFERED') + '<small>' + L('When the game can offer it, and to whom.') + '</small></div>' +
       '<div class="tx">' +
-      '<span class="k">' + L('From day', '从第几天') + '</span>' + stepper('r:fromDay', r.fromDay, '', false) + '<span class="nm2 wr">' + fromDay + '</span>' +
-      '<span class="k">' + L('To day', '到第几天') + '</span>' + stepper('r:toDay', r.toDay, '', false) + '<span class="nm2 wr">' + toDay + '</span>' +
-      '<span class="k">' + L('Any day', '任何一天') + '</span>' + stepper('r:anyDay', r.anyDay, L('weight', '权重'), false) + '<span class="nm2 wr">' + anyDay + '</span>' +
-      '<span class="k">' + L('Runs', '模式') + '</span>' + runsHtml(r.endless, e.gameRules.endless) + '<span></span>' +
-      '<span class="k">' + L('Characters', '角色') + '</span><div class="chw">' + charsHtml(r.chars) +
-      (r.chars.length ? '' : '<span class="nm2">' + L('None picked, so every character gets it', '未选，所有角色都能拿到') + '</span>') + '</div>' +
-      row('needs', 'Rewards you need first', '需要先拥有的奖励', e.needs, base ? base.needs : []) +
-      row('furniture', 'Furniture you can build', '可以建造的家具', e.furniture, base ? base.furniture : []) +
-      '<span></span><span class="tx-n">' + L('Type IDs split by commas. Leave a box empty to keep the game\'s list.', '填ID，用逗号分隔。留空则用游戏原有的。') + '</span>' +
+      '<span class="k">' + L('From day') + '</span>' + stepper('r:fromDay', r.fromDay, '', false) + '<span class="nm2 wr">' + fromDay + '</span>' +
+      '<span class="k">' + L('To day') + '</span>' + stepper('r:toDay', r.toDay, '', false) + '<span class="nm2 wr">' + toDay + '</span>' +
+      '<span class="k">' + L('Any day') + '</span>' + stepper('r:anyDay', r.anyDay, L('weight'), false) + '<span class="nm2 wr">' + anyDay + '</span>' +
+      '<span class="k">' + L('Runs') + '</span>' + runsHtml(r.endless, e.gameRules.endless) + '<span></span>' +
+      '<span class="k">' + L('Characters') + '</span><div class="chw">' + charsHtml(r.chars) +
+      (r.chars.length ? '' : '<span class="nm2">' + L('None picked, so every character gets it') + '</span>') + '</div>' +
+      row('needs', 'Rewards you need first', e.needs, base ? base.needs : []) +
+      row('furniture', 'Furniture you can build', e.furniture, base ? base.furniture : []) +
+      '<span></span><span class="tx-n">' + L('Type IDs split by commas. Leave a box empty to keep the game\'s list.') + '</span>' +
       also +
       '</div>' + alwaysHtml(e) + buyAgainHtml(e);
   }
@@ -1522,26 +1534,26 @@
   // One card every day it can be offered, until it is bought. A reward you can buy again keeps its card for good.
   function alwaysHtml(e) {
     const r = e.rules;
-    const note = r.always ? '<div class="nnote">' + L('Its card comes first, and one card is always left for the day\'s draw. With ' + st.cards + ' cards a day, ' + (st.cards - 1) + ' rewards at most can be always offered. Past that, the first ones in the file get the cards.', '它的卡排在最前，并且总会留一张卡给当天的抽取。每天 ' + st.cards + ' 张卡时，最多 ' + (st.cards - 1) + ' 个奖励可以必定出现。超出时，文件里靠前的先占卡。') +
-      (r.isReget ? ' ' + L('It can be bought again, so it takes a card every day.', '它可以再次购买，所以每天都占一张卡。') : '') + '</div>' : '';
+    const note = r.always ? '<div class="nnote">' + Lf('Its card comes first, and one card is always left for the day\'s draw. With {0} cards a day, {1} rewards at most can be always offered. Past that, the first ones in the file get the cards.', st.cards, st.cards - 1) +
+      (r.isReget ? ' ' + L('It can be bought again, so it takes a card every day.') : '') + '</div>' : '';
 
-    return '<label class="chk"><input type="checkbox" data-a="always"' + (r.always ? ' checked' : '') + '>' + L('Always offered: it takes a card every day it can be offered, until you buy it', '必定出现：在能出现的每一天都占一张卡，直到你买下') + '</label>' + note;
+    return '<label class="chk"><input type="checkbox" data-a="always"' + (r.always ? ' checked' : '') + '>' + L('Always offered: it takes a card every day it can be offered, until you buy it') + '</label>' + note;
   }
 
   // EndlessMode 6 is endless runs only. Any other value the game uses is kept and shown as it is.
   function runsHtml(value, game) {
-    const options = [[0, 'Any run', '任何模式'], [6, 'Endless Mode only', '仅无尽模式']];
+    const options = [[0, L('Any run')], [6, L('Endless Mode only')]];
 
     [game, value].forEach(v => {
-      if (!options.some(o => o[0] === v)) options.push([v, 'As the game has it (' + v + ')', '游戏原设（' + v + '）']);
+      if (!options.some(o => o[0] === v)) options.push([v, Lf('As the game has it ({0})', v)]);
     });
 
     return '<select class="nsel" data-a="rule" data-k="endless">' +
-      options.map(o => '<option value="' + o[0] + '"' + (o[0] === value ? ' selected' : '') + '>' + L(o[1], o[2]) + '</option>').join('') + '</select>';
+      options.map(o => '<option value="' + o[0] + '"' + (o[0] === value ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>';
   }
 
   function charsHtml(chosen) {
-    if (!st.characters.length) return '<span class="nm2">' + L('The game sent no characters.', '游戏没有发来角色。') + '</span>';
+    if (!st.characters.length) return '<span class="nm2">' + L('The game sent no characters.') + '</span>';
 
     return '<div class="lvs chs">' + st.characters.map(c => '<span data-a="char" data-v="' + c.id + '"' + (chosen.indexOf(c.id) >= 0 ? ' class="is-on"' : '') + '>' + esc(textIn(c.name, st.lang)) + '</span>').join('') + '</div>';
   }
@@ -1550,10 +1562,10 @@
   function buyAgainHtml(e) {
     const r = e.rules;
     const hasEffect = e.gives.length > 0 || e.gameRules.layers > 0;
-    const stacks = r.isReget && hasEffect ? '<div class="tx"><span class="k">' + L('Stacks up to', '最多叠加') + '</span>' + stepper('r:layers', r.layers, L('times', '次'), false) +
-      '<span class="nm2">' + L('Each time it is bought, its effect stacks once more, up to this many.', '每买一次，效果多叠加一层，最多到这个数。') + '</span></div>' : '';
+    const stacks = r.isReget && hasEffect ? '<div class="tx"><span class="k">' + L('Stacks up to') + '</span>' + stepper('r:layers', r.layers, L('times'), false) +
+      '<span class="nm2">' + L('Each time it is bought, its effect stacks once more, up to this many.') + '</span></div>' : '';
 
-    return '<label class="chk"><input type="checkbox" data-a="reget"' + (r.isReget ? ' checked' : '') + '>' + L('Can be offered and bought again after you own it', '拥有后还会出现，可以再次购买') + '</label>' + stacks;
+    return '<label class="chk"><input type="checkbox" data-a="reget"' + (r.isReget ? ' checked' : '') + '>' + L('Can be offered and bought again after you own it') + '</label>' + stacks;
   }
 
   function toggleChar(e, id) {
@@ -1588,7 +1600,7 @@
 
   function textHtml(e) {
     const open = st.textOpen;
-    const head = '<div class="fold"><div class="fold-t" data-a="fold">' + (open ? '&#9660; ' : '&#9654; ') + L('TEXT THE PLAYER SEES', '玩家看到的文字') + '</div>';
+    const head = '<div class="fold"><div class="fold-t" data-a="fold">' + (open ? '&#9660; ' : '&#9654; ') + L('TEXT THE PLAYER SEES') + '</div>';
 
     if (!open) return head + '</div>';
 
@@ -1598,30 +1610,30 @@
     const d = descTarget(e);
     const inputs = (key, own, game) => ['en', 'zh'].map(lang => '<input data-a="txt" data-k="' + key + ':' + lang + '" value="' + esc(own ? own[lang] : '') + '" placeholder="' + esc(textIn(game, lang)) + '">').join('');
     const autoCells = (en, zh) => '<span class="auto">' + esc(en) + '</span><span class="auto">' + esc(zh) + '</span>';
-    const descLabel = L('Description', '描述') + (auto || d.perLevel ? ' (Lv.' + (i + 1) + ')' : '');
+    const descLabel = auto || d.perLevel ? Lf('Description (Lv.{0})', i + 1) : L('Description');
     let html = head;
 
-    if (canAuto) html += '<label class="chk"><input type="checkbox" data-a="auto"' + (auto ? ' checked' : '') + '>' + L('Write the description from the numbers above', '根据上面的数字自动生成描述') + '</label>';
+    if (canAuto) html += '<label class="chk"><input type="checkbox" data-a="auto"' + (auto ? ' checked' : '') + '>' + L('Write the description from the numbers above') + '</label>';
 
-    html += '<div class="tx"><span></span><span class="hd2">ENGLISH</span><span class="hd2">中文</span>';
+    html += '<div class="tx"><span></span><span class="hd2">ENGLISH</span><span class="hd2">中文</span>'; // text-rules: each column is named in its own language
     html += '<span class="k">' + descLabel + '</span>' + (auto ? autoCells(autoDesc(e, i, false), autoDesc(e, i, true)) : inputs('desc', d.own, d.game));
-    if (!e.fresh) html += '<span class="k">' + L('Name', '名称') + '</span>' + inputs('name', e.name, baseText(e, 'name'));
+    if (!e.fresh) html += '<span class="k">' + L('Name') + '</span>' + inputs('name', e.name, baseText(e, 'name'));
 
     if (e.levels.length > 1) {
       const l = e.levels[i];
       const fallback = { en: defaultLevelName(e, i, 'en'), zh: defaultLevelName(e, i, 'zh') };
 
-      html += '<span class="k">' + L('Level name', '等级名称') + ' (Lv.' + (i + 1) + ')</span>' + inputs('lname', l.name, fallback);
+      html += '<span class="k">' + Lf('Level name (Lv.{0})', i + 1) + '</span>' + inputs('lname', l.name, fallback);
     }
 
     html += '</div>';
-    html += '<div class="nnote">' + (auto ? L('Untick the box to write your own text.', '取消勾选即可自己写文字。') : L('Empty boxes use the game\'s text, shown in grey.', '留空则使用游戏原文（灰色显示）。')) + '</div>';
+    html += '<div class="nnote">' + (auto ? L('Untick the box to write your own text.') : L('Empty boxes use the game\'s text, shown in grey.')) + '</div>';
 
     return html + '</div>';
   }
 
   function actionsHtml(e) {
-    const label = isOwn(e) ? L('DELETE THIS REWARD', '删除此奖励') : L('RESET THIS REWARD', '重置此奖励');
+    const label = isOwn(e) ? L('DELETE THIS REWARD') : L('RESET THIS REWARD');
 
     return '<div class="ed-acts"><span class="gbtn dim" data-a="reset">' + label + '</span></div>';
   }
@@ -1630,8 +1642,8 @@
     if (!st.ctx || typeof st.ctx.footer !== 'function') return;
 
     try {
-      if (st.dirty) st.ctx.footer('<em>' + L('Unsaved changes', '有未保存的修改') + '</em> &middot; ' + L('they apply when you save', '保存后立即生效'), true);
-      else st.ctx.footer('<b>' + FILE_NAME + '</b> &middot; ' + L('saved', '已保存'), false);
+      if (st.dirty) st.ctx.footer('<em>' + L('Unsaved changes') + '</em> &middot; ' + L('they apply when you save'), true);
+      else st.ctx.footer('<b>' + FILE_NAME + '</b> &middot; ' + L('saved'), false);
     } catch (err) {}
   }
 
@@ -1660,16 +1672,16 @@
   function pickerHead(e) {
     const p = st.picker;
     const old = p.mode === 'replace' && e.gives[p.gi] ? e.gives[p.gi].fx : null;
-    const sub = (old ? L('Replacing', '替换') + ' ' + esc(fxName(old, st.lang === 'zh')) + ' &middot; ' : '') + esc(nameOf(e, st.lang));
+    const sub = (old ? Lf('Replacing {0}', esc(fxName(old, st.lang === 'zh'))) + ' &middot; ' : '') + esc(nameOf(e, st.lang));
     const words = p.q.toLowerCase().split(/\s+/).filter(Boolean);
     const byQuery = cat.list.filter(f => matchesQuery(f, words) && (p.cat === 'all' || f.cat === p.cat));
-    const src = (v, en, zh) => '<span data-a="src" data-v="' + v + '"' + (p.src === v ? ' class="is-on"' : '') + '>' + L(en, zh) + '<b>' + byQuery.filter(f => v === 'all' || f.src === v).length + '</b></span>';
+    const src = (v, en) => '<span data-a="src" data-v="' + v + '"' + (p.src === v ? ' class="is-on"' : '') + '>' + L(en) + '<b>' + byQuery.filter(f => v === 'all' || f.src === v).length + '</b></span>';
 
     return '<div class="fxp-hd">' +
-      '<div class="t">' + L('WHAT IT GIVES', '选择效果') + '<small>' + sub + '</small></div>' +
-      '<label class="fxp-q"><span>&#x2315;</span><input data-a="q" value="' + esc(p.q) + '" placeholder="' + esc(L('Search by name, what it does, or a reward that uses it...', '按名称、效果或使用它的奖励搜索...')) + '"></label>' +
-      '<div class="fxp-src">' + src('all', 'ALL', '全部') + src('game', 'GAME', '游戏') + src('mr', 'MORE REWARDS', '更多奖励') + '</div>' +
-      '<span class="fxp-x" data-a="close" title="' + L('Close', '关闭') + '">&#x2715;</span>' +
+      '<div class="t">' + L('CHOOSE WHAT IT GIVES') + '<small>' + sub + '</small></div>' +
+      '<label class="fxp-q"><span>&#x2315;</span><input data-a="q" value="' + esc(p.q) + '" placeholder="' + esc(L('Search by name, what it does, or a reward that uses it...')) + '"></label>' +
+      '<div class="fxp-src">' + src('all', 'ALL') + src('game', 'GAME') + src('mr', 'MORE REWARDS') + '</div>' +
+      '<span class="fxp-x" data-a="close" title="' + L('Close') + '">&#x2715;</span>' +
       '</div>';
   }
 
@@ -1683,28 +1695,28 @@
     const users = f.finishes.concat(f.usedBy);
     const notes = [];
 
-    if (f.modes === 'endless') notes.push(L('The game only applies this in Endless mode.', '游戏只在无尽模式中生效。'));
+    if (f.modes === 'endless') notes.push(L('The game only applies this in Endless mode.'));
 
-    if (f.mr) notes.push(L('More Rewards runs this effect itself.', '由更多奖励自身实现。'));
+    if (f.mr) notes.push(L('More Rewards runs this effect itself.'));
 
     if (f.raw) notes.push(L(RAW_NOTE[0], RAW_NOTE[1]));
 
-    if (!numsOf(f).length) notes.push(L('This effect has no numbers, so a reward with only this effect is the same at every level.', '此效果没有数值，所以只有此效果的奖励每级都一样。'));
+    if (!numsOf(f).length) notes.push(L('This effect has no numbers, so a reward with only this effect is the same at every level.'));
 
     let html = '<div class="fxd"><div class="fxd-top"><img src="' + esc(fxIcon(f)) + '" alt=""><div>' +
       '<div class="fxd-n">' + esc(fxName(f, st.lang === 'zh')) + '</div>' +
       '<div class="fxd-s">' + srcTag(f) + (f.mr ? [MR_PREFIX + f.mr] : f.scripts).map(s => '<code>' + esc(s) + '</code>').join('') + '</div></div></div>' +
-      '<div class="fxd-w">' + esc(L(f.what[0], f.what[1])) + '</div>';
+      '<div class="fxd-w">' + esc(L(f.what[0])) + '</div>';
 
-    if (shownParams.length) html += '<h4>' + L('NUMBERS IT TAKES', '数值') + '</h4><table>' + shownParams.map(p => paramRow(p, count)).join('') + '</table>';
+    if (shownParams.length) html += '<h4>' + L('NUMBERS IT TAKES') + '</h4><table>' + shownParams.map(p => paramRow(p, count)).join('') + '</table>';
 
-    html += '<h4>' + (st.lang === 'zh' ? '显示效果：' + count + '级' : 'HOW IT READS AT ' + count + (count === 1 ? ' LEVEL' : ' LEVELS')) + '</h4>' + readsHtml(e, f, count);
+    html += '<h4>' + Ln('HOW IT READS AT {0} LEVEL', 'HOW IT READS AT {0} LEVELS', count) + '</h4>' + readsHtml(e, f, count);
 
     html += gameCardsHtml(f);
 
-    if (users.length) html += '<h4>' + L('REWARDS THAT USE IT', '使用它的奖励') + '</h4><div class="ub">' + users.map(id => '<span><img src="' + esc(st.byId[id] ? st.byId[id].icon : '') + '" alt="">' + esc(talentName(id)) + '</span>').join('') + '</div>';
+    if (users.length) html += '<h4>' + L('REWARDS THAT USE IT') + '</h4><div class="ub">' + users.map(id => '<span><img src="' + esc(st.byId[id] ? st.byId[id].icon : '') + '" alt="">' + esc(talentName(id)) + '</span>').join('') + '</div>';
 
-    if (notes.length) html += '<h4>' + L('NOTES', '提示') + '</h4>' + notes.map(n => '<div class="fn">' + n + '</div>').join('');
+    if (notes.length) html += '<h4>' + L('NOTES') + '</h4>' + notes.map(n => '<div class="fn">' + n + '</div>').join('');
 
     return html + chooseButton(e, f) + '</div>';
   }
@@ -1724,9 +1736,9 @@
     closeOverlays();
     st.menu = { kind, q: '', at: 0, index: poolIndex(), runs: {} };
     st.menuEl = h('<div class="mr-pools" data-own="">' +
-      '<div class="pq"><input data-a="pmq" placeholder="' + esc(L('Search by pool number or a reward in it', '按卡池编号或其中的奖励搜索')) + '" spellcheck="false" autocomplete="off"></div>' +
+      '<div class="pq"><input data-a="pmq" placeholder="' + esc(L('Search by pool number or a reward in it')) + '" spellcheck="false" autocomplete="off"></div>' +
       '<div class="po-list">' + menuListHtml() + '</div>' +
-      '<div class="po-ft">' + L('Up and Down to move, Enter to add, Esc to close', '上下键移动，回车添加，Esc 关闭') + '</div></div>');
+      '<div class="po-ft">' + L('Up and Down to move, Enter to add, Esc to close') + '</div></div>');
     st.menuEl.addEventListener('click', onClick);
     st.menuEl.addEventListener('input', onMenuInput);
     st.menuEl.addEventListener('keydown', onMenuKey);
@@ -1799,7 +1811,8 @@
     const e = entryOf(st.sel);
     const taken = m.kind === 'day' ? dayPools(st.day).map(p => p.pool) : e ? Object.keys(poolsOf(selectedLevel(e))).map(Number) : [];
     const words = m.q.toLowerCase().split(/\s+/).filter(w => w);
-    const text = pool => ('pool ' + L('', '卡池 ') + pool + ' ' + (m.index[pool] || []).map(x => x.name).join(' ')).toLowerCase();
+    // "pool 12" finds pool 12 in English and in the tab's language.
+    const text = pool => ['pool ' + pool, Lf('Pool {0}', pool)].concat((m.index[pool] || []).map(x => x.name)).join(' ').toLowerCase();
     const pools = st.allPools.filter(pool => taken.indexOf(pool) < 0 && words.every(w => text(pool).indexOf(w) >= 0));
     const isUseful = m.kind === 'day' ? pool => !!m.index[pool] : pool => menuRuns(pool).length > 0;
 
@@ -1819,15 +1832,15 @@
 
     m.at = Math.max(0, Math.min(m.at, count - 1));
 
-    if (!count) return '<div class="po-none">' + L('No pool matches.', '没有匹配的卡池。') + '</div>';
+    if (!count) return '<div class="po-none">' + L('No pool matches.') + '</div>';
 
     const isDay = m.kind === 'day';
-    const head = (en, zh, noteEn, noteZh) => '<div class="po-sec">' + L(en, zh) + (noteEn ? '<small>' + L(noteEn, noteZh) + '</small>' : '') + '</div>';
+    const head = (en, noteEn) => '<div class="po-sec">' + L(en) + (noteEn ? '<small>' + L(noteEn) + '</small>' : '') + '</div>';
     const useful = g.useful.map((pool, k) => poolOptionHtml(pool, k === m.at)).join('');
     const rest = g.rest.map((pool, k) => poolOptionHtml(pool, g.useful.length + k === m.at)).join('');
-    const usefulHead = isDay ? head('POOLS WITH REWARDS', '有奖励的卡池') : head('IN THE DAY DRAW', '在每日抽取中');
-    const restHead = isDay ? head('EMPTY POOLS', '空卡池', 'These have no rewards in them yet.', '这些卡池里还没有奖励。') :
-      head('NOT IN THE DAY DRAW', '不在每日抽取中', 'A reward that is only in these never shows up.', '只在这些卡池里的奖励永远不会出现。');
+    const usefulHead = isDay ? head('POOLS WITH REWARDS') : head('IN THE DAY DRAW');
+    const restHead = isDay ? head('EMPTY POOLS', 'These have no rewards in them yet.') :
+      head('NOT IN THE DAY DRAW', 'A reward that is only in these never shows up.');
 
     return (useful ? usefulHead + useful : '') + (rest ? restHead + rest : '');
   }
@@ -1836,11 +1849,12 @@
     const members = poolMembers(pool, st.menu.index);
     const runs = menuRuns(pool);
     const shown = members.slice(0, 3);
-    const more = members.length > shown.length ? L(' and ' + (members.length - shown.length) + ' more', ' 等' + members.length + '个') : '';
-    const peek = members.length ? '<div class="po-r">' + shown.map(x => '<img src="' + esc(x.icon) + '" alt="">').join('') + '<span>' + esc(shown.map(x => x.name).join(', ') + more) + '</span></div>' : '';
+    const names = listOn(shown.map(x => x.name));
+    const namesText = members.length > shown.length ? Lf('{0} and {1} more', names, members.length - shown.length) : names;
+    const peek = members.length ? '<div class="po-r">' + shown.map(x => '<img src="' + esc(x.icon) + '" alt="">').join('') + '<span>' + esc(namesText) + '</span></div>' : '';
 
     return '<div class="po' + (isAt ? ' is-at' : '') + (members.length ? '' : ' is-empty') + '" data-a="pmpick" data-v="' + pool + '">' +
-      '<div class="po-h"><b>' + L('Pool', '卡池') + ' ' + pool + '</b><span>' + (members.length ? rewardCount(members.length) : L('Empty', '空')) + '</span>' +
+      '<div class="po-h"><b>' + Lf('Pool {0}', pool) + '</b><span>' + (members.length ? rewardCount(members.length) : L('Empty')) + '</span>' +
       (runs.length ? '<span>' + daysText(runs) + '</span>' : '') + '</div>' + peek + '</div>';
   }
 
@@ -2114,7 +2128,7 @@
 
         if (made) { showMade(made); return; }
 
-        toast(esc(L('There is no free reward number left.', '没有可用的奖励编号了。')));
+        toast(esc(L('There is no free reward number left.')));
 
         break;
       }
@@ -2152,7 +2166,7 @@
 
         if (made) { showMade(made); return; }
 
-        toast(esc(L('There is no free reward number left.', '没有可用的奖励编号了。')));
+        toast(esc(L('There is no free reward number left.')));
 
         break;
       }
