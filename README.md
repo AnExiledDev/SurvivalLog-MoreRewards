@@ -31,7 +31,7 @@ At the end of each day, Survival Log offers 3 rewards you can buy with survival 
 
 There are no new keys. The new buttons are 「Ban」 on each card, and 「Shop」, 「Bans」 and 「Settings」 in the footer. 「Settings」 is always there, and each of the others has a setting that turns it on or off.
 
-Works in English and Chinese. The buttons and labels the mod adds follow the game's language, and the settings file describes every setting in English and Simplified Chinese. The log is in English.
+Works in English, Chinese, Korean, Japanese, Russian and French. The buttons and labels the mod adds follow the game's language. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.44.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. The settings file describes every setting in English and Simplified Chinese. The log is in English.
 
 More Rewards does not edit game files. Extra locks, bans and shop purchases are saved with the run and start over with each loop. Without the mod the game ignores them. Your save keeps the game's interest rate. You can remove the mod at any time.
 

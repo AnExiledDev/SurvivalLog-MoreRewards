@@ -32,7 +32,7 @@ Out of the box the mod changes nothing about the game's balance. You get the gam
 [/list]
 There are no new keys. The new buttons are Ban on each card, and Shop, Bans and Settings in the footer. Settings is always there, and each of the others has a setting that turns it on or off. More Rewards does not edit game files. Extra locks, bans and shop purchases are saved with the run. Your save keeps the game's interest rate. You can remove the mod at any time.
 
-Works in English and Chinese.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.44.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -124,7 +124,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-MoreRewar
 [/list]
 没有新增按键。新增的按钮是每张卡上的「禁用」，以及底栏的「商店」、「禁用列表」和「设置」。「设置」始终显示，其他按钮由对应设置开关。More Rewards 不会修改游戏文件。额外的锁定、禁用和商店购买记录随本局存档保存。存档里保存的仍是游戏原本的回息比例。随时可以移除本模组。
 
-支持英文和中文。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.44.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]
