@@ -1508,12 +1508,12 @@
     const base = e.base;
     const r = e.rules;
     const row = (key, en, own, game) => '<span class="k">' + L(en) + '</span>' +
-      '<input data-a="ids" data-k="' + key + '" value="' + esc(own ? own.join(', ') : '') + '" placeholder="' + esc(game.length ? game.join(', ') : L('none')) + '">' +
+      '<input data-a="ids" data-k="' + key + '" value="' + esc(own ? own.join(', ') : '') + '" placeholder="' + esc(game.length ? game.join(', ') : L('none')) + '">' + // text-rules: item ids the player edits as text
       '<span class="nm2">' + esc(listOn((own || game).map(id => idName(id)))) + '</span>';
     const fromDay = r.fromDay > 0 ? Lf('Offered from day {0}', r.fromDay) : L('Offered from the first day');
     const toDay = r.toDay <= 0 ? L('No last day') : r.toDay < r.fromDay ? L('Before its first day, so it is never offered') : Lf('Not offered after day {0}', r.toDay);
     const anyDay = r.anyDay > 0 ? L('In the biggest pool of every day at this weight') : L('Off. Give it a weight to add it to the biggest pool of every day.');
-    const also = base && base.also.length ? '<span class="k">' + L('Also needs') + '</span><span class="ro">' + esc(base.also.join('; ')) + '</span>' +
+    const also = base && base.also.length ? '<span class="k">' + L('Also needs') + '</span><span class="ro">' + esc(base.also.join('; ')) + '</span>' + // text-rules: raw condition fields from the game's table
       '<span class="nm2">' + L('Set by the game') + '</span>' : '';
 
     return '<div class="sec-h">' + L('WHEN IT IS OFFERED') + '<small>' + L('When the game can offer it, and to whom.') + '</small></div>' +
