@@ -57,6 +57,17 @@ public class TextsTests
         Assert.Equal("Rope x3", item.Pick(true));
     }
 
+    // A lottery pays 0 to 15 points and a ban can be set to cost 1, so these toasts can show a count of 1.
+    [Fact]
+    public void A_toast_about_one_survival_point_says_point()
+    {
+        Assert.Equal("Lottery ticket: 1 survival point", Texts.Toast.Lottery.Say(false, 1));
+        Assert.Equal("Lottery ticket: 12 survival points", Texts.Toast.Lottery.Say(false, 12));
+        Assert.Equal("Banning costs 1 survival point", Texts.Toast.BanCost.Say(false, 1));
+        Assert.Equal("Ban removed: Axe, Saw (+1 survival point)", Texts.Toast.UnbannedRefund.Say(false, 1, "Axe, Saw"));
+        Assert.Equal("已解除禁用：斧头（+3 生存点）", Texts.Toast.UnbannedRefund.Say(true, 3, "斧头"));
+    }
+
     // The quoted English of every tr(), boldLine(), timed() and chip on the page.
     private static IReadOnlyList<string> PageLines()
     {

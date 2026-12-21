@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.9
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.
+- The lottery, ban and refund messages say "1 survival point" where they said "1 survival points".
+
 ## 0.12.8
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.33.0 or newer.

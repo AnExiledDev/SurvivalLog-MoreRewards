@@ -207,7 +207,7 @@ internal sealed class RewardActions
 
         if (settings.BanCost > 0 && !results.TrySpendSurvivalPoint(settings.BanCost))
         {
-            Tell(Texts.Toast.BanCost.With(settings.BanCost));
+            Toast(Texts.Toast.BanCost.Say(GameLanguage.IsChinese(), settings.BanCost));
 
             return;
         }
@@ -248,7 +248,8 @@ internal sealed class RewardActions
             Refund(results, refund);
 
             _log($"unbanned {string.Join(", ", ban.Members)}, refunded {refund} survival points");
-            Tell(refund > 0 ? Texts.Toast.UnbannedRefund.With(Names(ban.Members), refund) : Texts.Toast.Unbanned.With(Names(ban.Members)));
+            if (refund > 0) Toast(Texts.Toast.UnbannedRefund.Say(GameLanguage.IsChinese(), refund, Names(ban.Members)));
+            else Tell(Texts.Toast.Unbanned.With(Names(ban.Members)));
         }
 
         SendBans();

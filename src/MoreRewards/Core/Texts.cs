@@ -29,13 +29,14 @@ public static class Texts
     public static class Toast
     {
         public static readonly Phrase LocksFull = new("All {0} locks are in use", "{0} 个锁定已全部使用");
-        public static readonly Phrase BanCost = new("Banning costs {0} survival points", "禁用需要 {0} 生存点");
+        public static readonly Counted BanCost = new(new("Banning costs {0} survival point", "禁用需要 {0} 生存点"), new("Banning costs {0} survival points", "禁用需要 {0} 生存点"));
         public static readonly Phrase Banned = new("Banned: {0}", "已禁用：{0}");
         public static readonly Phrase BannedFree = new("Banned: {0} (free ban, {1} left)", "已禁用：{0}（免费禁用，剩余 {1} 次）");
         public static readonly Phrase Unbanned = new("Ban removed: {0}", "已解除禁用：{0}");
-        public static readonly Phrase UnbannedRefund = new("Ban removed: {0} (+{1} survival points)", "已解除禁用：{0}（+{1} 生存点）");
+        /// <summary>{0} is the points given back, {1} the rewards.</summary>
+        public static readonly Counted UnbannedRefund = new(new("Ban removed: {1} (+{0} survival point)", "已解除禁用：{1}（+{0} 生存点）"), new("Ban removed: {1} (+{0} survival points)", "已解除禁用：{1}（+{0} 生存点）"));
         public static readonly Phrase TooPoor = new("Not enough survival points ({0} needed)", "生存点不足（需要 {0}）");
-        public static readonly Phrase Lottery = new("Lottery ticket: {0} survival points", "彩票：{0} 生存点");
+        public static readonly Counted Lottery = new(new("Lottery ticket: {0} survival point", "彩票：{0} 生存点"), new("Lottery ticket: {0} survival points", "彩票：{0} 生存点"));
         public static readonly Phrase Crate = new("Supply crate: {0}", "补给箱：{0}");
         public static readonly Phrase CrateFull = new("Supply crate: {0} (your bag was full, so some are on the ground)", "补给箱：{0}（背包已满，部分物品掉在地上）");
 
