@@ -51,7 +51,7 @@ More Rewards does not edit game files. Extra locks, bans and shop purchases are 
 
 ## Requirements
 
-- Survival Log 1.2.24510. It is built for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.2.24806. It is built for this version, so a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game, version `6.0.0-be.788`.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.41.0 or newer. More Rewards does not load without it. It applies settings changed on the Mod Manager's Mods screen without restarting the game, lets each world keep its own settings, and its UI size setting sizes the shop, the ban list and the settings.
 - Optional: Wind Power 0.9.3 or newer, for the wind rewards.
