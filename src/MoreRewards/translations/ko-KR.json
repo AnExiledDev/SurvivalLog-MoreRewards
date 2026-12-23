@@ -1,0 +1,1463 @@
+{
+  "format": 1,
+  "language": "ko-KR",
+  "name": "한국어",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "MoreRewards.RewardsTabTexts.Levels.One": {
+      "en": "{0} level",
+      "zh": "{0}级",
+      "text": "{0}레벨"
+    },
+    "MoreRewards.RewardsTabTexts.Levels.Many": {
+      "en": "{0} levels",
+      "zh": "{0}级",
+      "text": "{0}레벨",
+      "counts": {
+        "other": "{0}레벨"
+      }
+    },
+    "MoreRewards.RewardsTabTexts.ReadsAt.One": {
+      "en": "HOW IT READS AT {0} LEVEL",
+      "zh": "显示效果：{0}级",
+      "text": "{0}레벨일 때 문구"
+    },
+    "MoreRewards.RewardsTabTexts.ReadsAt.Many": {
+      "en": "HOW IT READS AT {0} LEVELS",
+      "zh": "显示效果：{0}级",
+      "text": "{0}레벨일 때 문구",
+      "counts": {
+        "other": "{0}레벨일 때 문구"
+      }
+    },
+    "MoreRewards.RewardsTabTexts.Rewards.One": {
+      "en": "{0} reward",
+      "zh": "{0}个奖励",
+      "text": "보상 {0}개"
+    },
+    "MoreRewards.RewardsTabTexts.Rewards.Many": {
+      "en": "{0} rewards",
+      "zh": "{0}个奖励",
+      "text": "보상 {0}개",
+      "counts": {
+        "other": "보상 {0}개"
+      }
+    },
+    "MoreRewards.RewardsTabTexts.Names.Better wind turbines": {
+      "en": "Better wind turbines",
+      "zh": "风力增效",
+      "text": "더 좋은 풍력 터빈"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Higher interest": {
+      "en": "Higher interest",
+      "zh": "更高回息",
+      "text": "이자 증가"
+    },
+    "MoreRewards.RewardsTabTexts.Names.More cards to pick from": {
+      "en": "More cards to pick from",
+      "zh": "更多可选卡片",
+      "text": "고를 카드 추가"
+    },
+    "MoreRewards.RewardsTabTexts.Names.More locks": {
+      "en": "More locks",
+      "zh": "更多锁定",
+      "text": "고정 추가"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Free refreshes": {
+      "en": "Free refreshes",
+      "zh": "免费刷新",
+      "text": "무료 새로고침"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Free bans": {
+      "en": "Free bans",
+      "zh": "免费禁用",
+      "text": "무료 금지"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Lottery": {
+      "en": "Lottery",
+      "zh": "彩票",
+      "text": "복권"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Supply crate": {
+      "en": "Supply crate",
+      "zh": "补给箱",
+      "text": "보급 상자"
+    },
+    "MoreRewards.RewardsTabTexts.What.Wind turbines make more power. Needs Wind Power.": {
+      "en": "Wind turbines make more power. Needs Wind Power.",
+      "zh": "风力发电机产电更多。需要Wind Power模组。",
+      "text": "풍력 터빈이 전기를 더 만듭니다. Wind Power가 필요합니다."
+    },
+    "MoreRewards.RewardsTabTexts.What.Your survival points earn more interest each day, and the most a day can pay goes up.": {
+      "en": "Your survival points earn more interest each day, and the most a day can pay goes up.",
+      "zh": "每天生存点的回息更多，单日回息上限也提高。",
+      "text": "매일 생존 포인트의 이자가 늘고, 하루에 받을 수 있는 최대 이자도 오릅니다."
+    },
+    "MoreRewards.RewardsTabTexts.What.The end of the day and each refresh show more cards, up to 20.": {
+      "en": "The end of the day and each refresh show more cards, up to 20.",
+      "zh": "每天结束时和每次刷新显示更多卡片，最多 20 张。",
+      "text": "하루가 끝날 때와 새로고침할 때마다 카드가 더 나옵니다. 최대 20장."
+    },
+    "MoreRewards.RewardsTabTexts.What.You can lock more cards on the rewards screen. One card is always left unlocked.": {
+      "en": "You can lock more cards on the rewards screen. One card is always left unlocked.",
+      "zh": "生存规划界面可以锁定更多卡片。总会留一张不锁定。",
+      "text": "보상 화면에서 카드를 더 많이 고정할 수 있습니다. 카드 한 장은 항상 고정되지 않은 채로 남습니다."
+    },
+    "MoreRewards.RewardsTabTexts.What.The first refreshes each day cost nothing.": {
+      "en": "The first refreshes each day cost nothing.",
+      "zh": "每天前几次刷新不花生存点。",
+      "text": "매일 처음 몇 번의 새로고침은 무료입니다."
+    },
+    "MoreRewards.RewardsTabTexts.What.Ban cards for free, even with the ban button turned off in the settings. Each one is used up.": {
+      "en": "Ban cards for free, even with the ban button turned off in the settings. Each one is used up.",
+      "zh": "可以免费禁用卡片，即使设置里关闭了禁用按钮。每次用掉一个。",
+      "text": "설정에서 금지 버튼을 꺼 두어도 카드를 무료로 금지할 수 있습니다. 쓸 때마다 하나씩 줄어듭니다."
+    },
+    "MoreRewards.RewardsTabTexts.What.Pays out a random number of survival points when bought.": {
+      "en": "Pays out a random number of survival points when bought.",
+      "zh": "购买时随机获得生存点。",
+      "text": "사면 무작위 수의 생존 포인트를 줍니다."
+    },
+    "MoreRewards.RewardsTabTexts.What.Puts a set list of items in your bag when bought. Change the items in MoreRewards.Rewards.json.": {
+      "en": "Puts a set list of items in your bag when bought. Change the items in MoreRewards.Rewards.json.",
+      "zh": "购买时把固定的物品放进背包。物品在 MoreRewards.Rewards.json 中修改。",
+      "text": "사면 정해진 아이템 목록이 가방에 들어옵니다. 아이템은 MoreRewards.Rewards.json에서 바꿉니다."
+    },
+    "MoreRewards.RewardsTabTexts.Labels.More interest": {
+      "en": "More interest",
+      "zh": "回息增加",
+      "text": "이자 증가"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.Higher limit": {
+      "en": "Higher limit",
+      "zh": "上限增加",
+      "text": "한도 증가"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.More cards": {
+      "en": "More cards",
+      "zh": "卡片增加",
+      "text": "카드 추가"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.Free a day": {
+      "en": "Free a day",
+      "zh": "每天免费",
+      "text": "하루 무료 횟수"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.Least": {
+      "en": "Least",
+      "zh": "最少",
+      "text": "최소"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.Most": {
+      "en": "Most",
+      "zh": "最多",
+      "text": "최대"
+    },
+    "MoreRewards.RewardsTabTexts.Units.points": {
+      "en": "points",
+      "zh": "点",
+      "text": "포인트"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Day {0}": {
+      "en": "Day {0}",
+      "zh": "第{0}天",
+      "text": "{0}일차"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Every day": {
+      "en": "Every day",
+      "zh": "每天",
+      "text": "매일"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.{0} days in {1}-{2}": {
+      "en": "{0} days in {1}-{2}",
+      "zh": "第{1}-{2}天中的{0}天",
+      "text": "{1}-{2}일차 ({0}일)"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Days {0}": {
+      "en": "Days {0}",
+      "zh": "第{0}天",
+      "text": "{0}일차"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game sent no day table.": {
+      "en": "The game sent no day table.",
+      "zh": "游戏没有发来每日抽取表。",
+      "text": "게임이 날짜표를 보내지 않았습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.DAYS": {
+      "en": "DAYS",
+      "zh": "天数",
+      "text": "날짜"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.After the last day, the game keeps using the last one.": {
+      "en": "After the last day, the game keeps using the last one.",
+      "zh": "最后一天之后，游戏一直用最后一天的设置。",
+      "text": "마지막 날 이후에는 게임이 마지막 날의 표를 계속 씁니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.BIGGEST": {
+      "en": "BIGGEST",
+      "zh": "最大",
+      "text": "최대"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.empty": {
+      "en": "empty",
+      "zh": "空",
+      "text": "비어 있음"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Draw earlier": {
+      "en": "Draw earlier",
+      "zh": "提前抽取",
+      "text": "먼저 뽑기"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Draw later": {
+      "en": "Draw later",
+      "zh": "推后抽取",
+      "text": "나중에 뽑기"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Pool {0}": {
+      "en": "Pool {0}",
+      "zh": "卡池 {0}",
+      "text": "풀 {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.drawn": {
+      "en": "drawn",
+      "zh": "个",
+      "text": "개"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Remove": {
+      "en": "Remove",
+      "zh": "移除",
+      "text": "제거"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.ADD A POOL": {
+      "en": "ADD A POOL",
+      "zh": "添加卡池",
+      "text": "풀 추가"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.BACK TO THE GAME'S": {
+      "en": "BACK TO THE GAME'S",
+      "zh": "恢复游戏原设",
+      "text": "게임 기본값으로"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.No pools, so this day offers nothing.": {
+      "en": "No pools, so this day offers nothing.",
+      "zh": "没有卡池，这一天什么都不会出现。",
+      "text": "풀이 없어서 이날은 아무것도 나오지 않습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.TEST DRAW": {
+      "en": "TEST DRAW",
+      "zh": "试抽",
+      "text": "시험 뽑기"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Uses the pools and weights in this tab, unsaved changes too, and the first and last days. It does not know what you own, your character or your needs, so the game may skip some of these.": {
+      "en": "Uses the pools and weights in this tab, unsaved changes too, and the first and last days. It does not know what you own, your character or your needs, so the game may skip some of these.",
+      "zh": "使用本页的卡池和权重，包括没保存的修改，也看开始和最后一天。它不知道你拥有什么、你的角色和条件，所以游戏可能会跳过其中一些。",
+      "text": "이 탭의 풀과 가중치를 저장하지 않은 변경까지 포함해 쓰고, 첫날과 마지막 날도 반영합니다. 가진 것, 캐릭터, 필요 조건은 모르기 때문에 게임에서는 이 중 일부가 빠질 수 있습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.DRAW": {
+      "en": "DRAW",
+      "zh": "抽取",
+      "text": "뽑기"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.At the end of this day the game goes down this list in order and draws that many rewards from each pool, never the same one twice. It keeps the first 3, so a pool lower down only comes up when the ones above come up short.": {
+      "en": "At the end of this day the game goes down this list in order and draws that many rewards from each pool, never the same one twice. It keeps the first 3, so a pool lower down only comes up when the ones above come up short.",
+      "zh": "这一天结束时，游戏按顺序从每个卡池抽出设定数量的奖励，不会重复。它只留前 3 个，所以下面的卡池只在上面的抽不够时才会出现。",
+      "text": "이날이 끝나면 게임이 이 목록을 순서대로 내려가며 각 풀에서 그 수만큼 보상을 뽑고, 같은 보상은 두 번 뽑지 않습니다. 처음 3개만 남기므로, 아래쪽 풀은 위의 풀들이 모자랄 때만 나옵니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You get {0} cards a day (OptionCount), so More Rewards draws the other {1} from these pools. A pool that draws 2 gives twice as many of them as a pool that draws 1. More cards means every reward comes up more often.": {
+      "en": "You get {0} cards a day (OptionCount), so More Rewards draws the other {1} from these pools. A pool that draws 2 gives twice as many of them as a pool that draws 1. More cards means every reward comes up more often.",
+      "zh": "你每天有 {0} 张卡（OptionCount），所以更多奖励会从这些卡池再抽 {1} 张。抽 2 张的卡池给的是抽 1 张的两倍。卡越多，每个奖励出现得越常。",
+      "text": "하루에 카드 {0}장을 받으므로(OptionCount), 보상 추가가 나머지 {1}장을 이 풀들에서 뽑습니다. 2개를 뽑는 풀은 1개를 뽑는 풀보다 두 배 많이 줍니다. 카드가 많을수록 모든 보상이 더 자주 나옵니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Always offered rewards take the first cards.": {
+      "en": "Always offered rewards take the first cards.",
+      "zh": "必定出现的奖励占前几张卡。",
+      "text": "항상 나오는 보상이 앞쪽 카드를 차지합니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Click a pool to see what is in it.": {
+      "en": "Click a pool to see what is in it.",
+      "zh": "点卡池可以看里面有什么。",
+      "text": "풀을 클릭하면 안에 든 것을 볼 수 있습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Nothing is in this pool.": {
+      "en": "Nothing is in this pool.",
+      "zh": "这个卡池是空的。",
+      "text": "이 풀은 비어 있습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.weight {0}": {
+      "en": "weight {0}",
+      "zh": "权重 {0}",
+      "text": "가중치 {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Nothing came up: these pools are empty.": {
+      "en": "Nothing came up: these pools are empty.",
+      "zh": "什么都没抽到：这些卡池是空的。",
+      "text": "아무것도 나오지 않았습니다. 이 풀들은 비어 있습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Always offered": {
+      "en": "Always offered",
+      "zh": "必定出现",
+      "text": "항상 나옴"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.not shown": {
+      "en": "not shown",
+      "zh": "不显示",
+      "text": "표시 안 됨"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The rewards file could not be read, so this tab will not save over it.": {
+      "en": "The rewards file could not be read, so this tab will not save over it.",
+      "zh": "无法读取奖励文件，本页不会覆盖它。",
+      "text": "보상 파일을 읽지 못해서 이 탭은 파일을 덮어쓰지 않습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Choose what it gives first: {0}": {
+      "en": "Choose what it gives first: {0}",
+      "zh": "请先选择效果：{0}",
+      "text": "먼저 무엇을 줄지 고르세요: {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Put every level in a pool first, or it is never offered: {0}": {
+      "en": "Put every level in a pool first, or it is never offered: {0}",
+      "zh": "请先把每一级放进卡池，否则永远不会出现：{0}",
+      "text": "먼저 모든 레벨을 풀에 넣으세요. 그러지 않으면 나오지 않습니다: {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Reading the rewards...": {
+      "en": "Reading the rewards...",
+      "zh": "正在读取奖励...",
+      "text": "보상을 읽는 중..."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.END-OF-DAY REWARDS": {
+      "en": "END-OF-DAY REWARDS",
+      "zh": "每日奖励",
+      "text": "하루 끝 보상"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.What each reward costs, its levels, what it gives and the pools it comes from. Saving applies at once.": {
+      "en": "What each reward costs, its levels, what it gives and the pools it comes from. Saving applies at once.",
+      "zh": "每个奖励的消耗、等级、效果和所在卡池。保存后立即生效。",
+      "text": "보상마다 가격, 레벨, 주는 것, 나오는 풀을 정합니다. 저장하면 바로 적용됩니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.DISCARD": {
+      "en": "DISCARD",
+      "zh": "放弃",
+      "text": "변경 취소"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.SAVE": {
+      "en": "SAVE",
+      "zh": "保存",
+      "text": "저장"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.CHANGED {0}": {
+      "en": "CHANGED {0}",
+      "zh": "已修改 {0}",
+      "text": "변경됨 {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.ALL REWARDS {0}": {
+      "en": "ALL REWARDS {0}",
+      "zh": "全部奖励 {0}",
+      "text": "모든 보상 {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.DAY DRAW {0}": {
+      "en": "DAY DRAW {0}",
+      "zh": "每日抽取 {0}",
+      "text": "일일 뽑기 {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.NEW REWARD": {
+      "en": "NEW REWARD",
+      "zh": "新建奖励",
+      "text": "새 보상"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The rewards file could not be read, so this tab will not save over it. Fix or delete MoreRewards.Rewards.json, then restart the game.": {
+      "en": "The rewards file could not be read, so this tab will not save over it. Fix or delete MoreRewards.Rewards.json, then restart the game.",
+      "zh": "无法读取奖励文件，本页不会覆盖它。请修复或删除 MoreRewards.Rewards.json，然后重启游戏。",
+      "text": "보상 파일을 읽지 못해서 이 탭은 파일을 덮어쓰지 않습니다. MoreRewards.Rewards.json을 고치거나 지운 다음 게임을 다시 시작하세요."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You have not changed any rewards yet.": {
+      "en": "You have not changed any rewards yet.",
+      "zh": "还没有改过任何奖励。",
+      "text": "아직 바꾼 보상이 없습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.SHOW ALL REWARDS": {
+      "en": "SHOW ALL REWARDS",
+      "zh": "查看全部奖励",
+      "text": "모든 보상 보기"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.ALL REWARDS": {
+      "en": "ALL REWARDS",
+      "zh": "全部奖励",
+      "text": "모든 보상"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.CHANGED": {
+      "en": "CHANGED",
+      "zh": "已修改",
+      "text": "변경됨"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.MORE REWARDS": {
+      "en": "MORE REWARDS",
+      "zh": "更多奖励",
+      "text": "보상 추가"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.NEW": {
+      "en": "NEW",
+      "zh": "新",
+      "text": "신규"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Switch your changes on or off": {
+      "en": "Switch your changes on or off",
+      "zh": "开关你的修改",
+      "text": "내 변경을 켜거나 끕니다"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Switch this reward on or off": {
+      "en": "Switch this reward on or off",
+      "zh": "开关此奖励",
+      "text": "이 보상을 켜거나 끕니다"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.This reward uses parts of the file the tab cannot edit. Change it in MoreRewards.Rewards.json.": {
+      "en": "This reward uses parts of the file the tab cannot edit. Change it in MoreRewards.Rewards.json.",
+      "zh": "此奖励使用了本页无法编辑的文件内容。请在 MoreRewards.Rewards.json 中修改。",
+      "text": "이 보상은 탭에서 편집할 수 없는 파일 부분을 씁니다. MoreRewards.Rewards.json에서 바꾸세요."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.More Rewards adds this reward while ExtraRewards is on. Change it here and your version replaces it.": {
+      "en": "More Rewards adds this reward while ExtraRewards is on. Change it here and your version replaces it.",
+      "zh": "开启ExtraRewards时，更多奖励会加入此奖励。在这里修改后，你的版本会替换它。",
+      "text": "ExtraRewards가 켜져 있는 동안 보상 추가가 이 보상을 추가합니다. 여기서 바꾸면 내 버전으로 대체됩니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.More Rewards adds this reward while Wind Power is installed. Change it here and your version replaces it.": {
+      "en": "More Rewards adds this reward while Wind Power is installed. Change it here and your version replaces it.",
+      "zh": "安装Wind Power时，更多奖励会加入此奖励。在这里修改后，你的版本会替换它。",
+      "text": "Wind Power가 설치되어 있는 동안 보상 추가가 이 보상을 추가합니다. 여기서 바꾸면 내 버전으로 대체됩니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.This is one of the game's rewards, and it hasn't been changed.": {
+      "en": "This is one of the game's rewards, and it hasn't been changed.",
+      "zh": "这是游戏中的奖励，没有改动过。",
+      "text": "게임에 원래 있는 보상이고, 바뀌지 않았습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Your version of a reward More Rewards adds. Reset puts back the mod's.": {
+      "en": "Your version of a reward More Rewards adds. Reset puts back the mod's.",
+      "zh": "你修改过的更多奖励自带奖励。重置可恢复模组的版本。",
+      "text": "보상 추가가 추가하는 보상의 내 버전입니다. 초기화하면 모드의 원래 버전으로 돌아갑니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.A reward of your own. Pick its icon, name, effects and pools. The description is made from the numbers.": {
+      "en": "A reward of your own. Pick its icon, name, effects and pools. The description is made from the numbers.",
+      "zh": "你自己的奖励。选图标、名称、效果和卡池。描述会根据数字生成。",
+      "text": "직접 만든 보상입니다. 아이콘, 이름, 효과, 풀을 고르세요. 설명은 숫자로 만들어집니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.A new reward, copied from {0}": {
+      "en": "A new reward, copied from {0}",
+      "zh": "一个新奖励，复制自{0}",
+      "text": "{0}에서 복사한 새 보상"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You can change what it gives, its cost, levels and text here.": {
+      "en": "You can change what it gives, its cost, levels and text here.",
+      "zh": "这里可以改效果、消耗、等级和文字。",
+      "text": "여기서 주는 것, 가격, 레벨, 문구를 바꿀 수 있습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You can change this reward's cost, levels and text here, but not what it gives.": {
+      "en": "You can change this reward's cost, levels and text here, but not what it gives.",
+      "zh": "这里可以修改此奖励的消耗、等级和文字，但不能修改它的效果。",
+      "text": "여기서 이 보상의 가격, 레벨, 문구는 바꿀 수 있지만 주는 것은 바꿀 수 없습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game's code runs this reward, so there is no effect to show. Any effect you add works on top of it.": {
+      "en": "The game's code runs this reward, so there is no effect to show. Any effect you add works on top of it.",
+      "zh": "此奖励由游戏的代码运行，没有可显示的效果。添加的效果会额外生效。",
+      "text": "이 보상은 게임 코드가 직접 처리해서 보여 줄 효과가 없습니다. 추가한 효과는 그 위에 더해집니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.LOOK": {
+      "en": "LOOK",
+      "zh": "外观",
+      "text": "모양"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Icon and name": {
+      "en": "Icon and name",
+      "zh": "图标和名称",
+      "text": "아이콘과 이름"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.CHANGE": {
+      "en": "CHANGE",
+      "zh": "更换",
+      "text": "바꾸기"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Name": {
+      "en": "Name",
+      "zh": "名称",
+      "text": "이름"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.GAME": {
+      "en": "GAME",
+      "zh": "游戏",
+      "text": "게임"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.WHAT IT GIVES": {
+      "en": "WHAT IT GIVES",
+      "zh": "效果",
+      "text": "주는 것"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Effects from the game and More Rewards": {
+      "en": "Effects from the game and More Rewards",
+      "zh": "来自游戏和更多奖励的效果",
+      "text": "게임과 보상 추가의 효과"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Nothing yet. A reward needs at least one effect.": {
+      "en": "Nothing yet. A reward needs at least one effect.",
+      "zh": "还没有效果。奖励至少需要一个效果。",
+      "text": "아직 없습니다. 보상에는 효과가 하나 이상 있어야 합니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.CHOOSE WHAT IT GIVES": {
+      "en": "CHOOSE WHAT IT GIVES",
+      "zh": "选择效果",
+      "text": "주는 것 고르기"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.ADD ANOTHER EFFECT": {
+      "en": "ADD ANOTHER EFFECT",
+      "zh": "再添加一个效果",
+      "text": "효과 더 추가"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.this level": {
+      "en": "this level",
+      "zh": "本级",
+      "text": "이 레벨"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.In the game each level is a reward of its own, with its own name, text and cost. A level only comes up once the player owns the one below it.": {
+      "en": "In the game each level is a reward of its own, with its own name, text and cost. A level only comes up once the player owns the one below it.",
+      "zh": "游戏里每一级都是单独的奖励，有自己的名称、描述和消耗。玩家拥有前一级后，才会出现下一级。",
+      "text": "게임에서는 레벨마다 이름, 문구, 가격이 따로 있는 별개의 보상입니다. 레벨은 바로 아래 레벨을 가진 뒤에만 나옵니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game's levels above Lv.{0} are switched off, so they are never offered. + LEVEL puts them back.": {
+      "en": "The game's levels above Lv.{0} are switched off, so they are never offered. + LEVEL puts them back.",
+      "zh": "游戏在 Lv.{0} 以上的等级已关闭，不会再出现。点「+ 等级」可以加回来。",
+      "text": "Lv.{0}보다 높은 게임의 레벨은 꺼져 있어서 나오지 않습니다. + 레벨로 다시 넣을 수 있습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.not in the day draw": {
+      "en": "not in the day draw",
+      "zh": "不在每日抽取中",
+      "text": "일일 뽑기에 없음"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.weight": {
+      "en": "weight",
+      "zh": "权重",
+      "text": "가중치"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.ADD TO A POOL": {
+      "en": "ADD TO A POOL",
+      "zh": "加入卡池",
+      "text": "풀에 추가"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.USE THESE POOLS FOR EVERY LEVEL": {
+      "en": "USE THESE POOLS FOR EVERY LEVEL",
+      "zh": "所有等级使用这些卡池",
+      "text": "모든 레벨에 이 풀 사용"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Not in any pool, so the game never offers this level.": {
+      "en": "Not in any pool, so the game never offers this level.",
+      "zh": "不在任何卡池中，游戏永远不会提供这一级。",
+      "text": "어느 풀에도 없어서 게임이 이 레벨을 내놓지 않습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.\"Any day\" also puts it in pool {1} at weight {0}. That is a day's biggest pool.": {
+      "en": "\"Any day\" also puts it in pool {1} at weight {0}. That is a day's biggest pool.",
+      "zh": "「任何一天」还会把它以权重 {0} 加入卡池 {1}。这是某一天最大的卡池。",
+      "text": "\"모든 날\"을 켜면 이 보상을 가중치 {0}로 풀 {1}에도 넣습니다. 그날의 가장 큰 풀입니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.\"Any day\" also puts it in pools {1} at weight {0}. Those are the biggest pools of each day.": {
+      "en": "\"Any day\" also puts it in pools {1} at weight {0}. Those are the biggest pools of each day.",
+      "zh": "「任何一天」还会把它以权重 {0} 加入卡池 {1}。这些是每天最大的卡池。",
+      "text": "\"모든 날\"을 켜면 이 보상을 가중치 {0}로 풀 {1}에도 넣습니다. 각 날의 가장 큰 풀들입니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.POOLS (Lv.{0})": {
+      "en": "POOLS (Lv.{0})",
+      "zh": "卡池 (Lv.{0})",
+      "text": "풀 (Lv.{0})"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Where the game draws it from. A higher weight comes up more often.": {
+      "en": "Where the game draws it from. A higher weight comes up more often.",
+      "zh": "游戏从哪些卡池抽取它。权重越高越常出现。",
+      "text": "게임이 이 보상을 뽑는 곳입니다. 가중치가 높을수록 더 자주 나옵니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You can't remove the game's pools, only change their weight.": {
+      "en": "You can't remove the game's pools, only change their weight.",
+      "zh": "游戏原有的卡池不能移除，只能改权重。",
+      "text": "게임의 풀은 뺄 수 없고 가중치만 바꿀 수 있습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.none": {
+      "en": "none",
+      "zh": "无",
+      "text": "없음"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Offered from day {0}": {
+      "en": "Offered from day {0}",
+      "zh": "第{0}天起出现",
+      "text": "{0}일차부터 나옴"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Offered from the first day": {
+      "en": "Offered from the first day",
+      "zh": "从第一天起出现",
+      "text": "첫날부터 나옴"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.No last day": {
+      "en": "No last day",
+      "zh": "没有最后一天",
+      "text": "마지막 날 없음"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Before its first day, so it is never offered": {
+      "en": "Before its first day, so it is never offered",
+      "zh": "早于开始的那天，所以永远不会出现",
+      "text": "첫날보다 앞이어서 나오지 않음"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Not offered after day {0}": {
+      "en": "Not offered after day {0}",
+      "zh": "第{0}天之后不再出现",
+      "text": "{0}일차 이후에는 나오지 않음"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.In the biggest pool of every day at this weight": {
+      "en": "In the biggest pool of every day at this weight",
+      "zh": "以这个权重加入每天最大的卡池",
+      "text": "이 가중치로 매일 가장 큰 풀에 들어감"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Off. Give it a weight to add it to the biggest pool of every day.": {
+      "en": "Off. Give it a weight to add it to the biggest pool of every day.",
+      "zh": "关闭。给它一个权重，就会加入每天最大的卡池。",
+      "text": "꺼짐. 가중치를 주면 매일 가장 큰 풀에 추가됩니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Also needs": {
+      "en": "Also needs",
+      "zh": "还需要",
+      "text": "추가 조건"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Set by the game": {
+      "en": "Set by the game",
+      "zh": "游戏设定",
+      "text": "게임이 정함"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.WHEN IT IS OFFERED": {
+      "en": "WHEN IT IS OFFERED",
+      "zh": "出现条件",
+      "text": "나오는 때"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.When the game can offer it, and to whom.": {
+      "en": "When the game can offer it, and to whom.",
+      "zh": "游戏什么时候、给谁提供它。",
+      "text": "게임이 언제, 누구에게 이 보상을 내놓을 수 있는지 정합니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.From day": {
+      "en": "From day",
+      "zh": "从第几天",
+      "text": "시작일"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.To day": {
+      "en": "To day",
+      "zh": "到第几天",
+      "text": "종료일"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Any day": {
+      "en": "Any day",
+      "zh": "任何一天",
+      "text": "모든 날"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Runs": {
+      "en": "Runs",
+      "zh": "模式",
+      "text": "플레이"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Characters": {
+      "en": "Characters",
+      "zh": "角色",
+      "text": "캐릭터"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.None picked, so every character gets it": {
+      "en": "None picked, so every character gets it",
+      "zh": "未选，所有角色都能拿到",
+      "text": "선택 안 함. 모든 캐릭터가 받습니다"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Rewards you need first": {
+      "en": "Rewards you need first",
+      "zh": "需要先拥有的奖励",
+      "text": "먼저 필요한 보상"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Furniture you can build": {
+      "en": "Furniture you can build",
+      "zh": "可以建造的家具",
+      "text": "지을 수 있는 가구"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Type IDs split by commas. Leave a box empty to keep the game's list.": {
+      "en": "Type IDs split by commas. Leave a box empty to keep the game's list.",
+      "zh": "填ID，用逗号分隔。留空则用游戏原有的。",
+      "text": "ID를 쉼표로 구분해 입력하세요. 칸을 비워 두면 게임의 목록을 그대로 씁니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Its card comes first, and one card is always left for the day's draw. With {0} cards a day, {1} rewards at most can be always offered. Past that, the first ones in the file get the cards.": {
+      "en": "Its card comes first, and one card is always left for the day's draw. With {0} cards a day, {1} rewards at most can be always offered. Past that, the first ones in the file get the cards.",
+      "zh": "它的卡排在最前，并且总会留一张卡给当天的抽取。每天 {0} 张卡时，最多 {1} 个奖励可以必定出现。超出时，文件里靠前的先占卡。",
+      "text": "이 보상의 카드가 먼저 나오고, 일일 뽑기용 카드는 항상 한 장 남습니다. 하루 카드가 {0}장이면 항상 나오는 보상은 최대 {1}개입니다. 그보다 많으면 파일에서 앞쪽에 있는 보상이 카드를 받습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.It can be bought again, so it takes a card every day.": {
+      "en": "It can be bought again, so it takes a card every day.",
+      "zh": "它可以再次购买，所以每天都占一张卡。",
+      "text": "다시 살 수 있어서 매일 카드 한 장을 차지합니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Always offered: it takes a card every day it can be offered, until you buy it": {
+      "en": "Always offered: it takes a card every day it can be offered, until you buy it",
+      "zh": "必定出现：在能出现的每一天都占一张卡，直到你买下",
+      "text": "항상 나옴: 살 때까지 나올 수 있는 날마다 카드 한 장을 차지합니다"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Any run": {
+      "en": "Any run",
+      "zh": "任何模式",
+      "text": "모든 플레이"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Endless Mode only": {
+      "en": "Endless Mode only",
+      "zh": "仅无尽模式",
+      "text": "무한 모드만"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.As the game has it ({0})": {
+      "en": "As the game has it ({0})",
+      "zh": "游戏原设（{0}）",
+      "text": "게임 설정대로 ({0})"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game sent no characters.": {
+      "en": "The game sent no characters.",
+      "zh": "游戏没有发来角色。",
+      "text": "게임이 캐릭터 목록을 보내지 않았습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Stacks up to": {
+      "en": "Stacks up to",
+      "zh": "最多叠加",
+      "text": "최대 중첩"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.times": {
+      "en": "times",
+      "zh": "次",
+      "text": "회"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Each time it is bought, its effect stacks once more, up to this many.": {
+      "en": "Each time it is bought, its effect stacks once more, up to this many.",
+      "zh": "每买一次，效果多叠加一层，最多到这个数。",
+      "text": "살 때마다 효과가 한 번 더 쌓이며, 이 횟수까지 쌓입니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Can be offered and bought again after you own it": {
+      "en": "Can be offered and bought again after you own it",
+      "zh": "拥有后还会出现，可以再次购买",
+      "text": "가진 뒤에도 다시 나오고 다시 살 수 있음"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.TEXT THE PLAYER SEES": {
+      "en": "TEXT THE PLAYER SEES",
+      "zh": "玩家看到的文字",
+      "text": "플레이어에게 보이는 문구"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Description (Lv.{0})": {
+      "en": "Description (Lv.{0})",
+      "zh": "描述 (Lv.{0})",
+      "text": "설명 (Lv.{0})"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Description": {
+      "en": "Description",
+      "zh": "描述",
+      "text": "설명"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Write the description from the numbers above": {
+      "en": "Write the description from the numbers above",
+      "zh": "根据上面的数字自动生成描述",
+      "text": "위의 숫자로 설명 쓰기"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Level name (Lv.{0})": {
+      "en": "Level name (Lv.{0})",
+      "zh": "等级名称 (Lv.{0})",
+      "text": "레벨 이름 (Lv.{0})"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Untick the box to write your own text.": {
+      "en": "Untick the box to write your own text.",
+      "zh": "取消勾选即可自己写文字。",
+      "text": "직접 문구를 쓰려면 체크를 해제하세요."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Empty boxes use the game's text, shown in grey.": {
+      "en": "Empty boxes use the game's text, shown in grey.",
+      "zh": "留空则使用游戏原文（灰色显示）。",
+      "text": "빈 칸은 회색으로 보이는 게임의 문구를 씁니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.DELETE THIS REWARD": {
+      "en": "DELETE THIS REWARD",
+      "zh": "删除此奖励",
+      "text": "이 보상 삭제"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.RESET THIS REWARD": {
+      "en": "RESET THIS REWARD",
+      "zh": "重置此奖励",
+      "text": "이 보상 초기화"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Unsaved changes": {
+      "en": "Unsaved changes",
+      "zh": "有未保存的修改",
+      "text": "저장하지 않은 변경"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.they apply when you save": {
+      "en": "they apply when you save",
+      "zh": "保存后立即生效",
+      "text": "저장하면 적용됩니다"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.saved": {
+      "en": "saved",
+      "zh": "已保存",
+      "text": "저장됨"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Replacing {0}": {
+      "en": "Replacing {0}",
+      "zh": "替换 {0}",
+      "text": "바꿀 효과: {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Search by name, what it does, or a reward that uses it...": {
+      "en": "Search by name, what it does, or a reward that uses it...",
+      "zh": "按名称、效果或使用它的奖励搜索...",
+      "text": "이름, 하는 일, 이 효과를 쓰는 보상으로 검색..."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.ALL": {
+      "en": "ALL",
+      "zh": "全部",
+      "text": "전체"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Close": {
+      "en": "Close",
+      "zh": "关闭",
+      "text": "닫기"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game only applies this in Endless mode.": {
+      "en": "The game only applies this in Endless mode.",
+      "zh": "游戏只在无尽模式中生效。",
+      "text": "게임은 무한 모드에서만 이 효과를 적용합니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.More Rewards runs this effect itself.": {
+      "en": "More Rewards runs this effect itself.",
+      "zh": "由更多奖励自身实现。",
+      "text": "이 효과는 보상 추가가 직접 처리합니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.This effect has no numbers, so a reward with only this effect is the same at every level.": {
+      "en": "This effect has no numbers, so a reward with only this effect is the same at every level.",
+      "zh": "此效果没有数值，所以只有此效果的奖励每级都一样。",
+      "text": "이 효과에는 숫자가 없어서, 이 효과만 있는 보상은 모든 레벨에서 같습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.NUMBERS IT TAKES": {
+      "en": "NUMBERS IT TAKES",
+      "zh": "数值",
+      "text": "받는 숫자"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.REWARDS THAT USE IT": {
+      "en": "REWARDS THAT USE IT",
+      "zh": "使用它的奖励",
+      "text": "이 효과를 쓰는 보상"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.NOTES": {
+      "en": "NOTES",
+      "zh": "提示",
+      "text": "메모"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Search by pool number or a reward in it": {
+      "en": "Search by pool number or a reward in it",
+      "zh": "按卡池编号或其中的奖励搜索",
+      "text": "풀 번호나 안에 든 보상으로 검색"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Up and Down to move, Enter to add, Esc to close": {
+      "en": "Up and Down to move, Enter to add, Esc to close",
+      "zh": "上下键移动，回车添加，Esc 关闭",
+      "text": "위아래로 이동, Enter로 추가, Esc로 닫기"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.No pool matches.": {
+      "en": "No pool matches.",
+      "zh": "没有匹配的卡池。",
+      "text": "맞는 풀이 없습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.POOLS WITH REWARDS": {
+      "en": "POOLS WITH REWARDS",
+      "zh": "有奖励的卡池",
+      "text": "보상이 있는 풀"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.IN THE DAY DRAW": {
+      "en": "IN THE DAY DRAW",
+      "zh": "在每日抽取中",
+      "text": "일일 뽑기에 있음"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.EMPTY POOLS": {
+      "en": "EMPTY POOLS",
+      "zh": "空卡池",
+      "text": "빈 풀"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.These have no rewards in them yet.": {
+      "en": "These have no rewards in them yet.",
+      "zh": "这些卡池里还没有奖励。",
+      "text": "아직 보상이 없는 풀입니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.NOT IN THE DAY DRAW": {
+      "en": "NOT IN THE DAY DRAW",
+      "zh": "不在每日抽取中",
+      "text": "일일 뽑기에 없음"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.A reward that is only in these never shows up.": {
+      "en": "A reward that is only in these never shows up.",
+      "zh": "只在这些卡池里的奖励永远不会出现。",
+      "text": "여기에만 있는 보상은 나오지 않습니다."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.{0} and {1} more": {
+      "en": "{0} and {1} more",
+      "zh": "{0}，另有{1}个",
+      "text": "{0} 외 {1}개"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Empty": {
+      "en": "Empty",
+      "zh": "空",
+      "text": "비어 있음"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.There is no free reward number left.": {
+      "en": "There is no free reward number left.",
+      "zh": "没有可用的奖励编号了。",
+      "text": "남은 보상 번호가 없습니다."
+    },
+    "MoreRewards.Texts.ListComma": {
+      "en": ", ",
+      "zh": "、",
+      "text": ", "
+    },
+    "MoreRewards.Texts.Why.SwitchedOff": {
+      "en": "Switched off in the game",
+      "zh": "游戏中已关闭",
+      "text": "게임에서 꺼짐"
+    },
+    "MoreRewards.Texts.Why.Banned": {
+      "en": "Banned this run",
+      "zh": "本局已禁用",
+      "text": "이번 플레이에서 금지됨"
+    },
+    "MoreRewards.Texts.Why.Owned": {
+      "en": "You own it",
+      "zh": "已拥有",
+      "text": "이미 가짐"
+    },
+    "MoreRewards.Texts.Why.ModeBlocked": {
+      "en": "Not in this game mode",
+      "zh": "当前模式不可用",
+      "text": "이 게임 모드에서는 안 나옴"
+    },
+    "MoreRewards.Texts.Why.OnlyFor": {
+      "en": "For {0} only",
+      "zh": "仅限 {0}",
+      "text": "{0} 전용"
+    },
+    "MoreRewards.Texts.Why.FromDay": {
+      "en": "From day {0}",
+      "zh": "第 {0} 天起",
+      "text": "{0}일차부터"
+    },
+    "MoreRewards.Texts.Why.Needs": {
+      "en": "Needs {0} first",
+      "zh": "需要先获得 {0}",
+      "text": "먼저 {0} 필요"
+    },
+    "MoreRewards.Texts.Why.NotYet": {
+      "en": "Not available yet",
+      "zh": "暂不可用",
+      "text": "아직 나올 수 없음"
+    },
+    "MoreRewards.Texts.Why.NoBuysLeft": {
+      "en": "No shop purchases left today",
+      "zh": "今日购买次数已用完",
+      "text": "오늘 상점 구매 횟수를 다 씀"
+    },
+    "MoreRewards.Texts.Toast.LocksFull": {
+      "en": "All {0} locks are in use",
+      "zh": "{0} 个锁定已全部使用",
+      "text": "고정 {0}개를 모두 쓰고 있습니다"
+    },
+    "MoreRewards.Texts.Toast.BanCost.One": {
+      "en": "Banning costs {0} survival point",
+      "zh": "禁用需要 {0} 生存点",
+      "text": "금지에는 생존 포인트 {0}이 듭니다"
+    },
+    "MoreRewards.Texts.Toast.BanCost.Many": {
+      "en": "Banning costs {0} survival points",
+      "zh": "禁用需要 {0} 生存点",
+      "text": "금지에는 생존 포인트 {0}이 듭니다",
+      "counts": {
+        "other": "금지에는 생존 포인트 {0}이 듭니다"
+      }
+    },
+    "MoreRewards.Texts.Toast.Banned": {
+      "en": "Banned: {0}",
+      "zh": "已禁用：{0}",
+      "text": "금지됨: {0}"
+    },
+    "MoreRewards.Texts.Toast.BannedFree": {
+      "en": "Banned: {0} (free ban, {1} left)",
+      "zh": "已禁用：{0}（免费禁用，剩余 {1} 次）",
+      "text": "금지됨: {0} (무료 금지, {1}회 남음)"
+    },
+    "MoreRewards.Texts.Toast.Unbanned": {
+      "en": "Ban removed: {0}",
+      "zh": "已解除禁用：{0}",
+      "text": "금지 해제: {0}"
+    },
+    "MoreRewards.Texts.Toast.UnbannedRefund.One": {
+      "en": "Ban removed: {1} (+{0} survival point)",
+      "zh": "已解除禁用：{1}（+{0} 生存点）",
+      "text": "금지 해제: {1} (생존 포인트 +{0})"
+    },
+    "MoreRewards.Texts.Toast.UnbannedRefund.Many": {
+      "en": "Ban removed: {1} (+{0} survival points)",
+      "zh": "已解除禁用：{1}（+{0} 生存点）",
+      "text": "금지 해제: {1} (생존 포인트 +{0})",
+      "counts": {
+        "other": "금지 해제: {1} (생존 포인트 +{0})"
+      }
+    },
+    "MoreRewards.Texts.Toast.TooPoor": {
+      "en": "Not enough survival points ({0} needed)",
+      "zh": "生存点不足（需要 {0}）",
+      "text": "생존 포인트가 부족합니다 ({0} 필요)"
+    },
+    "MoreRewards.Texts.Toast.Lottery.One": {
+      "en": "Lottery ticket: {0} survival point",
+      "zh": "彩票：{0} 生存点",
+      "text": "복권: 생존 포인트 {0}"
+    },
+    "MoreRewards.Texts.Toast.Lottery.Many": {
+      "en": "Lottery ticket: {0} survival points",
+      "zh": "彩票：{0} 生存点",
+      "text": "복권: 생존 포인트 {0}",
+      "counts": {
+        "other": "복권: 생존 포인트 {0}"
+      }
+    },
+    "MoreRewards.Texts.Toast.Crate": {
+      "en": "Supply crate: {0}",
+      "zh": "补给箱：{0}",
+      "text": "보급 상자: {0}"
+    },
+    "MoreRewards.Texts.Toast.CrateFull": {
+      "en": "Supply crate: {0} (your bag was full, so some are on the ground)",
+      "zh": "补给箱：{0}（背包已满，部分物品掉在地上）",
+      "text": "보급 상자: {0} (가방이 가득 차서 일부는 바닥에 있습니다)"
+    },
+    "MoreRewards.Texts.Toast.CrateItem": {
+      "en": "{0} {1}",
+      "zh": "{1} x{0}",
+      "text": "{0} {1}"
+    },
+    "MoreRewards.Texts.Tab.Saved": {
+      "en": "Saved. The changes apply now.",
+      "zh": "已保存，修改立即生效。",
+      "text": "저장했습니다. 변경이 바로 적용됩니다."
+    },
+    "MoreRewards.Texts.Tab.NotSaved": {
+      "en": "Not saved: {0}",
+      "zh": "未保存：{0}",
+      "text": "저장 안 됨: {0}"
+    },
+    "MoreRewards.Texts.Page.Lines.PERMANENT": {
+      "en": "PERMANENT",
+      "zh": "永久",
+      "text": "영구"
+    },
+    "MoreRewards.Texts.Page.Lines.ONE-TIME": {
+      "en": "ONE-TIME",
+      "zh": "一次性",
+      "text": "1회"
+    },
+    "MoreRewards.Texts.Page.Lines.Ban": {
+      "en": "Ban",
+      "zh": "禁用",
+      "text": "금지"
+    },
+    "MoreRewards.Texts.Page.Lines.Lock: keep it through refreshes and into tomorrow ({0}/{1})": {
+      "en": "Lock: keep it through refreshes and into tomorrow ({0}/{1})",
+      "zh": "锁定：刷新和第二天都会保留它（{0}/{1}）",
+      "text": "고정: 새로고침해도 남고 내일까지 이어집니다 ({0}/{1})"
+    },
+    "MoreRewards.Texts.Page.Lines.Locked: kept through refreshes and into tomorrow. Click again to unlock.": {
+      "en": "Locked: kept through refreshes and into tomorrow. Click again to unlock.",
+      "zh": "已锁定：刷新和第二天都会保留。再点一次解除锁定。",
+      "text": "고정됨: 새로고침해도 남고 내일까지 이어집니다. 다시 클릭하면 해제됩니다."
+    },
+    "MoreRewards.Texts.Page.Lines.All locks are in use. Unlock a card first.": {
+      "en": "All locks are in use. Unlock a card first.",
+      "zh": "锁定已用完，先解除一张的锁定。",
+      "text": "고정을 모두 쓰고 있습니다. 먼저 카드 한 장의 고정을 해제하세요."
+    },
+    "MoreRewards.Texts.Page.Lines.Interest tomorrow: +{0}": {
+      "en": "Interest tomorrow: +{0}",
+      "zh": "明日利息：+{0}",
+      "text": "내일 이자: +{0}"
+    },
+    "MoreRewards.Texts.Page.Lines.Cash when you leave: ${0}": {
+      "en": "Cash when you leave: ${0}",
+      "zh": "离开时换成现金：${0}",
+      "text": "떠날 때 받는 현금: ${0}"
+    },
+    "MoreRewards.Texts.Page.Lines.SHOP": {
+      "en": "SHOP",
+      "zh": "商 店",
+      "text": "상점"
+    },
+    "MoreRewards.Texts.Page.Lines.Prices now: card price {0}": {
+      "en": "Prices now: card price {0}",
+      "zh": "当前价格：卡片价格 {0}",
+      "text": "현재 가격: 카드 가격 {0}"
+    },
+    "MoreRewards.Texts.Page.Lines.Each purchase adds {0}, resets every day": {
+      "en": "Each purchase adds {0}, resets every day",
+      "zh": "每次购买再涨 {0}，每天重置",
+      "text": "살 때마다 {0}씩 오르고, 매일 초기화됩니다"
+    },
+    "MoreRewards.Texts.Page.Lines.Each purchase adds {0}, resets every 7 days": {
+      "en": "Each purchase adds {0}, resets every 7 days",
+      "zh": "每次购买再涨 {0}，每 7 天重置",
+      "text": "살 때마다 {0}씩 오르고, 7일마다 초기화됩니다"
+    },
+    "MoreRewards.Texts.Page.Lines.Each purchase adds {0}, never resets": {
+      "en": "Each purchase adds {0}, never resets",
+      "zh": "每次购买再涨 {0}，不重置",
+      "text": "살 때마다 {0}씩 오르고, 초기화되지 않습니다"
+    },
+    "MoreRewards.Texts.Page.Lines.purchases left today: {0}": {
+      "en": "purchases left today: {0}",
+      "zh": "今日还可购买 {0}",
+      "text": "오늘 남은 구매: {0}"
+    },
+    "MoreRewards.Texts.Page.Lines.Search rewards by name or what they do": {
+      "en": "Search rewards by name or what they do",
+      "zh": "搜索奖励名称或描述",
+      "text": "이름이나 효과로 보상 검색"
+    },
+    "MoreRewards.Texts.Page.Lines.Only what I can buy": {
+      "en": "Only what I can buy",
+      "zh": "只看可购买",
+      "text": "살 수 있는 것만"
+    },
+    "MoreRewards.Texts.Page.Lines.Survival points: {0}": {
+      "en": "Survival points: {0}",
+      "zh": "拥有生存点：{0}",
+      "text": "생존 포인트: {0}"
+    },
+    "MoreRewards.Texts.Page.Lines.You can buy any reward the game could offer you here, even ones that would not show up today.": {
+      "en": "You can buy any reward the game could offer you here, even ones that would not show up today.",
+      "zh": "游戏可能给你的任何奖励都能在这里买到，今天不会出现的也可以。",
+      "text": "게임이 줄 수 있는 보상이라면 오늘 나오지 않을 것도 여기서 무엇이든 살 수 있습니다."
+    },
+    "MoreRewards.Texts.Page.Lines.BUY": {
+      "en": "BUY",
+      "zh": "购买",
+      "text": "구매"
+    },
+    "MoreRewards.Texts.Page.Lines.Needs another reward first: double price": {
+      "en": "Needs another reward first: double price",
+      "zh": "还没获得前置奖励：双倍价格",
+      "text": "다른 보상이 먼저 필요: 가격 두 배"
+    },
+    "MoreRewards.Texts.Page.Lines.No reward matches.": {
+      "en": "No reward matches.",
+      "zh": "没有匹配的奖励。",
+      "text": "맞는 보상이 없습니다."
+    },
+    "MoreRewards.Texts.Page.Lines.BANS": {
+      "en": "BANS",
+      "zh": "禁用列表",
+      "text": "금지 목록"
+    },
+    "MoreRewards.Texts.Page.Lines.Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.": {
+      "en": "Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.",
+      "zh": "解除禁用后，这些奖励可以再次出现，并退还禁用花费的 {0}%。",
+      "text": "금지를 해제하면 그 보상이 다시 나올 수 있고, 금지에 쓴 비용의 {0}%를 돌려받습니다."
+    },
+    "MoreRewards.Texts.Page.Lines.Nothing is banned this run.": {
+      "en": "Nothing is banned this run.",
+      "zh": "本局没有禁用任何奖励。",
+      "text": "이번 플레이에서 금지한 것이 없습니다."
+    },
+    "MoreRewards.Texts.Page.Lines.REMOVE": {
+      "en": "REMOVE",
+      "zh": "解除",
+      "text": "해제"
+    },
+    "MoreRewards.Texts.Page.Lines.SETTINGS": {
+      "en": "SETTINGS",
+      "zh": "设 置",
+      "text": "설정"
+    },
+    "MoreRewards.Texts.Page.Lines.More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.": {
+      "en": "More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.",
+      "zh": "更多奖励的设置。修改会保存并立即生效，标明需要重启的除外。",
+      "text": "보상 추가 설정입니다. 변경은 저장되고 바로 적용되며, 재시작이 필요하다고 표시된 것만 예외입니다."
+    },
+    "MoreRewards.Texts.Page.Lines.takes effect after a restart": {
+      "en": "takes effect after a restart",
+      "zh": "重启游戏后生效",
+      "text": "재시작 후 적용"
+    },
+    "MoreRewards.Texts.Page.Lines.ON": {
+      "en": "ON",
+      "zh": "开",
+      "text": "켜짐"
+    },
+    "MoreRewards.Texts.Page.Lines.OFF": {
+      "en": "OFF",
+      "zh": "关",
+      "text": "꺼짐"
+    },
+    "MoreRewards.Texts.Page.Sections.General": {
+      "en": "General",
+      "zh": "通用",
+      "text": "일반"
+    },
+    "MoreRewards.Texts.Page.Sections.Rewards": {
+      "en": "Rewards",
+      "zh": "奖励",
+      "text": "보상"
+    },
+    "MoreRewards.Texts.Page.Sections.Interest": {
+      "en": "Interest",
+      "zh": "利息",
+      "text": "이자"
+    },
+    "MoreRewards.Texts.Page.Sections.Locks": {
+      "en": "Locks",
+      "zh": "锁定",
+      "text": "고정"
+    },
+    "MoreRewards.Texts.Page.Sections.Cards": {
+      "en": "Cards",
+      "zh": "卡片",
+      "text": "카드"
+    },
+    "MoreRewards.Texts.Page.Sections.Shop": {
+      "en": "Shop",
+      "zh": "商店",
+      "text": "상점"
+    },
+    "MoreRewards.Texts.Page.Categories.all": {
+      "en": "All",
+      "zh": "全部",
+      "text": "전체"
+    },
+    "MoreRewards.Texts.Page.Categories.body": {
+      "en": "Body",
+      "zh": "身体",
+      "text": "신체"
+    },
+    "MoreRewards.Texts.Page.Categories.food": {
+      "en": "Food",
+      "zh": "食物",
+      "text": "음식"
+    },
+    "MoreRewards.Texts.Page.Categories.farming": {
+      "en": "Farming",
+      "zh": "种植",
+      "text": "농사"
+    },
+    "MoreRewards.Texts.Page.Categories.recipes": {
+      "en": "Recipes",
+      "zh": "配方",
+      "text": "레시피"
+    },
+    "MoreRewards.Texts.Page.Categories.cooking": {
+      "en": "Cooking",
+      "zh": "烹饪",
+      "text": "요리"
+    },
+    "MoreRewards.Texts.Page.Categories.traps": {
+      "en": "Traps",
+      "zh": "陷阱",
+      "text": "함정"
+    },
+    "MoreRewards.Texts.Page.Categories.trade": {
+      "en": "Trade",
+      "zh": "交易",
+      "text": "거래"
+    },
+    "MoreRewards.Texts.Page.Categories.power": {
+      "en": "Power",
+      "zh": "电力",
+      "text": "전력"
+    },
+    "MoreRewards.Texts.Page.Categories.airdrops": {
+      "en": "Airdrops",
+      "zh": "空投",
+      "text": "보급품 투하"
+    },
+    "MoreRewards.Texts.Page.Categories.skills": {
+      "en": "Skills",
+      "zh": "技能",
+      "text": "스킬"
+    },
+    "MoreRewards.Texts.Page.Categories.defense": {
+      "en": "Defense",
+      "zh": "防御",
+      "text": "방어"
+    },
+    "MoreRewards.Texts.Page.Categories.storage": {
+      "en": "Storage",
+      "zh": "储物",
+      "text": "보관함"
+    },
+    "MoreRewards.Texts.Page.Categories.crafting": {
+      "en": "Crafting",
+      "zh": "制作",
+      "text": "제작"
+    },
+    "MoreRewards.Texts.Page.Categories.speed": {
+      "en": "Speed",
+      "zh": "速度",
+      "text": "속도"
+    },
+    "MoreRewards.Texts.Page.Lives.perm": {
+      "en": "Permanent",
+      "zh": "永久",
+      "text": "영구"
+    },
+    "MoreRewards.Texts.Page.Lives.once": {
+      "en": "One-time",
+      "zh": "一次性",
+      "text": "1회"
+    },
+    "MoreRewards.Texts.Page.Lives.timed": {
+      "en": "Temporary",
+      "zh": "限时",
+      "text": "기간 한정"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} DAYS.One": {
+      "en": "{0} DAY",
+      "zh": "持续{0}天",
+      "text": "{0}일"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} DAYS.Many": {
+      "en": "{0} DAYS",
+      "zh": "持续{0}天",
+      "text": "{0}일",
+      "counts": {
+        "other": "{0}일"
+      }
+    },
+    "MoreRewards.Texts.Page.Counts.{0} HOURS.One": {
+      "en": "{0} HOUR",
+      "zh": "持续{0}小时",
+      "text": "{0}시간"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} HOURS.Many": {
+      "en": "{0} HOURS",
+      "zh": "持续{0}小时",
+      "text": "{0}시간",
+      "counts": {
+        "other": "{0}시간"
+      }
+    },
+    "MoreRewards.Texts.Page.Counts.{0} MIN.One": {
+      "en": "{0} MIN",
+      "zh": "持续{0}分钟",
+      "text": "{0}분"
+    },
+    "MoreRewards.about.Name": {
+      "en": "More Rewards",
+      "zh": "更多奖励",
+      "text": "보상 추가"
+    },
+    "MoreRewards.about.Description": {
+      "en": "Choose from up to 20 rewards at the end of each day instead of 3, lock more than one, ban cards you do not want, and set your own interest on survival points. An optional shop lets you buy any reward you can get.",
+      "zh": "每天结束时可选的规划卡从 3 张增加到最多 20 张，可锁定多张，可禁用不想要的卡，还能自定生存点回息。可选的商店能购买任何可获得的生存规划。",
+      "text": "하루가 끝날 때 3개 대신 최대 20개의 보상 중에서 고르고, 여러 장을 고정하고, 원하지 않는 카드는 금지하고, 생존 포인트의 이자도 직접 정합니다. 선택 사항인 상점에서는 받을 수 있는 보상을 무엇이든 살 수 있습니다."
+    },
+    "MoreRewards.config.Interface.UiScale": {
+      "en": "How big More Rewards's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "More Rewards 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "보상 추가의 창, 패널, 메시지 크기(퍼센트)로, 75에서 200까지입니다. 0으로 하면 Exiled's Toolkit의 UiScale 설정을 씁니다."
+    },
+    "MoreRewards.config.General.Enabled": {
+      "en": "Turn the mod on or off. false leaves the end-of-day rewards, the refresh cost and the interest on survival points as the game has them, and takes the mod's buttons off the rewards screen. Applies at once.",
+      "zh": "开启或关闭本模组。设为 false 时，每天结束时的生存规划、刷新花费和生存点回息都保持游戏原样，生存规划界面上也不再显示本模组的按钮。立即生效。",
+      "text": "모드를 켜거나 끕니다. false로 하면 하루 끝 보상, 새로고침 비용, 생존 포인트 이자가 게임 그대로 남고, 보상 화면에서 모드의 버튼이 사라집니다. 바로 적용됩니다."
+    },
+    "MoreRewards.config.Rewards.OptionCount": {
+      "en": "How many rewards you can choose from at the end of a day and after each refresh. 3 is the game's number, and you can set any number from 3 to 20.",
+      "zh": "每天结束时和每次刷新后可供选择的生存规划数量。3 是游戏原本的数量，可设为 3 到 20 之间的任意数。",
+      "text": "하루가 끝날 때와 새로고침할 때마다 고를 수 있는 보상 수입니다. 게임은 3이고, 3에서 20 사이의 아무 수나 정할 수 있습니다."
+    },
+    "MoreRewards.config.Rewards.RefreshCost": {
+      "en": "How many survival points a refresh costs. -1 is automatic: with 3 rewards a refresh costs what the game charges, and it costs 1 more at 4, 6, 8 rewards and so on (4 or 5 rewards cost 3, 6 or 7 cost 4, 10 cost 6). 0 makes every refresh free, and any number from 1 to 99 is the cost of every refresh.",
+      "zh": "每次刷新花费的生存点。-1 为自动：3 个生存规划时与游戏原价相同，数量到 4、6、8 个等时各加 1 点（4 或 5 个花 3 点，6 或 7 个花 4 点，10 个花 6 点）。0 表示刷新免费，1 到 99 则是每次刷新的固定花费。",
+      "text": "새로고침 한 번에 드는 생존 포인트입니다. -1은 자동입니다: 보상이 3개면 게임과 같은 비용이고, 보상이 4, 6, 8개 등이 될 때마다 1씩 더 듭니다(4개나 5개는 3, 6개나 7개는 4, 10개는 6). 0이면 모든 새로고침이 무료이고, 1에서 99 사이의 수는 매번 새로고침의 비용이 됩니다."
+    },
+    "MoreRewards.config.Interest.InterestRate": {
+      "en": "The interest rate, in percent, on the survival points you hold when a day ends. 0 keeps the game's rate of 5%, and any number from 1 to 100 sets a new rate. The interest still stops at MaxInterest.",
+      "zh": "每天结算时持有生存点的回息比例（百分比）。设为 0 保持游戏原本的 5%，设为 1 到 100 则以该数作为新的比例。回息仍受 MaxInterest 上限限制。",
+      "text": "하루가 끝날 때 가진 생존 포인트에 붙는 이자율(퍼센트)입니다. 0이면 게임의 5%를 쓰고, 1에서 100 사이의 수는 새 이자율이 됩니다. 이자는 여전히 MaxInterest에서 멈춥니다."
+    },
+    "MoreRewards.config.Interest.MaxInterest": {
+      "en": "The most interest your survival points can earn when a day ends. 0 keeps the game's limit of 10, and any number from 1 to 100 sets a new limit. The interest is the points you hold times InterestRate, rounded down, and at least 1 while you hold any points.",
+      "zh": "每天结算时生存点回息的上限。设为 0 保持游戏原本的上限 10，设为 1 到 100 则以该数作为新的上限。回息为持有生存点乘以 InterestRate 的比例，向下取整，只要持有生存点就至少 1 点。",
+      "text": "하루가 끝날 때 생존 포인트가 받을 수 있는 최대 이자입니다. 0이면 게임의 한도 10을 쓰고, 1에서 100 사이의 수는 새 한도가 됩니다. 이자는 가진 포인트에 InterestRate를 곱해 내림한 값이고, 포인트가 있으면 최소 1입니다."
+    },
+    "MoreRewards.config.Rewards.ExtraRewards": {
+      "en": "Adds 38 new rewards to the end-of-day cards: higher levels of the game's rewards, airdrops, more cards, more locks, free refreshes, free bans, more interest, supply crates with glass in them and lottery tickets. It also lets 9 rewards the game never offers show up on the cards: the drone part blueprints. You can change or turn off each one in the Rewards tab. Applies at once.",
+      "zh": "在每天结束时的生存规划中加入 38 个新奖励：游戏奖励的更高等级、物资空投、更多卡片、更多锁定、免费刷新、免费禁用、更高回息、含玻璃的补给箱和彩票。另外让游戏从不提供的 9 个奖励也能出现：无人机零件图纸。可以在奖励页逐个修改或关闭。立即生效。",
+      "text": "하루 끝 카드에 새 보상 38개를 추가합니다: 게임 보상의 더 높은 레벨, 보급품 투하, 카드 추가, 고정 추가, 무료 새로고침, 무료 금지, 이자 증가, 유리가 든 보급 상자, 복권. 게임이 내놓지 않는 보상 9개도 카드에 나올 수 있게 합니다: 드론 부품 설계도. 각 보상은 보상 탭에서 바꾸거나 끌 수 있습니다. 바로 적용됩니다."
+    },
+    "MoreRewards.config.Locks.MaxLocked": {
+      "en": "How many rewards you can lock at once, so they stay on the screen after a refresh and are still there the next day. 1 is the game's number. It can go up to 1 less than OptionCount, so a refresh always has a card to change.",
+      "zh": "可同时锁定的生存规划数量，锁定的规划在刷新后和第二天仍会保留。1 是游戏原本的数量。最多可设为 OptionCount 减 1，保证每次刷新至少有一张卡会变。",
+      "text": "한 번에 고정할 수 있는 보상 수입니다. 고정한 보상은 새로고침해도 화면에 남고 다음 날에도 그대로 있습니다. 1은 게임의 수입니다. OptionCount보다 1 적은 수까지 올릴 수 있어서, 새로고침하면 항상 바뀌는 카드가 있습니다."
+    },
+    "MoreRewards.config.Cards.NoRepeatOnRefresh": {
+      "en": "true makes a refresh show only rewards you have not seen yet that day. Once the day runs out of new ones, a refresh shows fewer cards.",
+      "zh": "设为 true 时，刷新只会给出当天还没出现过的生存规划。没出现过的用完后，刷新给出的卡会变少。",
+      "text": "true면 새로고침할 때 그날 아직 보지 못한 보상만 나옵니다. 그날 새로 보여 줄 보상이 떨어지면 카드가 더 적게 나옵니다."
+    },
+    "MoreRewards.config.Cards.BanButton": {
+      "en": "Adds a 「Ban」 button to each card. A banned reward is swapped for another and never comes back for the rest of the run.",
+      "zh": "在每张卡上加一个「禁用」按钮。被禁用的生存规划会换成另一张，本局剩余时间内不会再出现。",
+      "text": "각 카드에 「금지」 버튼을 추가합니다. 금지한 보상은 다른 보상으로 바뀌고, 이번 판이 끝날 때까지 다시 나오지 않습니다."
+    },
+    "MoreRewards.config.Cards.BanCost": {
+      "en": "How many survival points a ban costs. 0 makes it free.",
+      "zh": "每次禁用花费的生存点。0 表示免费。",
+      "text": "금지 한 번에 드는 생존 포인트입니다. 0이면 무료입니다."
+    },
+    "MoreRewards.config.Cards.BanWholeLine": {
+      "en": "true makes a ban also ban every level of the same reward (for example all levels of one recipe line).",
+      "zh": "设为 true 时，禁用一张卡也会禁用同一系列的所有等级（例如同一配方线的全部等级）。",
+      "text": "true면 금지할 때 같은 보상의 모든 레벨도 함께 금지됩니다(예: 한 제작법 계열의 모든 레벨)."
+    },
+    "MoreRewards.config.Cards.UnbanRefund": {
+      "en": "How much of what a ban cost, in percent, you get back when you remove it from the 「Bans」 list. Points round down.",
+      "zh": "在「禁用列表」中解除禁用时退还禁用花费的百分比。生存点向下取整。",
+      "text": "「금지 목록」에서 금지를 해제할 때 금지에 든 비용의 몇 퍼센트를 돌려받는지 정합니다. 포인트는 내림합니다."
+    },
+    "MoreRewards.config.Cards.Labels": {
+      "en": "Shows on each card whether its reward is permanent, one-time, or lasts for a time (for example 3 DAYS).",
+      "zh": "在每张卡上显示该生存规划是永久、一次性，还是持续一段时间（例如持续3天）。",
+      "text": "각 카드에 보상이 영구인지, 일회성인지, 일정 기간 동안 지속되는지 표시합니다(예: 3일)."
+    },
+    "MoreRewards.config.Shop.ShopEnabled": {
+      "en": "Adds a 「Shop」 button to the rewards screen: a searchable list of every reward you can get, bought with survival points at a higher price than a card.",
+      "zh": "在生存规划界面加一个「商店」按钮：可搜索所有能获得的生存规划，用生存点购买，价格比卡片更高。",
+      "text": "보상 화면에 「상점」 버튼을 추가합니다. 얻을 수 있는 모든 보상을 검색할 수 있는 목록이며, 카드보다 비싼 가격에 생존 포인트로 삽니다."
+    },
+    "MoreRewards.config.Shop.ShopUnavailable": {
+      "en": "What the shop does with a reward you cannot buy now. Grey shows it greyed out with the reason, and Hide leaves it out.",
+      "zh": "商店如何显示现在无法购买的生存规划。Grey 显示为灰色并写明原因，Hide 不显示。",
+      "text": "지금 살 수 없는 보상을 상점에서 어떻게 보여 줄지 정합니다. Grey는 이유와 함께 회색으로 보여 주고, Hide는 목록에서 뺍니다."
+    },
+    "MoreRewards.config.Shop.ShopMarkup": {
+      "en": "How much more, in percent, a reward costs in the shop than on a card. Prices round up.",
+      "zh": "商店价格比卡片价格高出的百分比。价格向上取整。",
+      "text": "상점 가격이 카드 가격보다 몇 퍼센트 더 비싼지 정합니다. 가격은 올림합니다."
+    },
+    "MoreRewards.config.Shop.ShopIncrease": {
+      "en": "How much more, in percent of the card price, each shop purchase adds to every shop price until the prices reset.",
+      "zh": "每次在商店购买后，所有商店价格再增加的百分比（按卡片价格计），直到价格重置。",
+      "text": "상점에서 하나 살 때마다 모든 상점 가격이 카드 가격의 몇 퍼센트씩 더 오르는지 정합니다. 가격이 초기화될 때까지 이어집니다."
+    },
+    "MoreRewards.config.Shop.ShopReset": {
+      "en": "When shop prices drop back after your purchases have raised them: every Day, every Week (7 days), or Never.",
+      "zh": "购买后上涨的商店价格何时恢复：Day 每天，Week 每 7 天，Never 从不。",
+      "text": "구매로 오른 상점 가격이 언제 원래대로 돌아오는지 정합니다. Day는 매일, Week는 7일마다, Never는 돌아오지 않습니다."
+    },
+    "MoreRewards.config.Shop.ShopPerDay": {
+      "en": "How many shop purchases you can make in a day. 0 is no limit.",
+      "zh": "每天可在商店购买的次数。0 表示不限。",
+      "text": "하루에 상점에서 살 수 있는 횟수입니다. 0이면 제한이 없습니다."
+    },
+    "MoreRewards.config.Shop.ShopLocked": {
+      "en": "true lets you buy a reward in the shop before you have the reward it needs, at double the price.",
+      "zh": "设为 true 时，还没获得前置规划也能在商店购买，价格翻倍。",
+      "text": "true면 먼저 필요한 보상을 얻기 전에도 상점에서 두 배 가격으로 살 수 있습니다."
+    }
+  }
+}
