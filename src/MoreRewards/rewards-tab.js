@@ -4,7 +4,7 @@
 // vuplex.postMessage("slmod|morerewards|rewards|...") and is answered through window.__slmrRewards.
 (function () {
   if (window.__slmrRewards) return;
-  if (!window.ExiledEditor || window.ExiledEditor.version < 3) return;
+  if (!window.ExiledEditor || window.ExiledEditor.version < 4) return;
 
   // The shared editor from Exiled's Toolkit. It reads this tab's side from T, filled in below, and the tab's words from
   // T.words. The plugin puts them on the page ahead of this script, and puts them there again whenever it sends the
@@ -16,14 +16,14 @@
     FX, FX_BY_ID, GAME_PREFIX, L, Lf, Ln, listOn, say, zhOf, packWords, itemCount, MAX_GIVES, MAX_LEVELS, NO_SCRIPT,
     REWARD_ICONS, TOAST_MS, VARS, adopt, afterRemove,
     autoDesc, autoLevelText, availableOptions, baseText, cat, choose, chooseButton, clampLevel, clone, closeIcons,
-    closeOverlays, closePicker, closeToast, defaultAt, descOf, descTarget, discard, display, editorHtml, entryOf,
+    closeOverlays, closePicker, closeToast, defaultAt, descOf, descTarget, discard, display, drawPaged, drawTab, editorParts, SEARCH_ICON, fillIcons, entryOf,
     entryOrGhost, esc, escapeTab, fieldName, fixedFrom, fmt, fromRoot, fx, fxIcon, fxName, givesChanged, h,
-    hasLevelDescs, hasNoScript, hideTab, hidesOf, iconsHtml, injectStyle, isArr, isAutoOn, isEditable, isNum, isObj,
+    hasLevelDescs, hasNoScript, hideTab, hidesOf, injectStyle, isArr, isAutoOn, isEditable, isNum, isObj,
     levelCount, listIds, markChanged, match, matchesQuery, nameOf, nameOptions, nextStep, normText, num, numText, numsOf,
     onDocDown, onInput, onPickerDouble, onPickerKey, paramRow, pct, pickHtml, picksOf, range, rawCache, rawFx,
     readsHtml, renderPicker, resetOrDelete, round2, roundTrips, saved, scriptOfGive, select, send, setPick, setText,
     showIconGroup, stepper, tag, talentIcons, talentName, textIn, toRaw, unitOf, winEl, writeText, editorCss,
-    searchHtml, noMatchHtml, clearSearch, onSearchKey, showSelectedRow, fitHeight, watchHeight,
+    noMatchHtml, clearSearch, onSearchKey, showSelectedRow, fitHeight, watchHeight,
     renderAfterChange, watchPresses, refreshSaved, keepSelectionInView, addsUp, totalText, totalNoteHtml, plainDesc, gameCardsHtml, RAW_NOTE
   } = window.ExiledEditor.make(T);
 
@@ -54,62 +54,71 @@
   };
 
   const CSS = editorCss("mr", [
-    'N .pl{border:1px solid var(--bd2);background:rgba(0,0,0,0.22);padding:6px 12px}',
-    'N .pl-row{display:grid;grid-template-columns:minmax(0,1fr) auto 24px;gap:12px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05)}',
-    'N .pl-id{color:#ddd;font-size:.92rem}',
+    'N .pl{padding:4px 10px;border-radius:10px;background:#211b16}',
+    'N .pl-row{display:grid;grid-template-columns:minmax(0,1fr) auto 26px;gap:12px;align-items:center;padding:6px 0}',
+    'N .pl-row+.pl-row,.pm+.pl-row{border-top:1px solid #ffffff12}',
+    'N .pl-id{min-width:0;color:#f4efe6;font-weight:700}',
     'N .pl-id .tg{margin-left:8px}',
-    'N .pl-id{min-width:0}',
-    'N .pl-id small{display:block;color:var(--td);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-    'N .pl-row .x{cursor:pointer;color:var(--td)}',
-    'N .pl-add{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:8px 0 4px}',
-    'N .pk-btn{padding:6px 12px;border:1px dashed var(--hl);color:var(--hl);cursor:pointer;letter-spacing:2px;font-size:.82rem;font-weight:700;white-space:nowrap}',
-    'N .pk-btn:hover,.pk-btn.is-open{background:rgba(255,200,58,0.12);color:#fff}',
-    'N .chs{margin:0;flex-wrap:wrap}',
-    'N .chs span{min-width:0;padding:6px 12px;font-family:var(--body)}',
-    'N .ro{color:var(--td);font-size:.85rem;line-height:1.4}',
-    'N .dy{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;color:var(--tm);border-bottom:1px solid rgba(255,255,255,0.04)}',
-    'N .dy:hover{background:rgba(255,200,58,0.05)}',
-    'N .dy.is-sel{background:rgba(255,200,58,0.12);color:#fff}',
-    'N .dy small{color:var(--td);font-family:var(--mono)}',
-    'N .dpl{grid-template-columns:minmax(0,1fr) 54px auto 24px}',
+    'N .pl-id small{display:block;margin-top:1px;color:var(--td);font-size:12px;font-weight:400}',
+    'N .pl-row .x{width:26px;line-height:26px;border-radius:6px;text-align:center;cursor:pointer;color:var(--td)}',
+    'N .pl-row .x:hover{color:#ff8a78}',
+    'N .pl-add{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0 6px}',
+    'N .pl-add:empty{display:none}',
+    'N .pk-btn{display:inline-flex;align-items:center;min-height:32px;box-sizing:border-box;padding:4px 14px;border-radius:8px;background:#40372d;color:#ffc933;cursor:pointer;font-weight:700}',
+    'N .pk-btn:hover{background:#5a4d3e}',
+    'N .pk-btn.is-open{background:#ffc933;color:#201a10}',
+    'N .chs{margin:0}',
+    'N .ro{color:var(--td);line-height:1.4}',
+    'N .dy{display:flex;align-items:center;gap:8px;min-height:38px;box-sizing:border-box;margin-bottom:5px;padding:4px 12px;border-radius:8px;border:1px solid transparent;background:#262d33;color:#f4efe6;cursor:pointer;contain:content}',
+    'N .dy:hover{background:#303940}',
+    'N .dy.is-sel{background:#51442f;border-color:#ffc933}',
+    'N .dy small{margin-left:auto;color:#aeb4b8;font-size:12px}',
+    'N .dpl{grid-template-columns:minmax(0,1fr) 60px auto 26px}',
     'N .dpl .pl-id{cursor:pointer}',
-    'N .dpl .pl-id small{display:inline;margin-left:8px}',
-    'N .mv b{display:inline-block;width:24px;text-align:center;color:var(--hl);cursor:pointer;user-select:none}',
-    'N .pm{margin:2px 0 8px 18px;border-left:1px solid var(--bd2);padding-left:10px}',
-    'N .pm div{display:grid;grid-template-columns:minmax(0,1fr) 70px 60px;gap:10px;padding:3px 0;font-size:.86rem;color:var(--tm)}',
-    'N .pm span{text-align:right;font-family:var(--mono);color:var(--td)}',
+    'N .dpl .pl-id:hover{color:#ffc933}',
+    'N .mv{display:flex;gap:4px}',
+    'N .mv b{width:28px;height:28px;line-height:28px;border-radius:8px;text-align:center;font-size:10px;font-weight:400;user-select:none}',
+    'N .mv b[data-a]{background:#40372d;color:#f4efe6;cursor:pointer}',
+    'N .mv b[data-a]:hover{background:#5a4d3e}',
+    'N .pm{margin:0 0 8px;padding:4px 10px;max-height:280px;overflow-y:auto;border-radius:8px;background:#17130f;contain:content}',
+    'N .pm div{display:grid;grid-template-columns:28px minmax(0,1fr) 90px 60px;gap:10px;align-items:center;min-height:32px}',
+    'N .pm .is-none{display:block;padding:7px 0;color:var(--td)}',
+    'N .pm img{width:28px;height:28px;object-fit:contain}',
+    'N .pm span{text-align:right;color:var(--td)}',
+    'N .pm span+span{color:#ffc933}',
     'N .drw.is-cut{opacity:.5}',
     'N .drw .nm2{text-align:right}',
-    'N .pl-row.drw{grid-template-columns:minmax(0,1fr) auto 80px}',
-    'N .drw-n{display:flex;align-items:center;gap:8px;min-width:0}',
-    'N .drw-n img{width:28px;height:28px;object-fit:contain;flex:none}',
-    'N .nm2{color:var(--td);font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-    'N .nm2.wr{white-space:normal}',
-    'N .tx{grid-template-columns:180px minmax(0,1fr) minmax(0,1fr)}',
-    'N .chw{grid-column:span 2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}',
-    'N .tx-n{grid-column:span 2;margin-top:-4px;color:var(--td);font-size:.8rem}',
-    'D &{' + VARS + 'position:absolute;z-index:60;width:500px;max-width:calc(100% - 20px);box-sizing:border-box;background:#1a1611;border:1px solid rgba(255,200,58,0.4);box-shadow:0 20px 60px rgba(0,0,0,0.85);color:var(--tm)}',
+    'N .pl-row.drw{grid-template-columns:minmax(0,1fr) auto 90px}',
+    'N .drw-n{display:flex;align-items:center;gap:10px;min-width:0;color:#f4efe6}',
+    'N .drw-n img{width:34px;height:34px;object-fit:contain;flex:none}',
+    'N .nm2{color:var(--td);font-size:12px}',
+    'N .tx{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr)}',
+    'N .rl{margin:0;padding:10px;border-radius:10px;background:#211b16}',
+    'N .rl+.chk{margin-top:12px}',
+    'N .chw{grid-column:span 2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}',
+    'N .tx-n{grid-column:span 2;color:var(--td);font-size:12px}',
+    'D &{' + VARS + 'position:absolute;z-index:60;width:500px;max-width:calc(100% - 20px);box-sizing:border-box;background:#211b16;border:1px solid #c9a46a;border-radius:12px;overflow:hidden;color:var(--tm);font-size:13px;line-height:1.35}',
     'D ::-webkit-scrollbar{width:6px}',
-    'D ::-webkit-scrollbar-thumb{background:rgba(255,200,58,0.3)}',
-    'D .pq{display:flex;align-items:center;gap:8px;margin:10px;padding:0 10px;border:1px solid var(--bl);background:rgba(0,0,0,0.45);color:var(--tmeta)}',
-    'D .pq:focus-within{border-color:var(--hl)}',
-    'D .pq input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#fff;font:400 .95rem var(--body);padding:7px 0;user-select:text}',
-    'D .pq input::placeholder{color:#6d6253}',
-    'D .po-list{max-height:390px;overflow-y:auto;border-top:1px solid var(--bd2)}',
-    'D .po-sec{position:sticky;top:0;z-index:1;padding:7px 14px;font-size:.7rem;letter-spacing:2px;color:var(--hl);background:#1d1813;border-bottom:1px solid var(--bd2)}',
-    'D .po-sec small{display:block;letter-spacing:0;color:var(--tmeta);font-size:.75rem}',
-    'D .po{padding:8px 14px;cursor:pointer;border-left:3px solid transparent;border-bottom:1px solid rgba(255,255,255,0.04)}',
-    'D .po:hover{background:rgba(255,200,58,0.05)}',
-    'D .po.is-at{background:rgba(255,200,58,0.11);border-left-color:var(--hl)}',
-    'D .po-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}',
-    'D .po-h b{color:#fff;font-size:.98rem}',
-    'D .po-h span{color:var(--td);font-size:.8rem}',
+    'D ::-webkit-scrollbar-thumb{background:#5a4d3e;border-radius:3px}',
+    'D .pq{display:flex;align-items:center;height:32px;box-sizing:border-box;margin:10px;padding:0 10px;border:1px solid #ffffff1c;border-radius:8px;background:#0e0b09}',
+    'D .pq:focus-within{border-color:#c9a46a}',
+    'D .pq input{flex:1;min-width:0;background:none;border:0;outline:none;color:#f4efe6;font:inherit;padding:0;user-select:text}',
+    'D .pq input::placeholder{color:#8b8276}',
+    'D .po-list{position:relative;max-height:390px;overflow-y:auto;padding:0 6px 6px 10px;contain:content}',
+    'D .po-sec{padding:10px 4px 6px;font-size:14px;font-weight:700;color:#f4efe6}',
+    'D .po-sec small{display:block;font-weight:400;color:var(--td);font-size:12px}',
+    'D .po{margin-bottom:5px;padding:7px 10px;border:1px solid transparent;border-radius:8px;background:#2c251e;cursor:pointer;contain:content}',
+    'D .po:hover{background:#3a3128}',
+    'D .po.is-at{background:#51442f;border-color:#ffc933}',
+    'D .po-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px}',
+    'D .po-h b{color:#f4efe6}',
+    'D .po-h span{color:var(--td);font-size:12px}',
     'D .po.is-empty .po-h b{color:var(--td)}',
-    'D .po-r{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:.8rem;color:var(--td);min-width:0}',
-    'D .po-r img{width:24px;height:24px;object-fit:contain;flex:none}',
-    'D .po-r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    'D .po-r{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:#d9cfc0;min-width:0}',
+    'D .po-r img{width:26px;height:26px;object-fit:contain;flex:none}',
+    'D .po-r span{min-width:0}',
     'D .po-none{padding:18px;text-align:center;color:var(--td)}',
-    'D .po-ft{padding:7px 14px;font-size:.75rem;color:var(--tmeta);border-top:1px solid var(--bd2)}'
+    'D .po-ft{padding:7px 14px;font-size:12px;color:var(--td);border-top:1px solid #ffffff1c;background:#14100d}'
   ]);
 
   // ===== State =====
@@ -144,7 +153,6 @@
     toastTimer: 0,
     pending: null,
     textOpen: false,
-    listScroll: 0,
     problems: [],
     characters: [],
     gameDays: [],
@@ -828,9 +836,19 @@
     return index;
   }
 
+  // One redraw asks for this several times, so it works it out once.
+  let isDrawing = false;
+  let drawnIndex = null;
+
+  function indexNow() {
+    if (!isDrawing) return poolIndex();
+
+    return drawnIndex || (drawnIndex = poolIndex());
+  }
+
   const byWeight = (a, b) => b.weight - a.weight || a.id - b.id;
 
-  const poolMembers = (pool, index) => ((index || poolIndex())[pool] || []).slice().sort(byWeight);
+  const poolMembers = (pool, index) => ((index || indexNow())[pool] || []).slice().sort(byWeight);
 
   // The days whose draw uses a pool, as runs of days in a row: [[1, 4], [7, 7]].
   function poolDayRuns(pool) {
@@ -959,31 +977,51 @@
     }
   }
 
-  function daysHtml() {
-    const rows = st.gameDays.map(x => {
-      const total = dayPools(x.day).reduce((sum, p) => sum + p.amount, 0);
+  // The days of the draw, with a note after the last one.
+  function daysView() {
+    const days = st.gameDays;
+    const lastNote = '<div class="nnote">' + (days.length ? L('After the last day, the game keeps using the last one.') : L('The game sent no day table.')) + '</div>';
 
-      return '<div class="dy' + (x.day === st.day ? ' is-sel' : '') + '" data-a="day" data-v="' + x.day + '"><span>' + dayName(x.day) +
-        (st.dayEdits[x.day] ? ' ' + tag('is-chg', 'CHANGED') : '') + '</span><small>' + total + '</small></div>';
-    }).join('');
-    const empty = st.gameDays.length ? '' : '<div class="nnote">' + L('The game sent no day table.') + '</div>';
-
-    return '<div class="mr-main">' +
-      '<div class="mr-list"><div class="col-h">' + L('DAYS') + '<small>' + st.gameDays.length + '</small></div>' + empty + rows +
-      '<div class="nnote">' + L('After the last day, the game keeps using the last one.') + '</div></div>' +
-      '<div class="ed">' + (gameDay(st.day) ? dayHtml(st.day) : '') + '</div>' +
-      '</div>';
+    return {
+      key: 'days',
+      head: L('Days') + '<small>' + days.length + '</small>',
+      count: days.length + 1,
+      rowAt: i => i < days.length ? dayRowHtml(days[i].day) : lastNote,
+      at: days.findIndex(x => x.day === st.day)
+    };
   }
 
-  function dayHtml(day) {
+  function dayRowHtml(day) {
+    const total = dayPools(day).reduce((sum, p) => sum + p.amount, 0);
+
+    return '<div class="dy' + (day === st.day ? ' is-sel' : '') + '" data-a="day" data-v="' + day + '"><span>' + dayName(day) + '</span>' +
+      (st.dayEdits[day] ? tag('is-chg', 'Changed') : '') + '<small>' + Ln('{0} reward', '{0} rewards', total) + '</small></div>';
+  }
+
+  function dayParts() {
+    if (!gameDay(st.day)) return [];
+
+    return [
+      { key: 'day', html: dayPoolsHtml(st.day) },
+      { key: 'draw', html: drawHtml() }
+    ];
+  }
+
+  const dayHtml = day => dayPoolsHtml(day) + drawHtml();
+
+  const drawHtml = () => '<div class="sec-h">' + L('Test draw') + '</div>' +
+    '<div class="nnote">' + L('Uses the pools and weights in this tab, unsaved changes too, and the first and last days. It does not know what you own, your character or your needs, so the game may skip some of these.') + '</div>' +
+    '<div class="pl-add"><span class="gbtn" data-a="draw">' + L('Draw') + '</span></div>' + drawnHtml();
+
+  function dayPoolsHtml(day) {
     const pools = dayPools(day);
-    const index = poolIndex();
+    const index = indexNow();
     const main = mainPoolOf(pools);
     const free = st.allPools.filter(id => !pools.some(p => p.pool === id));
     const rows = pools.map((p, i) => {
       const count = poolMembers(p.pool, index).length;
       const runs = poolDayRuns(p.pool);
-      const biggest = p.pool === main ? tag('src-game', 'BIGGEST') : '';
+      const biggest = p.pool === main ? tag('src-game', 'Biggest') : '';
       const countText = count ? rewardCount(count) : L('empty');
       const up = i > 0 ? '<b data-a="dpup" data-v="' + p.pool + '" title="' + L('Draw earlier') + '">&#9650;</b>' : '<b></b>';
       const down = i < pools.length - 1 ? '<b data-a="dpdn" data-v="' + p.pool + '" title="' + L('Draw later') + '">&#9660;</b>' : '';
@@ -995,16 +1033,13 @@
         '<span class="x" data-a="rmdpool" data-v="' + p.pool + '" title="' + L('Remove') + '">&#x2715;</span></div>' +
         (st.peek === p.pool ? membersHtml(p.pool) : '');
     }).join('');
-    const add = free.length ? poolButton('day', L('ADD A POOL')) : '';
-    const reset = st.dayEdits[day] ? '<span class="gbtn dim" data-a="dayreset">' + L('BACK TO THE GAME\'S') + '</span>' : '';
+    const add = free.length ? poolButton('day', L('Add a pool')) : '';
+    const reset = st.dayEdits[day] ? '<span class="gbtn dim" data-a="dayreset">' + L('Back to the game\'s') + '</span>' : '';
     const none = pools.length ? '' : '<div class="nnote">' + L('No pools, so this day offers nothing.') + '</div>';
 
-    return '<div class="sec-h">' + esc(dayName(day)).toUpperCase() + '</div>' +
-      '<div class="nnote">' + drawNote() + '</div>' +
+    return '<div class="sec-h">' + esc(dayName(day)) + '</div>' +
       '<div class="pl">' + rows + none + '<div class="pl-add">' + add + reset + '</div></div>' +
-      '<div class="sec-h">' + L('TEST DRAW') + '</div>' +
-      '<div class="nnote">' + L('Uses the pools and weights in this tab, unsaved changes too, and the first and last days. It does not know what you own, your character or your needs, so the game may skip some of these.') + '</div>' +
-      '<div class="pl-add"><span class="gbtn" data-a="draw">' + L('DRAW') + '</span></div>' + drawnHtml();
+      '<div class="nnote">' + drawNote() + '</div>';
   }
 
   // How a day's cards are drawn, with the number of cards OptionCount gives.
@@ -1020,9 +1055,9 @@
     const members = poolMembers(pool);
     const total = members.reduce((sum, m) => sum + m.weight, 0);
 
-    if (!members.length) return '<div class="pm"><div>' + L('Nothing is in this pool.') + '</div></div>';
+    if (!members.length) return '<div class="pm"><div class="is-none">' + L('Nothing is in this pool.') + '</div></div>';
 
-    return '<div class="pm">' + members.map(m => '<div>' + esc(m.name) + '<span>' + Lf('weight {0}', m.weight) + '</span><span>' +
+    return '<div class="pm">' + members.map(m => '<div><img src="' + esc(m.icon) + '" loading="lazy" alt="">' + esc(m.name) + '<span>' + Lf('weight {0}', m.weight) + '</span><span>' +
       Math.round(m.weight * 1000 / total) / 10 + '%</span></div>').join('') + '</div>';
   }
 
@@ -1210,47 +1245,52 @@
   const isOwn = e => e.kind === 'new';
 
   function render() {
-    const root = st.root;
+    if (!st.root) return;
 
-    if (!root) return;
+    isDrawing = true;
 
-    const list = root.querySelector('.mr-list');
-    const ed = root.querySelector('.ed');
-    const open = st.view === 'days' ? 'd' + st.day : 'r' + st.sel;
-    const edScroll = ed && open === st.edOpen ? ed.scrollTop : 0;
-
-    if (list) st.listScroll = list.scrollTop;
-
-    st.edOpen = open;
-    root.innerHTML = topHtml() + bannersHtml() + (st.data ? mainHtml() : '<div class="mr-wait">' + L('Reading the rewards...') + '</div>');
-    fitHeight();
-
-    const newList = root.querySelector('.mr-list');
-    const newEd = root.querySelector('.ed');
-
-    if (newList) newList.scrollTop = st.listScroll;
-
-    if (newEd) newEd.scrollTop = edScroll;
+    try {
+      drawTab(tabView());
+    } finally {
+      isDrawing = false;
+      drawnIndex = null;
+    }
 
     footer();
   }
 
-  function topHtml() {
-    const fileCount = st.entries.filter(e => !e.removed).length;
-    const allCount = allIds().length;
-    const chip = (v, label) => '<span data-a="view" data-v="' + v + '"' + (st.view === v ? ' class="is-on"' : '') + '>' + label + '</span>';
+  // What the shared editor draws: the head, the list on the left and the open reward or day on the right.
+  function tabView() {
+    if (!st.data) return { top: topHtml(), wait: L('Reading the rewards...') };
 
-    return '<div class="mr-top">' +
-      '<div class="mr-head"><div class="mr-title">' + L('END-OF-DAY REWARDS') + '</div>' +
+    const isDays = st.view === 'days';
+    const open = isDays ? null : entryOrGhost(st.sel);
+
+    return {
+      top: topHtml(),
+      notes: bannersHtml(),
+      hasSearch: !isDays,
+      chips: chipsHtml(),
+      list: isDays ? daysView() : listView(),
+      ed: isDays ? dayParts() : open ? editorParts(open) : [],
+      edKey: isDays ? 'd' + st.day : 'r' + st.sel
+    };
+  }
+
+  function topHtml() {
+    return '<div class="mr-head"><div class="mr-title">' + L('End-of-day rewards') + '</div>' +
       '<div class="mr-sub">' + L('What each reward costs, its levels, what it gives and the pools it comes from. Saving applies at once.') + '</div></div>' +
-      '<span class="key-btn" data-a="discard">' + L('DISCARD') + '</span>' +
-      '<span class="key-btn' + (st.dirty ? ' is-due' : '') + '" data-a="save">' + L('SAVE') + '</span>' +
-      '</div>' +
-      '<div class="mr-bar">' +
-      '<div class="mr-chips">' + chip('file', Lf('CHANGED {0}', fileCount)) + chip('all', Lf('ALL REWARDS {0}', allCount)) + chip('days', Lf('DAY DRAW {0}', st.gameDays.length)) + '</div>' +
-      (st.view === 'days' ? '<span class="sp"></span>' : searchHtml()) +
-      '<span class="new-btn" data-a="new">+ ' + L('NEW REWARD') + '</span>' +
-      '</div>';
+      '<span class="new-btn" data-a="new">+ ' + L('New reward') + '</span>' +
+      '<span class="key-btn" data-a="discard">' + L('Discard') + '</span>' +
+      '<span class="key-btn' + (st.dirty ? ' is-due' : '') + '" data-a="save">' + L('Save') + '</span>';
+  }
+
+  function chipsHtml() {
+    const chip = (v, en, count) => '<span data-a="view" data-v="' + v + '"' + (st.view === v ? ' class="is-on"' : '') + '>' + Lf(en, '<b>' + count + '</b>') + '</span>';
+
+    return chip('file', 'Changed {0}', st.entries.filter(e => !e.removed).length) +
+      chip('all', 'All rewards {0}', allIds().length) +
+      chip('days', 'Day draw {0}', st.gameDays.length);
   }
 
   function bannersHtml() {
@@ -1270,45 +1310,40 @@
   function allIds() {
     const ids = st.game.map(t => t.id).concat(Object.keys(st.builtIn).map(Number));
 
+    const known = new Set(ids);
+
     st.entries.forEach(e => {
-      if (!e.removed && ids.indexOf(e.id) < 0) ids.push(e.id);
+      if (!e.removed && !known.has(e.id)) ids.push(e.id);
     });
 
     return ids;
   }
 
-  function mainHtml() {
-    if (st.view === 'days') return daysHtml();
+  function listView() {
+    const ids = listIds();
 
-    const sel = entryOrGhost(st.sel);
-
-    return '<div class="mr-main">' +
-      '<div class="mr-list" data-list="">' + rowsHtml() + '</div>' +
-      '<div class="ed">' + (sel ? editorHtml(sel) : '') + '</div>' +
-      '</div>';
+    return {
+      key: st.view + '\n' + st.q,
+      head: (st.view === 'all' ? L('All rewards') : L('Changed')) + '<small>' + ids.length + '</small>',
+      count: ids.length || 1,
+      rowAt: i => ids.length ? rowHtml(ids[i]) : emptyHtml(),
+      at: ids.indexOf(st.sel)
+    };
   }
 
-  // The list's inside, which the search redraws on its own.
-  function rowsHtml() {
-    const ids = listIds();
-    const isAll = st.view === 'all';
-    let empty = '';
+  function emptyHtml() {
+    if (st.q.trim()) return noMatchHtml();
 
-    if (!ids.length && st.q.trim()) empty = noMatchHtml();
-    else if (!ids.length) {
-      empty = '<div class="nomatch">' + L('You have not changed any rewards yet.') +
-        '<br><span class="gbtn dim" data-a="view" data-v="all">' + L('SHOW ALL REWARDS') + '</span></div>';
-    }
-
-    return '<div class="col-h">' + (isAll ? L('ALL REWARDS') : L('CHANGED')) + '<small>' + ids.length + '</small></div>' + empty + ids.map(rowHtml).join('');
+    return '<div class="nomatch">' + L('You have not changed any rewards yet.') +
+      '<br><span class="gbtn dim" data-a="view" data-v="all">' + L('Show all rewards') + '</span></div>';
   }
 
   function rowTag(e, id) {
-    if (!e) return st.builtIn[id] ? tag('src-mr', 'MORE REWARDS') : '';
+    if (!e) return st.builtIn[id] ? tag('src-mr', 'More Rewards') : '';
 
-    if (isOwn(e)) return tag('new', 'NEW');
+    if (isOwn(e)) return tag('new', 'New');
 
-    return tag('is-chg', 'CHANGED');
+    return tag('is-chg', 'Changed');
   }
 
   function rowHtml(id) {
@@ -1332,7 +1367,8 @@
 
     return '<div class="' + cls.join(' ') + '" data-a="sel" data-v="' + id + '">' +
       '<img src="' + esc(icon) + '" alt="">' +
-      '<div><div class="nm">' + esc(name) + '</div>' + (desc ? '<div class="ds">' + esc(desc) + '</div>' : '') + '<div class="mt">' + rowTag(e, id) + '<span class="lvn">' + Ln('{0} level', '{0} levels', count) + '</span></div></div>' +
+      '<div><div class="nm">' + esc(name) + '</div>' + (desc ? '<div class="ds">' + esc(desc) + '</div>' : '') + '<div class="mt">' + rowTag(e, id) + '<span class="lvn">' + Ln('{0} level', '{0} levels', count) + '</span>' +
+      (count ? '<span class="pt">' + Ln('{0} point', '{0} points', look.levels[0].cost) + '</span>' : '') + '</div></div>' +
       toggle + '</div>';
   }
 
@@ -1379,9 +1415,9 @@
   function lookHtml(e) {
     const name = e.name || { en: '', zh: '' };
 
-    return '<div class="sec-h">' + L('LOOK') + '<small>' + L('Icon and name') + '</small></div>' +
+    return '<div class="sec-h">' + L('Look') + '<small>' + L('Icon and name') + '</small></div>' +
       '<div class="look">' +
-      '<div class="look-ic" data-a="icon"><img src="' + esc(e.icon) + '" alt=""><span>' + L('CHANGE') + '</span></div>' +
+      '<div class="look-ic" data-a="icon"><img src="' + esc(e.icon) + '" alt=""><span>' + L('Change') + '</span></div>' +
       '<div class="look-f">' +
       '<span></span><span class="k">English</span><span class="k">中文</span>' + // text-rules: each column is named in its own language
       '<span class="k">' + L('Name') + '</span>' +
@@ -1391,43 +1427,52 @@
   }
 
   function srcTag(f) {
-    return f.src === 'mr' ? tag('src-mr', 'MORE REWARDS') : tag('src-game', 'GAME');
+    return f.src === 'mr' ? tag('src-mr', 'More Rewards') : tag('src-game', 'Game');
   }
 
   function givesHtml(e) {
     const editable = canEditGives(e);
     const canRemove = editable && (e.fresh || e.gives.length > 1);
-    const head = '<div class="sec-h">' + L('WHAT IT GIVES') + '<small>' + L('Effects from the game and More Rewards') + '</small></div>';
+    const head = '<div class="sec-h">' + L('What it gives') + '<small>' + L('Effects from the game and More Rewards') + '</small></div>';
 
     if (!e.gives.length) {
       if (!editable) return '';
 
       return head + '<div class="gv"><div class="gv-empty">' + L('Nothing yet. A reward needs at least one effect.') +
-        '<br><span class="gbtn" data-a="add">' + L('CHOOSE WHAT IT GIVES') + '</span></div></div>';
+        '<br><span class="gbtn" data-a="add">' + L('Choose what it gives') + '</span></div></div>';
     }
 
     const rows = e.gives.map((g, gi) => '<div class="gv-row">' +
       '<img src="' + esc(fxIcon(g.fx)) + '" alt="">' +
       '<div><div class="gv-n">' + esc(fxName(g.fx, st.lang === 'zh')) + srcTag(g.fx) + '</div><div class="gv-w">' + esc(L(g.fx.what[0])) + '</div></div>' +
       '<div class="gv-picks">' + picksOf(g.fx).map(p => pickHtml(e, g, gi, p)).join('') + '</div>' +
-      (editable ? '<a data-a="chg" data-c="' + gi + '">' + L('CHANGE') + '</a>' : '<span></span>') +
+      (editable ? '<a data-a="chg" data-c="' + gi + '">' + L('Change') + '</a>' : '<span></span>') +
       (canRemove ? '<span class="x" data-a="rm" data-c="' + gi + '" title="' + L('Remove') + '">&#x2715;</span>' : '<span></span>') +
       '</div>').join('');
-    const add = editable && e.gives.length < MAX_GIVES ? '<div class="gv-add" data-a="add">+ ' + L('ADD ANOTHER EFFECT') + '</div>' : '';
+    const add = editable && e.gives.length < MAX_GIVES ? '<div class="gv-add" data-a="add">+ ' + L('Add another effect') + '</div>' : '';
 
     return head + '<div class="gv">' + rows + add + '</div>';
   }
 
-  function levelsHtml(e) {
+  const levelsHtml = e => levelParts(e).map(p => p.html).join('');
+
+  // Apart, so changing a number in the table does not draw the pools and the rules again.
+  const levelParts = e => [
+    { key: 'lvs', html: levelChipsHtml(e) },
+    { key: 'table', html: levelTableHtml(e) + chainHtml(e) + switchedOffHtml(e) },
+    { key: 'pools', html: poolsHtml(e) },
+    { key: 'offered', html: offeredHtml(e) }
+  ];
+
+  function levelChipsHtml(e) {
     const n = e.levels.length;
     const total = e.levels.reduce((sum, l) => sum + l.cost, 0);
     const chips = e.levels.map((l, i) => '<span data-a="lv" data-v="' + i + '"' + (i === st.lv ? ' class="is-on"' : '') + '>Lv.' + (i + 1) + '</span>').join('');
     const canAdd = n < MAX_LEVELS;
 
     return '<div class="lvs">' + chips +
-      (canAdd ? '<span class="is-add" data-a="addlv">+ ' + L('LEVEL') + '</span>' : '') +
-      '<span class="total">' + Ln('To max level: {0} point', 'To max level: {0} points', total, '<b>' + numText(total) + '</b>') + '</span></div>' +
-      levelTableHtml(e) + chainHtml(e) + switchedOffHtml(e) + poolsHtml(e) + offeredHtml(e);
+      (canAdd ? '<span class="is-add" data-a="addlv">+ ' + L('Level') + '</span>' : '') +
+      '<span class="total">' + Ln('To max level: {0} point', 'To max level: {0} points', total, '<b>' + numText(total) + '</b>') + '</span></div>';
   }
 
   // Each effect's number is what that level gives on its own, so where the levels add up its column says "this level".
@@ -1441,10 +1486,10 @@
     const many = e.gives.length > 1;
     const sums = addsUp(e);
     const zh = st.lang === 'zh';
-    const head = '<tr><th>' + L('LEVEL') + '</th><th>' + L('COST') + '</th>' +
-      cols.map(c => '<th>' + esc(L(c.p.en, c.p.zh).toUpperCase()) + (many ? '<small>' + esc(fxName(c.g.fx, zh)) + '</small>' : '') +
+    const head = '<tr><th>' + L('Level') + '</th><th>' + L('Cost') + '</th>' +
+      cols.map(c => '<th>' + esc(L(c.p.en, c.p.zh)) + (many ? '<small>' + esc(fxName(c.g.fx, zh)) + '</small>' : '') +
         (sums ? '<small>' + L('this level') + '</small>' : '') + '</th>').join('') +
-      (sums ? '<th>' + L('IN TOTAL') + '</th>' : '') + '<th></th></tr>';
+      (sums ? '<th>' + L('In total') + '</th>' : '') + '<th></th></tr>';
     const rows = e.levels.map((l, i) => '<tr' + (i === st.lv ? ' class="is-on"' : '') + '>' +
       '<td class="l" data-a="lv" data-v="' + i + '">Lv.' + (i + 1) + '</td>' +
       '<td>' + stepper('c:' + i, l.cost, '', false) + '</td>' +
@@ -1467,7 +1512,7 @@
 
     if (!e.game || n >= e.game.levels.length) return '';
 
-    return '<div class="nnote">' + Lf('The game\'s levels above Lv.{0} are switched off, so they are never offered. + LEVEL puts them back.', n) + '</div>';
+    return '<div class="nnote">' + Lf('The game\'s levels above Lv.{0} are switched off, so they are never offered. + Level puts them back.', n) + '</div>';
   }
 
   // The pools the selected level is drawn from. A game level keeps the game's pools; you can add more and set weights.
@@ -1477,17 +1522,17 @@
     const pools = poolsOf(l);
     const ids = Object.keys(pools).map(Number).sort((a, b) => a - b);
     const free = st.allPools.filter(id => !(id in pools));
-    const index = poolIndex();
+    const index = indexNow();
     const about = id => {
       const runs = poolDayRuns(id);
 
       return '<small>' + Lf('{0}, {1}', rewardCount(poolMembers(id, index).length), runs.length ? daysText(runs) : L('not in the day draw')) + '</small>';
     };
-    const rows = ids.map(id => '<div class="pl-row"><span class="pl-id">' + Lf('Pool {0}', id) + (id in l.gamePools ? tag('src-game', 'GAME') : '') + about(id) + '</span>' +
+    const rows = ids.map(id => '<div class="pl-row"><span class="pl-id">' + Lf('Pool {0}', id) + (id in l.gamePools ? tag('src-game', 'Game') : '') + about(id) + '</span>' +
       stepper('p:' + id + ':' + i, pools[id], L('weight'), false) +
       (id in l.gamePools ? '<span></span>' : '<span class="x" data-a="rmpool" data-v="' + id + '" title="' + L('Remove') + '">&#x2715;</span>') + '</div>').join('');
-    const add = free.length ? poolButton('reward', L('ADD TO A POOL')) : '';
-    const same = e.levels.length > 1 ? '<span class="gbtn dim" data-a="poolsall">' + L('USE THESE POOLS FOR EVERY LEVEL') + '</span>' : '';
+    const add = free.length ? poolButton('reward', L('Add to a pool')) : '';
+    const same = e.levels.length > 1 ? '<span class="gbtn dim" data-a="poolsall">' + L('Use these pools for every level') + '</span>' : '';
     const none = ids.length || e.rules.anyDay > 0 ? '' : '<div class="nnote">' + L('Not in any pool, so the game never offers this level.') + '</div>';
     const main = mainPools().filter(id => !(l.pools && id in l.pools));
     const mainInOrder = main.slice().sort((a, b) => a - b);
@@ -1498,7 +1543,7 @@
       Lf('"Any day" also puts it in pools {1} at weight {0}. Those are the biggest pools of each day.', e.rules.anyDay, poolList);
     const anyDay = e.rules.anyDay > 0 && main.length ? '<div class="nnote">' + anyDayText + '</div>' : '';
 
-    return '<div class="sec-h">' + Lf('POOLS (Lv.{0})', i + 1) + '<small>' + L('Where the game draws it from. A higher weight comes up more often.') + '</small></div>' +
+    return '<div class="sec-h">' + Lf('Pools (Lv.{0})', i + 1) + '<small>' + L('Where the game draws it from. A higher weight comes up more often.') + '</small></div>' +
       '<div class="pl">' + rows + none + '<div class="pl-add">' + add + same + '</div></div>' + anyDay +
       (Object.keys(l.gamePools).length ? '<div class="nnote">' + L('You can\'t remove the game\'s pools, only change their weight.') + '</div>' : '');
   }
@@ -1516,11 +1561,11 @@
     const also = base && base.also.length ? '<span class="k">' + L('Also needs') + '</span><span class="ro">' + esc(base.also.join('; ')) + '</span>' + // text-rules: raw condition fields from the game's table
       '<span class="nm2">' + L('Set by the game') + '</span>' : '';
 
-    return '<div class="sec-h">' + L('WHEN IT IS OFFERED') + '<small>' + L('When the game can offer it, and to whom.') + '</small></div>' +
-      '<div class="tx">' +
-      '<span class="k">' + L('From day') + '</span>' + stepper('r:fromDay', r.fromDay, '', false) + '<span class="nm2 wr">' + fromDay + '</span>' +
-      '<span class="k">' + L('To day') + '</span>' + stepper('r:toDay', r.toDay, '', false) + '<span class="nm2 wr">' + toDay + '</span>' +
-      '<span class="k">' + L('Any day') + '</span>' + stepper('r:anyDay', r.anyDay, L('weight'), false) + '<span class="nm2 wr">' + anyDay + '</span>' +
+    return '<div class="sec-h">' + L('When it is offered') + '<small>' + L('When the game can offer it, and to whom.') + '</small></div>' +
+      '<div class="tx rl">' +
+      '<span class="k">' + L('From day') + '</span>' + stepper('r:fromDay', r.fromDay, '', false) + '<span class="nm2">' + fromDay + '</span>' +
+      '<span class="k">' + L('To day') + '</span>' + stepper('r:toDay', r.toDay, '', false) + '<span class="nm2">' + toDay + '</span>' +
+      '<span class="k">' + L('Any day') + '</span>' + stepper('r:anyDay', r.anyDay, L('weight'), false) + '<span class="nm2">' + anyDay + '</span>' +
       '<span class="k">' + L('Runs') + '</span>' + runsHtml(r.endless, e.gameRules.endless) + '<span></span>' +
       '<span class="k">' + L('Characters') + '</span><div class="chw">' + charsHtml(r.chars) +
       (r.chars.length ? '' : '<span class="nm2">' + L('None picked, so every character gets it') + '</span>') + '</div>' +
@@ -1600,7 +1645,7 @@
 
   function textHtml(e) {
     const open = st.textOpen;
-    const head = '<div class="fold"><div class="fold-t" data-a="fold">' + (open ? '&#9660; ' : '&#9654; ') + L('TEXT THE PLAYER SEES') + '</div>';
+    const head = '<div class="fold"><div class="fold-t" data-a="fold">' + (open ? '&#9660; ' : '&#9654; ') + L('Text the player sees') + '</div>';
 
     if (!open) return head + '</div>';
 
@@ -1615,7 +1660,7 @@
 
     if (canAuto) html += '<label class="chk"><input type="checkbox" data-a="auto"' + (auto ? ' checked' : '') + '>' + L('Write the description from the numbers above') + '</label>';
 
-    html += '<div class="tx"><span></span><span class="hd2">ENGLISH</span><span class="hd2">中文</span>'; // text-rules: each column is named in its own language
+    html += '<div class="tx"><span></span><span class="hd2">English</span><span class="hd2">中文</span>'; // text-rules: each column is named in its own language
     html += '<span class="k">' + descLabel + '</span>' + (auto ? autoCells(autoDesc(e, i, false), autoDesc(e, i, true)) : inputs('desc', d.own, d.game));
     if (!e.fresh) html += '<span class="k">' + L('Name') + '</span>' + inputs('name', e.name, baseText(e, 'name'));
 
@@ -1633,7 +1678,7 @@
   }
 
   function actionsHtml(e) {
-    const label = isOwn(e) ? L('DELETE THIS REWARD') : L('RESET THIS REWARD');
+    const label = isOwn(e) ? L('Delete this reward') : L('Reset this reward');
 
     return '<div class="ed-acts"><span class="gbtn dim" data-a="reset">' + label + '</span></div>';
   }
@@ -1678,9 +1723,9 @@
     const src = (v, en) => '<span data-a="src" data-v="' + v + '"' + (p.src === v ? ' class="is-on"' : '') + '>' + L(en) + '<b>' + byQuery.filter(f => v === 'all' || f.src === v).length + '</b></span>';
 
     return '<div class="fxp-hd">' +
-      '<div class="t">' + L('CHOOSE WHAT IT GIVES') + '<small>' + sub + '</small></div>' +
-      '<label class="fxp-q"><span>&#x2315;</span><input data-a="q" value="' + esc(p.q) + '" placeholder="' + esc(L('Search by name, what it does, or a reward that uses it...')) + '"></label>' +
-      '<div class="fxp-src">' + src('all', 'ALL') + src('game', 'GAME') + src('mr', 'MORE REWARDS') + '</div>' +
+      '<div class="t">' + L('Choose what it gives') + '<small>' + sub + '</small></div>' +
+      '<label class="fxp-q">' + SEARCH_ICON + '<input data-a="q" value="' + esc(p.q) + '" placeholder="' + esc(L('Search by name, what it does, or a reward that uses it...')) + '"></label>' +
+      '<div class="fxp-src">' + src('all', 'All') + src('game', 'Game') + src('mr', 'More Rewards') + '</div>' +
       '<span class="fxp-x" data-a="close" title="' + L('Close') + '">&#x2715;</span>' +
       '</div>';
   }
@@ -1708,15 +1753,15 @@
       '<div class="fxd-s">' + srcTag(f) + (f.mr ? [MR_PREFIX + f.mr] : f.scripts).map(s => '<code>' + esc(s) + '</code>').join('') + '</div></div></div>' +
       '<div class="fxd-w">' + esc(L(f.what[0])) + '</div>';
 
-    if (shownParams.length) html += '<h4>' + L('NUMBERS IT TAKES') + '</h4><table>' + shownParams.map(p => paramRow(p, count)).join('') + '</table>';
+    if (shownParams.length) html += '<h4>' + L('Numbers it takes') + '</h4><table>' + shownParams.map(p => paramRow(p, count)).join('') + '</table>';
 
-    html += '<h4>' + Ln('HOW IT READS AT {0} LEVEL', 'HOW IT READS AT {0} LEVELS', count) + '</h4>' + readsHtml(e, f, count);
+    html += '<h4>' + Ln('How it reads at {0} level', 'How it reads at {0} levels', count) + '</h4>' + readsHtml(e, f, count);
 
     html += gameCardsHtml(f);
 
-    if (users.length) html += '<h4>' + L('REWARDS THAT USE IT') + '</h4><div class="ub">' + users.map(id => '<span><img src="' + esc(st.byId[id] ? st.byId[id].icon : '') + '" alt="">' + esc(talentName(id)) + '</span>').join('') + '</div>';
+    if (users.length) html += '<h4>' + L('Rewards that use it') + '</h4><div class="ub">' + users.map(id => '<span><img src="' + esc(st.byId[id] ? st.byId[id].icon : '') + '" alt="">' + esc(talentName(id)) + '</span>').join('') + '</div>';
 
-    if (notes.length) html += '<h4>' + L('NOTES') + '</h4>' + notes.map(n => '<div class="fn">' + n + '</div>').join('');
+    if (notes.length) html += '<h4>' + L('Notes') + '</h4>' + notes.map(n => '<div class="fn">' + n + '</div>').join('');
 
     return html + chooseButton(e, f) + '</div>';
   }
@@ -1734,15 +1779,16 @@
     if (!win) return;
 
     closeOverlays();
-    st.menu = { kind, q: '', at: 0, index: poolIndex(), runs: {} };
+    st.menu = { kind, q: '', at: 0, index: poolIndex(), runs: {}, texts: {}, rows: [] };
     st.menuEl = h('<div class="mr-pools" data-own="">' +
       '<div class="pq"><input data-a="pmq" placeholder="' + esc(L('Search by pool number or a reward in it')) + '" spellcheck="false" autocomplete="off"></div>' +
-      '<div class="po-list">' + menuListHtml() + '</div>' +
+      '<div class="po-list"></div>' +
       '<div class="po-ft">' + L('Up and Down to move, Enter to add, Esc to close') + '</div></div>');
     st.menuEl.addEventListener('click', onClick);
     st.menuEl.addEventListener('input', onMenuInput);
     st.menuEl.addEventListener('keydown', onMenuKey);
     win.appendChild(st.menuEl);
+    drawMenuList(true);
     placeMenu(st.menuEl, anchor, win);
     anchor.classList.add('is-open');
     document.addEventListener('mousedown', onMenuDown, true);
@@ -1756,7 +1802,7 @@
     const w = win.getBoundingClientRect();
     const a = anchor.getBoundingClientRect();
     const scale = win.offsetWidth ? w.width / win.offsetWidth : 1;
-    const top = (a.top - w.top) / scale;
+    const top = Math.min((a.top - w.top) / scale, win.offsetHeight - 14);
     const bottom = (a.bottom - w.top) / scale;
     const roomBelow = win.offsetHeight - bottom - 14;
     const roomAbove = top - 14;
@@ -1764,7 +1810,7 @@
     const room = isBelow ? roomBelow : roomAbove;
     const list = el.querySelector('.po-list');
 
-    if (el.offsetHeight > room) list.style.maxHeight = Math.max(120, list.offsetHeight - (el.offsetHeight - room)) + 'px';
+    list.style.maxHeight = Math.max(120, Math.min(390, room - (el.offsetHeight - list.offsetHeight))) + 'px';
 
     el.style.left = Math.max(10, Math.min((a.left - w.left) / scale, win.offsetWidth - el.offsetWidth - 10)) + 'px';
 
@@ -1812,37 +1858,49 @@
     const taken = m.kind === 'day' ? dayPools(st.day).map(p => p.pool) : e ? Object.keys(poolsOf(selectedLevel(e))).map(Number) : [];
     const words = m.q.toLowerCase().split(/\s+/).filter(w => w);
     // "pool 12" finds pool 12 in English and in the tab's language.
-    const text = pool => ['pool ' + pool, Lf('Pool {0}', pool)].concat((m.index[pool] || []).map(x => x.name)).join(' ').toLowerCase();
+    const text = pool => m.texts[pool] || (m.texts[pool] = ['pool ' + pool, Lf('Pool {0}', pool)].concat((m.index[pool] || []).map(x => x.name)).join(' ').toLowerCase());
     const pools = st.allPools.filter(pool => taken.indexOf(pool) < 0 && words.every(w => text(pool).indexOf(w) >= 0));
     const isUseful = m.kind === 'day' ? pool => !!m.index[pool] : pool => menuRuns(pool).length > 0;
 
     return { useful: pools.filter(isUseful), rest: pools.filter(pool => !isUseful(pool)) };
   }
 
-  function menuOrder() {
+  // The menu's rows: each group's heading, then its pools.
+  function menuRows() {
+    const isDay = st.menu.kind === 'day';
     const g = menuGroups();
+    const head = (en, note) => '<div class="po-sec">' + L(en) + (note ? '<small>' + L(note) + '</small>' : '') + '</div>';
+    const rows = [];
 
-    return g.useful.concat(g.rest);
+    if (g.useful.length) rows.push({ heading: isDay ? head('Pools with rewards') : head('In the day draw') });
+
+    g.useful.forEach(pool => rows.push({ pool }));
+
+    if (g.rest.length) {
+      rows.push({
+        heading: isDay ? head('Empty pools', 'These have no rewards in them yet.') :
+          head('Not in the day draw', 'A reward that is only in these never shows up.')
+      });
+    }
+
+    g.rest.forEach(pool => rows.push({ pool }));
+
+    return rows;
   }
 
-  function menuListHtml() {
+  function drawMenuList(isNew) {
     const m = st.menu;
-    const g = menuGroups();
-    const count = g.useful.length + g.rest.length;
 
-    m.at = Math.max(0, Math.min(m.at, count - 1));
+    if (isNew) m.rows = menuRows();
 
-    if (!count) return '<div class="po-none">' + L('No pool matches.') + '</div>';
+    const pools = m.rows.filter(r => r.pool);
 
-    const isDay = m.kind === 'day';
-    const head = (en, noteEn) => '<div class="po-sec">' + L(en) + (noteEn ? '<small>' + L(noteEn) + '</small>' : '') + '</div>';
-    const useful = g.useful.map((pool, k) => poolOptionHtml(pool, k === m.at)).join('');
-    const rest = g.rest.map((pool, k) => poolOptionHtml(pool, g.useful.length + k === m.at)).join('');
-    const usefulHead = isDay ? head('POOLS WITH REWARDS') : head('IN THE DAY DRAW');
-    const restHead = isDay ? head('EMPTY POOLS', 'These have no rewards in them yet.') :
-      head('NOT IN THE DAY DRAW', 'A reward that is only in these never shows up.');
+    m.at = Math.max(0, Math.min(m.at, pools.length - 1));
 
-    return (useful ? usefulHead + useful : '') + (rest ? restHead + rest : '');
+    const at = pools.length ? pools[m.at].pool : 0;
+    const row = i => m.rows.length ? m.rows[i].heading || poolOptionHtml(m.rows[i].pool, m.rows[i].pool === at) : '<div class="po-none">' + L('No pool matches.') + '</div>';
+
+    drawPaged(st.menuEl.querySelector('.po-list'), m.rows.length || 1, row, { isNew, upTo: m.rows.findIndex(r => r.pool === at) });
   }
 
   function poolOptionHtml(pool, isAt) {
@@ -1863,7 +1921,7 @@
 
     if (!list) return;
 
-    list.innerHTML = menuListHtml();
+    drawMenuList(false);
 
     const at = list.querySelector('.is-at');
 
@@ -1880,8 +1938,7 @@
 
     st.menu.q = ev.target.value;
     st.menu.at = 0;
-    renderMenuList();
-    st.menuEl.querySelector('.po-list').scrollTop = 0;
+    drawMenuList(true);
   }
 
   function onMenuKey(ev) {
@@ -1903,9 +1960,9 @@
     } else if (ev.key === 'Enter') {
       ev.preventDefault();
 
-      const pool = menuOrder()[st.menu.at];
+      const row = st.menu.rows.filter(r => r.pool)[st.menu.at];
 
-      if (pool) addPool(pool);
+      if (row) addPool(row.pool);
     }
   }
 
@@ -1932,7 +1989,8 @@
     if (!win || !cat.icons.length) return;
 
     closeIcons();
-    st.iconsEl = h('<div class="mr-icons" data-own="">' + iconsHtml() + '</div>');
+    st.iconsEl = h('<div class="mr-icons" data-own=""></div>');
+    fillIcons(st.iconsEl);
     st.iconsEl.addEventListener('click', onClick);
     win.appendChild(st.iconsEl);
 
@@ -2186,7 +2244,7 @@
     render();
   }
 
-  // The id lists are written when you leave the field, so SAVE lights up while you type.
+  // The id lists are written when you leave the field, so Save lights up while you type.
   function onTabInput(ev) {
     if (ev.target.getAttribute('data-a') === 'ids') refreshSaved(true);
     else onInput(ev);
@@ -2266,6 +2324,7 @@
 
     load();
     render();
+    fitHeight();
     watchHeight();
     watchPresses();
   }
@@ -2369,9 +2428,9 @@
   const searchExtra = e => range(e.levels.length).map(i => levelNameOf(e, i, 'en') + ' ' + levelNameOf(e, i, 'zh')).join(' ');
 
   Object.assign(T, {
-    CSS, PREFIX, SCOPES, STYLE_ID, actionsHtml, allIds, buildEntries, canEditGives, closeMenus, dayHtml, detailHtml, editText,
+    cls: 'mr', listView, levelParts, CSS, PREFIX, SCOPES, STYLE_ID, actionsHtml, allIds, buildEntries, canEditGives, closeMenus, dayHtml, detailHtml, editText,
     effectValues, firstTpl, footer, ghostOf, givesHtml, isAvailable, levelTableHtml, levelsHtml, lookHtml, mainPools, makeGive,
-    offeredHtml, outEntry, pickerHead, poolIndex, poolsHtml, previewHtml, render, rowsHtml, searchExtra, srcTag, st, testDraw,
+    offeredHtml, outEntry, pickerHead, poolIndex, poolsHtml, previewHtml, render, searchExtra, srcTag, st, testDraw,
     textHtml, toast, tplValues, whyHtml, writeGive
   });
 

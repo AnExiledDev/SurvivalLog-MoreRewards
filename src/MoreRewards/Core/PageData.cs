@@ -13,8 +13,8 @@ namespace MoreRewards.Core;
 /// <param name="IsEarly">Its needs are not met yet, so the price is doubled.</param>
 public sealed record ShopRow(int Id, string Name, string Desc, string Icon, int Cost, int Price, string? Why, RewardLife Life, string Category, bool IsEarly);
 
-/// <summary>A ban as the ban list shows it: the rewards it keeps away, by name, and what removing it pays back.</summary>
-public sealed record BanRow(int Head, IReadOnlyList<string> Names, int Refund);
+/// <summary>A ban as the ban list shows it: the rewards it keeps away, by name, the first one's picture, and what removing it pays back.</summary>
+public sealed record BanRow(int Head, IReadOnlyList<string> Names, string Icon, int Refund);
 
 public enum SettingKind
 {
@@ -26,11 +26,12 @@ public enum SettingKind
 /// <summary>A setting as the rewards screen's settings show it.</summary>
 /// <param name="Key">"Section.Key", what the page sends back to change it.</param>
 /// <param name="Value">The value now, as the config file writes it.</param>
+/// <param name="Default">The value a new config file starts with.</param>
 /// <param name="Options">The names a <see cref="SettingKind.Choice"/> can take.</param>
 /// <param name="Desc">The description in the game's language.</param>
 /// <param name="IsRestart">A change waits for the next game start.</param>
 /// <param name="IsShown">False while the setting it depends on is off.</param>
-public sealed record SettingRow(string Key, string Section, string Name, SettingKind Kind, string Value, int Min, int Max, IReadOnlyList<string> Options, string Desc, bool IsRestart, bool IsShown);
+public sealed record SettingRow(string Key, string Section, string Name, SettingKind Kind, string Value, string Default, int Min, int Max, IReadOnlyList<string> Options, string Desc, bool IsRestart, bool IsShown);
 
 /// <summary>What the page is told when the rewards screen opens, so it can draw the mod's buttons.</summary>
 /// <param name="InterestRate">The fraction of the points held that is paid as interest when the day ends.</param>
@@ -56,8 +57,8 @@ public static class PageData
     public static string ShopCall(IReadOnlyList<ShopRow> rows, int points, int? leftToday, int rise, Language language) =>
         ShopOf(rows).Call(points, leftToday, rise, language);
 
-    public static string BansCall(IReadOnlyList<BanRow> rows, int refundPercent, Language language) =>
-        "window.__slmorerewards && window.__slmorerewards.bans(" + Bans(rows, refundPercent, language) + ")";
+    public static string BansCall(IReadOnlyList<BanRow> rows, int refundPercent, int freeLeft, Language language) =>
+        "window.__slmorerewards && window.__slmorerewards.bans(" + Bans(rows, refundPercent, freeLeft, language) + ")";
 
     public static string SettingsCall(IReadOnlyList<SettingRow> rows, Language language) =>
         "window.__slmorerewards && window.__slmorerewards.settings(" + Settings(rows, language) + ")";
@@ -102,10 +103,12 @@ public static class PageData
     }
 
     /// <param name="refundPercent">The share of a ban's cost that removing it pays back, in percent.</param>
-    public static string Bans(IReadOnlyList<BanRow> rows, int refundPercent, Language language) =>
+    /// <param name="freeLeft">How many bans cost nothing before the next one is paid for.</param>
+    public static string Bans(IReadOnlyList<BanRow> rows, int refundPercent, int freeLeft, Language language) =>
         "{\"lang\":" + Text(LanguageCode(language)) +
         ",\"refund\":" + refundPercent +
-        ",\"rows\":[" + string.Join(",", rows.Select(row => "{\"id\":" + row.Head + ",\"names\":[" + string.Join(",", row.Names.Select(Text)) + "],\"refund\":" + row.Refund + "}")) + "]}";
+        ",\"free\":" + freeLeft +
+        ",\"rows\":[" + string.Join(",", rows.Select(row => "{\"id\":" + row.Head + ",\"names\":[" + string.Join(",", row.Names.Select(Text)) + "],\"icon\":" + Text(row.Icon) + ",\"refund\":" + row.Refund + "}")) + "]}";
 
     public static string Settings(IReadOnlyList<SettingRow> rows, Language language) =>
         "{\"lang\":" + Text(LanguageCode(language)) + ",\"rows\":[" + string.Join(",", rows.Select(Setting)) + "]}";
@@ -162,6 +165,7 @@ public static class PageData
         ",\"name\":" + Text(row.Name) +
         ",\"kind\":" + Text(row.Kind.ToString().ToLowerInvariant()) +
         ",\"value\":" + Text(row.Value) +
+        ",\"standard\":" + Text(row.Default) +
         ",\"min\":" + row.Min +
         ",\"max\":" + row.Max +
         ",\"options\":[" + string.Join(",", row.Options.Select(Text)) + "]" +

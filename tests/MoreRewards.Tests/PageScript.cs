@@ -24,10 +24,11 @@ internal sealed class PageScript
         Install();
     }
 
-    /// <summary>What the plugin sends when the page answers that the script is missing: the Toolkit's text.js, then page.js.</summary>
+    /// <summary>What the plugin sends when the page answers that the script is missing: the Toolkit's text.js and look.js, then page.js.</summary>
     public void Install()
     {
         _engine.Execute(Resource("ExiledToolkit.text.js"));
+        _engine.Execute(Resource("ExiledToolkit.look.js"));
         _engine.Execute(Resource("MoreRewards.page.js"));
     }
 

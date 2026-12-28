@@ -112,8 +112,8 @@ internal sealed class RewardPage
     /// <summary>The web view's callback; it only stores the answer for the next frame.</summary>
     private void TakeReply(string? result) => Interlocked.Exchange(ref _reply, result ?? "");
 
-    /// <summary>page.js, after the Toolkit's text.js, which it shows its words with.</summary>
-    private string Script() => _script ??= Read(typeof(WebPage).Assembly, WebPage.Text) + "\n;" + Read(typeof(RewardPage).Assembly, ScriptResource);
+    /// <summary>page.js, after the Toolkit's text.js and look.js, which it shows its words with and draws its windows with.</summary>
+    private string Script() => _script ??= Read(typeof(WebPage).Assembly, WebPage.Text) + "\n;" + Read(typeof(WebPage).Assembly, WebPage.Look) + "\n;" + Read(typeof(RewardPage).Assembly, ScriptResource);
 
     private static string Read(Assembly assembly, string resource)
     {

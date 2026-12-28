@@ -229,9 +229,9 @@ internal sealed class RewardActions
     private void SendBans()
     {
         var settings = LiveScreen.Settings;
-        var rows = Bans().Select(ban => new BanRow(ban.Head, ban.Members.Select(_catalog.NameOf).ToList(), BanRefund.Of(ban, settings.BanCost, settings.UnbanRefund))).ToList();
+        var rows = Bans().Select(ban => new BanRow(ban.Head, ban.Members.Select(_catalog.NameOf).ToList(), _catalog.IconOf(ban.Head), BanRefund.Of(ban, settings.BanCost, settings.UnbanRefund))).ToList();
 
-        _page.Send(PageData.BansCall(rows, settings.UnbanRefund, CurrentLanguage()));
+        _page.Send(PageData.BansCall(rows, settings.UnbanRefund, LiveScreen.FreeBansLeft, CurrentLanguage()));
     }
 
     /// <summary>The ban's rewards can be offered again from the next draw, and part of what it cost comes back.</summary>

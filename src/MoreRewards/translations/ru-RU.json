@@ -22,19 +22,19 @@
       }
     },
     "MoreRewards.RewardsTabTexts.ReadsAt.One": {
-      "en": "HOW IT READS AT {0} LEVEL",
+      "en": "How it reads at {0} level",
       "zh": "显示效果：{0}级",
-      "text": "ТАК ВЫГЛЯДИТ НА УРОВНЕ {0}"
+      "text": "Так выглядит на уровне {0}"
     },
     "MoreRewards.RewardsTabTexts.ReadsAt.Many": {
-      "en": "HOW IT READS AT {0} LEVELS",
+      "en": "How it reads at {0} levels",
       "zh": "显示效果：{0}级",
-      "text": "ТАК ВЫГЛЯДИТ НА УРОВНЕ {0}",
+      "text": "Так выглядит на уровне {0}",
       "counts": {
-        "one": "ТАК ВЫГЛЯДИТ НА УРОВНЕ {0}",
-        "few": "ТАК ВЫГЛЯДИТ НА УРОВНЕ {0}",
-        "many": "ТАК ВЫГЛЯДИТ НА УРОВНЕ {0}",
-        "other": "ТАК ВЫГЛЯДИТ НА УРОВНЕ {0}"
+        "one": "Так выглядит на уровне {0}",
+        "few": "Так выглядит на уровне {0}",
+        "many": "Так выглядит на уровне {0}",
+        "other": "Так выглядит на уровне {0}"
       }
     },
     "MoreRewards.RewardsTabTexts.Rewards.One": {
@@ -193,20 +193,20 @@
       "zh": "游戏没有发来每日抽取表。",
       "text": "Игра не прислала таблицу дней."
     },
-    "MoreRewards.RewardsTabTexts.Screen.DAYS": {
-      "en": "DAYS",
+    "MoreRewards.RewardsTabTexts.Screen.Days": {
+      "en": "Days",
       "zh": "天数",
-      "text": "ДНИ"
+      "text": "Дни"
     },
     "MoreRewards.RewardsTabTexts.Screen.After the last day, the game keeps using the last one.": {
       "en": "After the last day, the game keeps using the last one.",
       "zh": "最后一天之后，游戏一直用最后一天的设置。",
       "text": "После последнего дня игра продолжает использовать последний."
     },
-    "MoreRewards.RewardsTabTexts.Screen.BIGGEST": {
-      "en": "BIGGEST",
+    "MoreRewards.RewardsTabTexts.Screen.Biggest": {
+      "en": "Biggest",
       "zh": "最大",
-      "text": "САМЫЙ БОЛЬШОЙ"
+      "text": "Самый большой"
     },
     "MoreRewards.RewardsTabTexts.Screen.empty": {
       "en": "empty",
@@ -238,35 +238,35 @@
       "zh": "移除",
       "text": "Убрать"
     },
-    "MoreRewards.RewardsTabTexts.Screen.ADD A POOL": {
-      "en": "ADD A POOL",
+    "MoreRewards.RewardsTabTexts.Screen.Add a pool": {
+      "en": "Add a pool",
       "zh": "添加卡池",
-      "text": "ДОБАВИТЬ ПУЛ"
+      "text": "Добавить пул"
     },
-    "MoreRewards.RewardsTabTexts.Screen.BACK TO THE GAME'S": {
-      "en": "BACK TO THE GAME'S",
+    "MoreRewards.RewardsTabTexts.Screen.Back to the game's": {
+      "en": "Back to the game's",
       "zh": "恢复游戏原设",
-      "text": "ВЕРНУТЬ КАК В ИГРЕ"
+      "text": "Вернуть как в игре"
     },
     "MoreRewards.RewardsTabTexts.Screen.No pools, so this day offers nothing.": {
       "en": "No pools, so this day offers nothing.",
       "zh": "没有卡池，这一天什么都不会出现。",
       "text": "Пулов нет, поэтому в этот день ничего не предлагается."
     },
-    "MoreRewards.RewardsTabTexts.Screen.TEST DRAW": {
-      "en": "TEST DRAW",
+    "MoreRewards.RewardsTabTexts.Screen.Test draw": {
+      "en": "Test draw",
       "zh": "试抽",
-      "text": "ПРОБНЫЙ РОЗЫГРЫШ"
+      "text": "Пробный розыгрыш"
     },
     "MoreRewards.RewardsTabTexts.Screen.Uses the pools and weights in this tab, unsaved changes too, and the first and last days. It does not know what you own, your character or your needs, so the game may skip some of these.": {
       "en": "Uses the pools and weights in this tab, unsaved changes too, and the first and last days. It does not know what you own, your character or your needs, so the game may skip some of these.",
       "zh": "使用本页的卡池和权重，包括没保存的修改，也看开始和最后一天。它不知道你拥有什么、你的角色和条件，所以游戏可能会跳过其中一些。",
       "text": "Использует пулы и веса из этой вкладки, включая несохранённые изменения, а также первый и последний дни. Он не знает, что у вас уже есть, какой у вас персонаж и что вам нужно, поэтому игра может пропустить часть из них."
     },
-    "MoreRewards.RewardsTabTexts.Screen.DRAW": {
-      "en": "DRAW",
+    "MoreRewards.RewardsTabTexts.Screen.Draw": {
+      "en": "Draw",
       "zh": "抽取",
-      "text": "ТЯНУТЬ"
+      "text": "Тянуть"
     },
     "MoreRewards.RewardsTabTexts.Screen.At the end of this day the game goes down this list in order and draws that many rewards from each pool, never the same one twice. It keeps the first 3, so a pool lower down only comes up when the ones above come up short.": {
       "en": "At the end of this day the game goes down this list in order and draws that many rewards from each pool, never the same one twice. It keeps the first 3, so a pool lower down only comes up when the ones above come up short.",
@@ -333,45 +333,45 @@
       "zh": "正在读取奖励...",
       "text": "Чтение наград..."
     },
-    "MoreRewards.RewardsTabTexts.Screen.END-OF-DAY REWARDS": {
-      "en": "END-OF-DAY REWARDS",
+    "MoreRewards.RewardsTabTexts.Screen.End-of-day rewards": {
+      "en": "End-of-day rewards",
       "zh": "每日奖励",
-      "text": "НАГРАДЫ В КОНЦЕ ДНЯ"
+      "text": "Награды в конце дня"
     },
     "MoreRewards.RewardsTabTexts.Screen.What each reward costs, its levels, what it gives and the pools it comes from. Saving applies at once.": {
       "en": "What each reward costs, its levels, what it gives and the pools it comes from. Saving applies at once.",
       "zh": "每个奖励的消耗、等级、效果和所在卡池。保存后立即生效。",
       "text": "Цена каждой награды, её уровни, что она даёт и из каких пулов выпадает. Сохранение действует сразу."
     },
-    "MoreRewards.RewardsTabTexts.Screen.DISCARD": {
-      "en": "DISCARD",
+    "MoreRewards.RewardsTabTexts.Screen.Discard": {
+      "en": "Discard",
       "zh": "放弃",
-      "text": "ОТМЕНИТЬ"
+      "text": "Отменить"
     },
-    "MoreRewards.RewardsTabTexts.Screen.SAVE": {
-      "en": "SAVE",
+    "MoreRewards.RewardsTabTexts.Screen.Save": {
+      "en": "Save",
       "zh": "保存",
-      "text": "СОХРАНИТЬ"
+      "text": "Сохранить"
     },
-    "MoreRewards.RewardsTabTexts.Screen.CHANGED {0}": {
-      "en": "CHANGED {0}",
+    "MoreRewards.RewardsTabTexts.Screen.Changed {0}": {
+      "en": "Changed {0}",
       "zh": "已修改 {0}",
-      "text": "ИЗМЕНЕНО {0}"
+      "text": "Изменено {0}"
     },
-    "MoreRewards.RewardsTabTexts.Screen.ALL REWARDS {0}": {
-      "en": "ALL REWARDS {0}",
+    "MoreRewards.RewardsTabTexts.Screen.All rewards {0}": {
+      "en": "All rewards {0}",
       "zh": "全部奖励 {0}",
-      "text": "ВСЕ НАГРАДЫ {0}"
+      "text": "Все награды {0}"
     },
-    "MoreRewards.RewardsTabTexts.Screen.DAY DRAW {0}": {
-      "en": "DAY DRAW {0}",
+    "MoreRewards.RewardsTabTexts.Screen.Day draw {0}": {
+      "en": "Day draw {0}",
       "zh": "每日抽取 {0}",
-      "text": "РОЗЫГРЫШ ДНЯ {0}"
+      "text": "Розыгрыш дня {0}"
     },
-    "MoreRewards.RewardsTabTexts.Screen.NEW REWARD": {
-      "en": "NEW REWARD",
-      "zh": "新建奖励",
-      "text": "НОВАЯ НАГРАДА"
+    "MoreRewards.RewardsTabTexts.Screen.New reward": {
+      "en": "New reward",
+      "zh": "新奖励",
+      "text": "Новая награда"
     },
     "MoreRewards.RewardsTabTexts.Screen.The rewards file could not be read, so this tab will not save over it. Fix or delete MoreRewards.Rewards.json, then restart the game.": {
       "en": "The rewards file could not be read, so this tab will not save over it. Fix or delete MoreRewards.Rewards.json, then restart the game.",
@@ -383,30 +383,30 @@
       "zh": "还没有改过任何奖励。",
       "text": "Вы ещё не меняли награды."
     },
-    "MoreRewards.RewardsTabTexts.Screen.SHOW ALL REWARDS": {
-      "en": "SHOW ALL REWARDS",
+    "MoreRewards.RewardsTabTexts.Screen.Show all rewards": {
+      "en": "Show all rewards",
       "zh": "查看全部奖励",
-      "text": "ПОКАЗАТЬ ВСЕ НАГРАДЫ"
+      "text": "Показать все награды"
     },
-    "MoreRewards.RewardsTabTexts.Screen.ALL REWARDS": {
-      "en": "ALL REWARDS",
+    "MoreRewards.RewardsTabTexts.Screen.All rewards": {
+      "en": "All rewards",
       "zh": "全部奖励",
-      "text": "ВСЕ НАГРАДЫ"
+      "text": "Все награды"
     },
-    "MoreRewards.RewardsTabTexts.Screen.CHANGED": {
-      "en": "CHANGED",
+    "MoreRewards.RewardsTabTexts.Screen.Changed": {
+      "en": "Changed",
       "zh": "已修改",
-      "text": "ИЗМЕНЕНО"
+      "text": "Изменено"
     },
-    "MoreRewards.RewardsTabTexts.Screen.MORE REWARDS": {
-      "en": "MORE REWARDS",
+    "MoreRewards.RewardsTabTexts.Screen.More Rewards": {
+      "en": "More Rewards",
       "zh": "更多奖励",
-      "text": "БОЛЬШЕ НАГРАД"
+      "text": "Больше наград"
     },
-    "MoreRewards.RewardsTabTexts.Screen.NEW": {
-      "en": "NEW",
+    "MoreRewards.RewardsTabTexts.Screen.New": {
+      "en": "New",
       "zh": "新",
-      "text": "НОВАЯ"
+      "text": "Новая"
     },
     "MoreRewards.RewardsTabTexts.Screen.Switch your changes on or off": {
       "en": "Switch your changes on or off",
@@ -468,35 +468,35 @@
       "zh": "此奖励由游戏的代码运行，没有可显示的效果。添加的效果会额外生效。",
       "text": "Эту награду обрабатывает код игры, поэтому показать нечего. Любой добавленный эффект работает поверх неё."
     },
-    "MoreRewards.RewardsTabTexts.Screen.LOOK": {
-      "en": "LOOK",
+    "MoreRewards.RewardsTabTexts.Screen.Look": {
+      "en": "Look",
       "zh": "外观",
-      "text": "ВИД"
+      "text": "Вид"
     },
     "MoreRewards.RewardsTabTexts.Screen.Icon and name": {
       "en": "Icon and name",
       "zh": "图标和名称",
       "text": "Значок и название"
     },
-    "MoreRewards.RewardsTabTexts.Screen.CHANGE": {
-      "en": "CHANGE",
+    "MoreRewards.RewardsTabTexts.Screen.Change": {
+      "en": "Change",
       "zh": "更换",
-      "text": "ИЗМЕНИТЬ"
+      "text": "Изменить"
     },
     "MoreRewards.RewardsTabTexts.Screen.Name": {
       "en": "Name",
       "zh": "名称",
       "text": "Название"
     },
-    "MoreRewards.RewardsTabTexts.Screen.GAME": {
-      "en": "GAME",
+    "MoreRewards.RewardsTabTexts.Screen.Game": {
+      "en": "Game",
       "zh": "游戏",
-      "text": "ИГРА"
+      "text": "Игра"
     },
-    "MoreRewards.RewardsTabTexts.Screen.WHAT IT GIVES": {
-      "en": "WHAT IT GIVES",
+    "MoreRewards.RewardsTabTexts.Screen.What it gives": {
+      "en": "What it gives",
       "zh": "效果",
-      "text": "ЧТО ДАЁТ"
+      "text": "Что даёт"
     },
     "MoreRewards.RewardsTabTexts.Screen.Effects from the game and More Rewards": {
       "en": "Effects from the game and More Rewards",
@@ -508,15 +508,15 @@
       "zh": "还没有效果。奖励至少需要一个效果。",
       "text": "Пока ничего. У награды должен быть хотя бы один эффект."
     },
-    "MoreRewards.RewardsTabTexts.Screen.CHOOSE WHAT IT GIVES": {
-      "en": "CHOOSE WHAT IT GIVES",
+    "MoreRewards.RewardsTabTexts.Screen.Choose what it gives": {
+      "en": "Choose what it gives",
       "zh": "选择效果",
-      "text": "ВЫБРАТЬ, ЧТО ДАЁТ"
+      "text": "Выбрать, что даёт"
     },
-    "MoreRewards.RewardsTabTexts.Screen.ADD ANOTHER EFFECT": {
-      "en": "ADD ANOTHER EFFECT",
+    "MoreRewards.RewardsTabTexts.Screen.Add another effect": {
+      "en": "Add another effect",
       "zh": "再添加一个效果",
-      "text": "ДОБАВИТЬ ЕЩЁ ЭФФЕКТ"
+      "text": "Добавить ещё эффект"
     },
     "MoreRewards.RewardsTabTexts.Screen.this level": {
       "en": "this level",
@@ -528,8 +528,8 @@
       "zh": "游戏里每一级都是单独的奖励，有自己的名称、描述和消耗。玩家拥有前一级后，才会出现下一级。",
       "text": "В игре каждый уровень является отдельной наградой со своим названием, текстом и ценой. Уровень выпадает, только когда у игрока есть уровень ниже."
     },
-    "MoreRewards.RewardsTabTexts.Screen.The game's levels above Lv.{0} are switched off, so they are never offered. + LEVEL puts them back.": {
-      "en": "The game's levels above Lv.{0} are switched off, so they are never offered. + LEVEL puts them back.",
+    "MoreRewards.RewardsTabTexts.Screen.The game's levels above Lv.{0} are switched off, so they are never offered. + Level puts them back.": {
+      "en": "The game's levels above Lv.{0} are switched off, so they are never offered. + Level puts them back.",
       "zh": "游戏在 Lv.{0} 以上的等级已关闭，不会再出现。点「+ 等级」可以加回来。",
       "text": "Уровни игры выше Lv.{0} выключены, поэтому никогда не выпадают. + УРОВЕНЬ возвращает их."
     },
@@ -543,15 +543,15 @@
       "zh": "权重",
       "text": "вес"
     },
-    "MoreRewards.RewardsTabTexts.Screen.ADD TO A POOL": {
-      "en": "ADD TO A POOL",
+    "MoreRewards.RewardsTabTexts.Screen.Add to a pool": {
+      "en": "Add to a pool",
       "zh": "加入卡池",
-      "text": "ДОБАВИТЬ В ПУЛ"
+      "text": "Добавить в пул"
     },
-    "MoreRewards.RewardsTabTexts.Screen.USE THESE POOLS FOR EVERY LEVEL": {
-      "en": "USE THESE POOLS FOR EVERY LEVEL",
+    "MoreRewards.RewardsTabTexts.Screen.Use these pools for every level": {
+      "en": "Use these pools for every level",
       "zh": "所有等级使用这些卡池",
-      "text": "ЭТИ ПУЛЫ ДЛЯ ВСЕХ УРОВНЕЙ"
+      "text": "Эти пулы для всех уровней"
     },
     "MoreRewards.RewardsTabTexts.Screen.Not in any pool, so the game never offers this level.": {
       "en": "Not in any pool, so the game never offers this level.",
@@ -568,10 +568,10 @@
       "zh": "「任何一天」还会把它以权重 {0} 加入卡池 {1}。这些是每天最大的卡池。",
       "text": "«Любой день» также кладёт её в пулы {1} с весом {0}. Это самые большие пулы каждого дня."
     },
-    "MoreRewards.RewardsTabTexts.Screen.POOLS (Lv.{0})": {
-      "en": "POOLS (Lv.{0})",
+    "MoreRewards.RewardsTabTexts.Screen.Pools (Lv.{0})": {
+      "en": "Pools (Lv.{0})",
       "zh": "卡池 (Lv.{0})",
-      "text": "ПУЛЫ (Lv.{0})"
+      "text": "Пулы (Lv.{0})"
     },
     "MoreRewards.RewardsTabTexts.Screen.Where the game draws it from. A higher weight comes up more often.": {
       "en": "Where the game draws it from. A higher weight comes up more often.",
@@ -633,10 +633,10 @@
       "zh": "游戏设定",
       "text": "Задаётся игрой"
     },
-    "MoreRewards.RewardsTabTexts.Screen.WHEN IT IS OFFERED": {
-      "en": "WHEN IT IS OFFERED",
+    "MoreRewards.RewardsTabTexts.Screen.When it is offered": {
+      "en": "When it is offered",
       "zh": "出现条件",
-      "text": "КОГДА ПРЕДЛАГАЕТСЯ"
+      "text": "Когда предлагается"
     },
     "MoreRewards.RewardsTabTexts.Screen.When the game can offer it, and to whom.": {
       "en": "When the game can offer it, and to whom.",
@@ -743,10 +743,10 @@
       "zh": "拥有后还会出现，可以再次购买",
       "text": "Можно предлагать и покупать снова, когда она уже есть"
     },
-    "MoreRewards.RewardsTabTexts.Screen.TEXT THE PLAYER SEES": {
-      "en": "TEXT THE PLAYER SEES",
+    "MoreRewards.RewardsTabTexts.Screen.Text the player sees": {
+      "en": "Text the player sees",
       "zh": "玩家看到的文字",
-      "text": "ТЕКСТ ДЛЯ ИГРОКА"
+      "text": "Текст для игрока"
     },
     "MoreRewards.RewardsTabTexts.Screen.Description (Lv.{0})": {
       "en": "Description (Lv.{0})",
@@ -778,15 +778,15 @@
       "zh": "留空则使用游戏原文（灰色显示）。",
       "text": "Пустые поля используют текст игры, показанный серым."
     },
-    "MoreRewards.RewardsTabTexts.Screen.DELETE THIS REWARD": {
-      "en": "DELETE THIS REWARD",
+    "MoreRewards.RewardsTabTexts.Screen.Delete this reward": {
+      "en": "Delete this reward",
       "zh": "删除此奖励",
-      "text": "УДАЛИТЬ ЭТУ НАГРАДУ"
+      "text": "Удалить эту награду"
     },
-    "MoreRewards.RewardsTabTexts.Screen.RESET THIS REWARD": {
-      "en": "RESET THIS REWARD",
+    "MoreRewards.RewardsTabTexts.Screen.Reset this reward": {
+      "en": "Reset this reward",
       "zh": "重置此奖励",
-      "text": "СБРОСИТЬ ЭТУ НАГРАДУ"
+      "text": "Сбросить эту награду"
     },
     "MoreRewards.RewardsTabTexts.Screen.Unsaved changes": {
       "en": "Unsaved changes",
@@ -813,10 +813,10 @@
       "zh": "按名称、效果或使用它的奖励搜索...",
       "text": "Поиск по названию, действию или награде, которая его использует..."
     },
-    "MoreRewards.RewardsTabTexts.Screen.ALL": {
-      "en": "ALL",
+    "MoreRewards.RewardsTabTexts.Screen.All": {
+      "en": "All",
       "zh": "全部",
-      "text": "ВСЕ"
+      "text": "Все"
     },
     "MoreRewards.RewardsTabTexts.Screen.Close": {
       "en": "Close",
@@ -838,20 +838,20 @@
       "zh": "此效果没有数值，所以只有此效果的奖励每级都一样。",
       "text": "У этого эффекта нет чисел, поэтому награда только с ним одинакова на всех уровнях."
     },
-    "MoreRewards.RewardsTabTexts.Screen.NUMBERS IT TAKES": {
-      "en": "NUMBERS IT TAKES",
+    "MoreRewards.RewardsTabTexts.Screen.Numbers it takes": {
+      "en": "Numbers it takes",
       "zh": "数值",
-      "text": "КАКИЕ ЧИСЛА БЕРЁТ"
+      "text": "Какие числа берёт"
     },
-    "MoreRewards.RewardsTabTexts.Screen.REWARDS THAT USE IT": {
-      "en": "REWARDS THAT USE IT",
+    "MoreRewards.RewardsTabTexts.Screen.Rewards that use it": {
+      "en": "Rewards that use it",
       "zh": "使用它的奖励",
-      "text": "НАГРАДЫ С НИМ"
+      "text": "Награды с ним"
     },
-    "MoreRewards.RewardsTabTexts.Screen.NOTES": {
-      "en": "NOTES",
+    "MoreRewards.RewardsTabTexts.Screen.Notes": {
+      "en": "Notes",
       "zh": "提示",
-      "text": "ЗАМЕТКИ"
+      "text": "Заметки"
     },
     "MoreRewards.RewardsTabTexts.Screen.Search by pool number or a reward in it": {
       "en": "Search by pool number or a reward in it",
@@ -868,30 +868,30 @@
       "zh": "没有匹配的卡池。",
       "text": "Подходящих пулов нет."
     },
-    "MoreRewards.RewardsTabTexts.Screen.POOLS WITH REWARDS": {
-      "en": "POOLS WITH REWARDS",
+    "MoreRewards.RewardsTabTexts.Screen.Pools with rewards": {
+      "en": "Pools with rewards",
       "zh": "有奖励的卡池",
-      "text": "ПУЛЫ С НАГРАДАМИ"
+      "text": "Пулы с наградами"
     },
-    "MoreRewards.RewardsTabTexts.Screen.IN THE DAY DRAW": {
-      "en": "IN THE DAY DRAW",
+    "MoreRewards.RewardsTabTexts.Screen.In the day draw": {
+      "en": "In the day draw",
       "zh": "在每日抽取中",
-      "text": "В РОЗЫГРЫШЕ ДНЯ"
+      "text": "В розыгрыше дня"
     },
-    "MoreRewards.RewardsTabTexts.Screen.EMPTY POOLS": {
-      "en": "EMPTY POOLS",
+    "MoreRewards.RewardsTabTexts.Screen.Empty pools": {
+      "en": "Empty pools",
       "zh": "空卡池",
-      "text": "ПУСТЫЕ ПУЛЫ"
+      "text": "Пустые пулы"
     },
     "MoreRewards.RewardsTabTexts.Screen.These have no rewards in them yet.": {
       "en": "These have no rewards in them yet.",
       "zh": "这些卡池里还没有奖励。",
       "text": "В них пока нет наград."
     },
-    "MoreRewards.RewardsTabTexts.Screen.NOT IN THE DAY DRAW": {
-      "en": "NOT IN THE DAY DRAW",
+    "MoreRewards.RewardsTabTexts.Screen.Not in the day draw": {
+      "en": "Not in the day draw",
       "zh": "不在每日抽取中",
-      "text": "НЕ В РОЗЫГРЫШЕ ДНЯ"
+      "text": "Не в розыгрыше дня"
     },
     "MoreRewards.RewardsTabTexts.Screen.A reward that is only in these never shows up.": {
       "en": "A reward that is only in these never shows up.",
@@ -907,6 +907,22 @@
       "en": "Empty",
       "zh": "空",
       "text": "Пусто"
+    },
+    "MoreRewards.RewardsTabTexts.Points.One": {
+      "en": "{0} point",
+      "zh": "{0} 点",
+      "text": "{0} очко"
+    },
+    "MoreRewards.RewardsTabTexts.Points.Many": {
+      "en": "{0} points",
+      "zh": "{0} 点",
+      "text": "{0} очков",
+      "counts": {
+        "one": "{0} очко",
+        "few": "{0} очка",
+        "many": "{0} очков",
+        "other": "{0} очка"
+      }
     },
     "MoreRewards.RewardsTabTexts.Screen.There is no free reward number left.": {
       "en": "There is no free reward number left.",
@@ -1061,16 +1077,6 @@
       "zh": "未保存：{0}",
       "text": "Не сохранено: {0}"
     },
-    "MoreRewards.Texts.Page.Lines.PERMANENT": {
-      "en": "PERMANENT",
-      "zh": "永久",
-      "text": "НАВСЕГДА"
-    },
-    "MoreRewards.Texts.Page.Lines.ONE-TIME": {
-      "en": "ONE-TIME",
-      "zh": "一次性",
-      "text": "РАЗОВАЯ"
-    },
     "MoreRewards.Texts.Page.Lines.Ban": {
       "en": "Ban",
       "zh": "禁用",
@@ -1101,11 +1107,6 @@
       "zh": "离开时换成现金：${0}",
       "text": "Деньги при уходе: ${0}"
     },
-    "MoreRewards.Texts.Page.Lines.SHOP": {
-      "en": "SHOP",
-      "zh": "商 店",
-      "text": "МАГАЗИН"
-    },
     "MoreRewards.Texts.Page.Lines.Prices now: card price {0}": {
       "en": "Prices now: card price {0}",
       "zh": "当前价格：卡片价格 {0}",
@@ -1125,11 +1126,6 @@
       "en": "Each purchase adds {0}, never resets",
       "zh": "每次购买再涨 {0}，不重置",
       "text": "Каждая покупка добавляет {0}, без сброса"
-    },
-    "MoreRewards.Texts.Page.Lines.purchases left today: {0}": {
-      "en": "purchases left today: {0}",
-      "zh": "今日还可购买 {0}",
-      "text": "покупок сегодня осталось: {0}"
     },
     "MoreRewards.Texts.Page.Lines.Search rewards by name or what they do": {
       "en": "Search rewards by name or what they do",
@@ -1151,11 +1147,6 @@
       "zh": "游戏可能给你的任何奖励都能在这里买到，今天不会出现的也可以。",
       "text": "Здесь можно купить любую награду, которую игра могла бы вам предложить, даже ту, что сегодня не выпала бы."
     },
-    "MoreRewards.Texts.Page.Lines.BUY": {
-      "en": "BUY",
-      "zh": "购买",
-      "text": "КУПИТЬ"
-    },
     "MoreRewards.Texts.Page.Lines.Needs another reward first: double price": {
       "en": "Needs another reward first: double price",
       "zh": "还没获得前置奖励：双倍价格",
@@ -1165,11 +1156,6 @@
       "en": "No reward matches.",
       "zh": "没有匹配的奖励。",
       "text": "Подходящих наград нет."
-    },
-    "MoreRewards.Texts.Page.Lines.BANS": {
-      "en": "BANS",
-      "zh": "禁用列表",
-      "text": "ЗАПРЕТЫ"
     },
     "MoreRewards.Texts.Page.Lines.Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.": {
       "en": "Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.",
@@ -1181,16 +1167,6 @@
       "zh": "本局没有禁用任何奖励。",
       "text": "В этой игре ничего не запрещено."
     },
-    "MoreRewards.Texts.Page.Lines.REMOVE": {
-      "en": "REMOVE",
-      "zh": "解除",
-      "text": "СНЯТЬ"
-    },
-    "MoreRewards.Texts.Page.Lines.SETTINGS": {
-      "en": "SETTINGS",
-      "zh": "设 置",
-      "text": "НАСТРОЙКИ"
-    },
     "MoreRewards.Texts.Page.Lines.More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.": {
       "en": "More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.",
       "zh": "更多奖励的设置。修改会保存并立即生效，标明需要重启的除外。",
@@ -1201,15 +1177,40 @@
       "zh": "重启游戏后生效",
       "text": "действует после перезапуска"
     },
-    "MoreRewards.Texts.Page.Lines.ON": {
-      "en": "ON",
-      "zh": "开",
-      "text": "ВКЛ."
+    "MoreRewards.Texts.Page.Lines.Purchases left today: {0}": {
+      "en": "Purchases left today: {0}",
+      "zh": "今日还可购买 {0}",
+      "text": "Покупок сегодня осталось: {0}"
     },
-    "MoreRewards.Texts.Page.Lines.OFF": {
-      "en": "OFF",
-      "zh": "关",
-      "text": "ВЫКЛ."
+    "MoreRewards.Texts.Page.Lines.Buy": {
+      "en": "Buy",
+      "zh": "购买",
+      "text": "Купить"
+    },
+    "MoreRewards.Texts.Page.Lines.Bans": {
+      "en": "Bans",
+      "zh": "禁用列表",
+      "text": "Запреты"
+    },
+    "MoreRewards.Texts.Page.Lines.Free bans left: {0}": {
+      "en": "Free bans left: {0}",
+      "zh": "剩余免费禁用次数：{0}",
+      "text": "Бесплатных запретов осталось: {0}"
+    },
+    "MoreRewards.Texts.Page.Lines.Remove": {
+      "en": "Remove",
+      "zh": "解除",
+      "text": "Снять"
+    },
+    "MoreRewards.Texts.Page.Lines.Settings": {
+      "en": "Settings",
+      "zh": "设置",
+      "text": "Настройки"
+    },
+    "MoreRewards.Texts.Page.Lines.Default: {0}": {
+      "en": "Default: {0}",
+      "zh": "默认：{0}",
+      "text": "По умолчанию: {0}"
     },
     "MoreRewards.Texts.Page.Sections.General": {
       "en": "General",
@@ -1331,43 +1332,6 @@
       "zh": "限时",
       "text": "Временная"
     },
-    "MoreRewards.Texts.Page.Counts.{0} DAYS.One": {
-      "en": "{0} DAY",
-      "zh": "持续{0}天",
-      "text": "{0} ДЕНЬ"
-    },
-    "MoreRewards.Texts.Page.Counts.{0} DAYS.Many": {
-      "en": "{0} DAYS",
-      "zh": "持续{0}天",
-      "text": "{0} ДНЕЙ",
-      "counts": {
-        "one": "{0} ДЕНЬ",
-        "few": "{0} ДНЯ",
-        "many": "{0} ДНЕЙ",
-        "other": "{0} ДНЯ"
-      }
-    },
-    "MoreRewards.Texts.Page.Counts.{0} HOURS.One": {
-      "en": "{0} HOUR",
-      "zh": "持续{0}小时",
-      "text": "{0} ЧАС"
-    },
-    "MoreRewards.Texts.Page.Counts.{0} HOURS.Many": {
-      "en": "{0} HOURS",
-      "zh": "持续{0}小时",
-      "text": "{0} ЧАСОВ",
-      "counts": {
-        "one": "{0} ЧАС",
-        "few": "{0} ЧАСА",
-        "many": "{0} ЧАСОВ",
-        "other": "{0} ЧАСА"
-      }
-    },
-    "MoreRewards.Texts.Page.Counts.{0} MIN.One": {
-      "en": "{0} MIN",
-      "zh": "持续{0}分钟",
-      "text": "{0} МИН"
-    },
     "MoreRewards.about.Name": {
       "en": "More Rewards",
       "zh": "更多奖励",
@@ -1482,6 +1446,59 @@
       "en": "true lets you buy a reward in the shop before you have the reward it needs, at double the price.",
       "zh": "设为 true 时，还没获得前置规划也能在商店购买，价格翻倍。",
       "text": "При true награду можно купить в магазине по двойной цене, даже если нужной для неё награды у вас ещё нет."
+    },
+    "MoreRewards.Texts.Page.Counts.{0} days.One": {
+      "en": "{0} day",
+      "zh": "持续{0}天",
+      "text": "{0} день"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} days.Many": {
+      "en": "{0} days",
+      "zh": "持续{0}天",
+      "text": "{0} дней",
+      "counts": {
+        "one": "{0} день",
+        "few": "{0} дня",
+        "many": "{0} дней",
+        "other": "{0} дня"
+      }
+    },
+    "MoreRewards.Texts.Page.Counts.{0} hours.One": {
+      "en": "{0} hour",
+      "zh": "持续{0}小时",
+      "text": "{0} час"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} hours.Many": {
+      "en": "{0} hours",
+      "zh": "持续{0}小时",
+      "text": "{0} часов",
+      "counts": {
+        "one": "{0} час",
+        "few": "{0} часа",
+        "many": "{0} часов",
+        "other": "{0} часа"
+      }
+    },
+    "MoreRewards.Texts.Page.Counts.{0} min.One": {
+      "en": "{0} min",
+      "zh": "持续{0}分钟",
+      "text": "{0} мин"
+    },
+    "MoreRewards.Texts.Page.Counts.You need {0} more points.One": {
+      "en": "You need {0} more point",
+      "zh": "还差 {0} 点",
+      "text": "Не хватает {0} очка"
+    },
+    "MoreRewards.Texts.Page.Counts.You need {0} more points.Many": {
+      "en": "You need {0} more points",
+      "zh": "还差 {0} 点",
+      "text": "Не хватает {0} очков",
+      "counts": {
+        "one": "Не хватает {0} очка",
+        "few": "Не хватает {0} очков",
+        "many": "Не хватает {0} очков",
+        "other": "Не хватает {0} очка"
+      }
     }
   }
 }

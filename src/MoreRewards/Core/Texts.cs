@@ -59,37 +59,34 @@ public static class Texts
     {
         public static readonly Phrase[] Lines =
         {
-            new("PERMANENT", "永久"),
-            new("ONE-TIME", "一次性"),
             new("Ban", "禁用"),
             new("Lock: keep it through refreshes and into tomorrow ({0}/{1})", "锁定：刷新和第二天都会保留它（{0}/{1}）"),
             new("Locked: kept through refreshes and into tomorrow. Click again to unlock.", "已锁定：刷新和第二天都会保留。再点一次解除锁定。"),
             new("All locks are in use. Unlock a card first.", "锁定已用完，先解除一张的锁定。"),
             new("Interest tomorrow: +{0}", "明日利息：+{0}"),
             new("Cash when you leave: ${0}", "离开时换成现金：${0}"),
-            new("SHOP", "商 店"),
             new("Prices now: card price {0}", "当前价格：卡片价格 {0}"),
             new("Each purchase adds {0}, resets every day", "每次购买再涨 {0}，每天重置"),
             new("Each purchase adds {0}, resets every 7 days", "每次购买再涨 {0}，每 7 天重置"),
             new("Each purchase adds {0}, never resets", "每次购买再涨 {0}，不重置"),
-            new("purchases left today: {0}", "今日还可购买 {0}"),
+            new("Purchases left today: {0}", "今日还可购买 {0}"),
             new("Search rewards by name or what they do", "搜索奖励名称或描述"),
             new("Only what I can buy", "只看可购买"),
             new("Survival points: {0}", "拥有生存点：{0}"),
             new("You can buy any reward the game could offer you here, even ones that would not show up today.", "游戏可能给你的任何奖励都能在这里买到，今天不会出现的也可以。"),
-            new("BUY", "购买"),
+            new("Buy", "购买"),
             new("Needs another reward first: double price", "还没获得前置奖励：双倍价格"),
             Why.NoBuysLeft,
             new("No reward matches.", "没有匹配的奖励。"),
-            new("BANS", "禁用列表"),
+            new("Bans", "禁用列表"),
+            new("Free bans left: {0}", "剩余免费禁用次数：{0}"),
             new("Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.", "解除禁用后，这些奖励可以再次出现，并退还禁用花费的 {0}%。"),
             new("Nothing is banned this run.", "本局没有禁用任何奖励。"),
-            new("REMOVE", "解除"),
-            new("SETTINGS", "设 置"),
+            new("Remove", "解除"),
+            new("Settings", "设置"),
             new("More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.", "更多奖励的设置。修改会保存并立即生效，标明需要重启的除外。"),
             new("takes effect after a restart", "重启游戏后生效"),
-            new("ON", "开"),
-            new("OFF", "关"),
+            new("Default: {0}", "默认：{0}"),
             ListComma,
         };
 
@@ -133,12 +130,13 @@ public static class Texts
             ("timed", new("Temporary", "限时")),
         };
 
-        /// <summary>How long a timed reward lasts, on its card and its shop row.</summary>
+        /// <summary>How long a timed reward lasts, on its card and its shop row, and the points missing for a shop row.</summary>
         public static readonly Counted[] Counts =
         {
-            new(new("{0} DAY", "持续{0}天"), new("{0} DAYS", "持续{0}天")),
-            new(new("{0} HOUR", "持续{0}小时"), new("{0} HOURS", "持续{0}小时")),
-            new(new("{0} MIN", "持续{0}分钟"), new("{0} MIN", "持续{0}分钟")),
+            new(new("{0} day", "持续{0}天"), new("{0} days", "持续{0}天")),
+            new(new("{0} hour", "持续{0}小时"), new("{0} hours", "持续{0}小时")),
+            new(new("{0} min", "持续{0}分钟"), new("{0} min", "持续{0}分钟")),
+            new(new("You need {0} more point", "还差 {0} 点"), new("You need {0} more points", "还差 {0} 点")),
         };
     }
 }

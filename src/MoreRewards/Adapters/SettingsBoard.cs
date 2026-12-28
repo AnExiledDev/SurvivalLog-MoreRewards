@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using BepInEx.Configuration;
+using ExiledToolkit.Kit;
 using MoreRewards.Core;
 
 namespace MoreRewards.Adapters;
@@ -41,9 +42,9 @@ internal sealed class SettingsBoard
         var range = entry.Description.AcceptableValues as AcceptableValueRange<int>;
         var tags = entry.Description.Tags ?? Array.Empty<object>();
         var lines = (entry.Description.Description ?? "").Split('\n');
-        var desc = language == Language.Chinese && lines.Length > 1 ? lines[1] : lines[0];
+        var desc = language == Language.Chinese && lines.Length > 1 ? lines[1] : Translation.Find(lines[0]) ?? lines[0];
 
-        return new SettingRow(KeyOf(entry), entry.Definition.Section, entry.Definition.Key, kind, ValueText(entry), range?.MinValue ?? 0, range?.MaxValue ?? 0,
+        return new SettingRow(KeyOf(entry), entry.Definition.Section, entry.Definition.Key, kind, ValueText(entry.BoxedValue), ValueText(entry.DefaultValue), range?.MinValue ?? 0, range?.MaxValue ?? 0,
             type.IsEnum ? Enum.GetNames(type) : Array.Empty<string>(), desc, tags.Contains(RestartTag), IsShown(tags));
     }
 
@@ -62,7 +63,7 @@ internal sealed class SettingsBoard
 
     private static string KeyOf(ConfigEntryBase entry) => entry.Definition.Section + "." + entry.Definition.Key;
 
-    private static string ValueText(ConfigEntryBase entry) => entry.BoxedValue switch
+    private static string ValueText(object? value) => value switch
     {
         bool flag => flag ? "true" : "false",
         int number => number.ToString(CultureInfo.InvariantCulture),

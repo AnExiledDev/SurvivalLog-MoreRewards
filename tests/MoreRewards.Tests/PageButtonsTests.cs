@@ -59,22 +59,22 @@ public class PageButtonsTests
     {
         var page = Rewards("[{id: 1, state: 'affordable', pinned: false}, {id: 2, state: 'affordable', pinned: false}, {id: 3, state: 'affordable', pinned: false}]", setup: "life: {1: 0, 3: 259200}");
 
-        Assert.Equal("ONE-TIME", page.Text("slotOf(frame, 0).querySelector('.mr-life').textContent"));
-        Assert.Equal("PERMANENT", page.Text("slotOf(frame, 1).querySelector('.mr-life').textContent"));
-        Assert.Equal("3 DAYS", page.Text("slotOf(frame, 2).querySelector('.mr-life').textContent"));
+        Assert.Equal("One-time", page.Text("slotOf(frame, 0).querySelector('.mr-life').textContent"));
+        Assert.Equal("Permanent", page.Text("slotOf(frame, 1).querySelector('.mr-life').textContent"));
+        Assert.Equal("3 days", page.Text("slotOf(frame, 2).querySelector('.mr-life').textContent"));
         Assert.True(page.Is("slotOf(frame, 2).querySelector('.mr-life').classList.contains('timed')"));
     }
 
     [Theory]
-    [InlineData(-1, "en", "PERMANENT")]
-    [InlineData(0, "en", "ONE-TIME")]
-    [InlineData(259200, "en", "3 DAYS")]
+    [InlineData(-1, "en", "Permanent")]
+    [InlineData(0, "en", "One-time")]
+    [InlineData(259200, "en", "3 days")]
     [InlineData(432000, "zh", "持续5天")]
-    [InlineData(86400, "en", "24 HOURS")]
+    [InlineData(86400, "en", "24 hours")]
     [InlineData(86400, "zh", "持续24小时")]
-    [InlineData(3600, "en", "1 HOUR")]
-    [InlineData(21600, "en", "6 HOURS")]
-    [InlineData(1800, "en", "30 MIN")]
+    [InlineData(3600, "en", "1 hour")]
+    [InlineData(21600, "en", "6 hours")]
+    [InlineData(1800, "en", "30 min")]
     public void A_timed_reward_reads_in_days_from_two_days_up_and_in_hours_below(int seconds, string lang, string label)
     {
         var page = new PageScript();
@@ -92,9 +92,9 @@ public class PageButtonsTests
         page.Words(isChinese: true);
         page.Run("fire(frame.contentDocument.querySelector('.mr-shop-btn'), 'click'); window.__slmorerewards.shop({lang: 'zh', points: 20, rise: 25, left: 3, rows: [shopRow(5, 'Axe', 6)]});");
 
-        Assert.Equal("当前价格：卡片价格 +25%每次购买再涨 15%，每天重置 \u00B7 今日还可购买 3", page.Text("frame.contentDocument.querySelector('.rate').textContent"));
-        Assert.Equal("+25%,15%,3", page.Text("frame.contentDocument.querySelector('.rate').querySelectorAll('b').map(function (b) { return b.textContent; }).join(',')"));
-        Assert.StartsWith("拥有生存点：20", page.Text("frame.contentDocument.querySelector('.shop-ft').textContent"));
+        Assert.Equal("当前价格：卡片价格 +25%今日还可购买 3拥有生存点：20", page.Text("frame.contentDocument.querySelector('.rate').textContent"));
+        Assert.Equal("每次购买再涨 15%，每天重置", page.Text("frame.contentDocument.querySelector('.shop').querySelector('.ex-sub').textContent"));
+        Assert.Equal("+25%,3,20", page.Text("frame.contentDocument.querySelector('.rate').querySelectorAll('b').map(function (b) { return b.textContent; }).join(',')"));
     }
 
     [Fact]
@@ -132,12 +132,12 @@ public class PageButtonsTests
         var page = Rewards("[{id: 11, state: 'affordable', pinned: false}]");
         const string buttons = "frame.contentDocument.querySelector('.mr-foot-btns').children.map(function (b) { return b.textContent; }).join(',')";
 
-        Assert.Equal("SHOP,BANS,SETTINGS", page.Text(buttons));
+        Assert.Equal("Shop,Bans,Settings", page.Text(buttons));
 
         page.Run("setupWith({shop: false, ban: false});");
         page.Tick();
 
-        Assert.Equal("SETTINGS", page.Text(buttons));
+        Assert.Equal("Settings", page.Text(buttons));
     }
 
     [Fact]
@@ -151,7 +151,7 @@ public class PageButtonsTests
         page.Run("posted = []; window.__slmorerewards.bans({lang: 'en', refund: 50, rows: [{id: 30012, names: ['Axe', 'Saw'], refund: 3}, {id: 5, names: ['Rope'], refund: 0}]});");
 
         Assert.Equal(2, page.Number("frame.contentDocument.querySelectorAll('.mr-ban').length"));
-        Assert.Equal("Axe, Saw+3REMOVE", page.Text("frame.contentDocument.querySelector('.mr-ban').textContent"));
+        Assert.Equal("Axe, Saw+3Remove", page.Text("frame.contentDocument.querySelector('.mr-ban').textContent"));
         Assert.Contains("50%", page.Text("frame.contentDocument.querySelector('.mr-pane-note').textContent"));
 
         page.Run("fire(frame.contentDocument.querySelector('.mr-ban').querySelector('button'), 'click');");
@@ -203,8 +203,8 @@ public class PageButtonsTests
 
         Assert.Equal(3, page.Number("frame.contentDocument.querySelectorAll('.mr-setting').length"));
         Assert.Equal("General,Shop", page.Text("frame.contentDocument.querySelectorAll('h3').map(function (h) { return h.textContent; }).join(',')"));
-        Assert.True(page.Is(Row(0) + ".querySelector('.rs')"));
-        Assert.False(page.Is(Row(1) + ".querySelector('.rs')"));
+        Assert.NotEqual("none", page.Text(Row(0) + ".querySelector('.rs').style.display"));
+        Assert.Equal("none", page.Text(Row(1) + ".querySelector('.rs').style.display"));
     }
 
     [Fact]
@@ -222,10 +222,10 @@ public class PageButtonsTests
     {
         var page = OpenSettings();
 
-        page.Run("var b = " + Row(1) + ".querySelectorAll('button'); fire(b[0], 'click'); fire(b[1], 'click');");
+        page.Run("var b = " + Row(1) + ".querySelectorAll('button'); fire(b[1], 'click'); fire(b[2], 'click'); fire(b[2], 'click');");
         page.Run("var box = " + Row(1) + ".querySelector('input'); box.value = '99'; fire(box, 'change'); box.value = 'abc'; fire(box, 'change');");
 
-        Assert.Equal(Prefix + "set|Shop.ShopPerDay|1," + Prefix + "set|Shop.ShopPerDay|3," + Prefix + "set|Shop.ShopPerDay|20", page.Text("posted.join(',')"));
+        Assert.Equal(Prefix + "set|Shop.ShopPerDay|1," + Prefix + "set|Shop.ShopPerDay|2," + Prefix + "set|Shop.ShopPerDay|3," + Prefix + "set|Shop.ShopPerDay|20", page.Text("posted.join(',')"));
     }
 
     [Fact]
@@ -250,10 +250,29 @@ public class PageButtonsTests
     {
         var page = OpenSettings();
 
-        page.Run(Row(1) + ".parentElement.addEventListener('keydown', function () { reachedParent = true; }); var reachedParent = false;");
+        page.Run("frame.contentDocument.body.addEventListener('keydown', function () { reachedParent = true; }); var reachedParent = false;");
         page.Run("fire(" + Row(1) + ".querySelector('input'), 'keydown', 'e');");
 
         Assert.False(page.Is("reachedParent"));
+    }
+
+    [Fact]
+    public void A_changed_number_can_go_back_to_its_default()
+    {
+        var page = OpenSettings();
+        const string row = "{key: 'Shop.ShopPerDay', section: 'Shop', name: 'ShopPerDay', kind: 'int', value: VALUE, standard: '0', min: 0, max: 20, options: [], desc: 'x', restart: false, shown: true}";
+
+        page.Run("window.__slmorerewards.settings({lang: 'en', rows: [" + row.Replace("VALUE", "'4'") + "]});");
+
+        Assert.Equal("Default: 0", page.Text(Row(0) + ".querySelector('.to-default').textContent"));
+
+        page.Run("fire(" + Row(0) + ".querySelector('.to-default'), 'click');");
+
+        Assert.Equal(Prefix + "set|Shop.ShopPerDay|0", page.Text("posted.join(',')"));
+
+        page.Run("window.__slmorerewards.settings({lang: 'en', rows: [" + row.Replace("VALUE", "'0'") + "]});");
+
+        Assert.Equal("none", page.Text(Row(0) + ".querySelector('.to-default').style.display"));
     }
 
     [Fact]
@@ -261,7 +280,7 @@ public class PageButtonsTests
     {
         var page = OpenSettings();
 
-        page.Run("fire(" + Row(2) + ".querySelectorAll('span')[2], 'click');");
+        page.Run("fire(" + Row(2) + ".querySelectorAll('button')[2], 'click');");
 
         Assert.Equal(Prefix + "set|Shop.ShopReset|Week", page.Text("posted.join(',')"));
     }
@@ -274,7 +293,7 @@ public class PageButtonsTests
         page.Run("window.__slmorerewards.settings({lang: 'en', rows: [{key: 'General.Enabled', section: 'General', name: 'Enabled', kind: 'bool', value: 'false', min: 0, max: 0, options: [], desc: 'On', restart: true, shown: true}]});");
 
         Assert.Equal(1, page.Number("frame.contentDocument.querySelectorAll('.mr-setting').length"));
-        Assert.Equal("OFF", page.Text(Row(0) + ".querySelector('button').textContent"));
+        Assert.False(page.Is(Row(0) + ".querySelector('button').classList.contains('on')"));
 
         page.Run("frame.contentDocument.querySelector('.mr-pane-settings').hidden = true; window.__slmorerewards.settings(" + SettingsData + ");");
 
@@ -312,7 +331,7 @@ public class PageButtonsTests
         Assert.False(reachedGame);
         Assert.Equal(Prefix + "pin|12|1", page.Text("posted.join(',')"));
         Assert.True(page.Is("rootOf(frame).classList.contains('slmr-locks')"));
-        Assert.Equal("\U0001F512 1/3", page.Text("frame.contentDocument.querySelector('.pin-count').textContent"));
+        Assert.Equal("1/3", page.Text("frame.contentDocument.querySelector('.pin-count').textContent"));
         Assert.EndsWith("(1/3)", page.Text("slotOf(frame, 1).querySelector('.pin-tip').textContent"));
     }
 
@@ -425,7 +444,7 @@ public class PageButtonsTests
         var page = OpenShop();
 
         page.Run("focusOn(search); runTimeouts(); posted = [];");
-        page.Run("fire(frame.contentDocument.body.querySelector('.shop-hd').querySelector('.x'), 'click');");
+        page.Run("fire(frame.contentDocument.body.querySelector('.shop').querySelector('.x'), 'click');");
         page.Tick();
 
         Assert.Equal(Prefix + "focus|0", page.Text("posted.join(',')"));
@@ -546,7 +565,20 @@ public class PageButtonsTests
         page.Run("posted.length = 0; var rows = frame.contentDocument.querySelectorAll('.sr'); fire(rows[0].querySelector('button'), 'click');");
 
         Assert.Equal(Prefix + "shopbuy|5", page.Text("posted.join(',')"));
-        Assert.False(page.Is("rows[1].querySelector('button')"));
+        Assert.Equal("none", page.Text("rows[1].querySelector('button').style.display"));
+
+        page.Run("posted.length = 0; fire(rows[1].querySelector('button'), 'click');");
+
+        Assert.Equal("", page.Text("posted.join(',')"));
+    }
+
+    [Fact]
+    public void A_reward_that_costs_too_much_says_how_many_points_are_missing()
+    {
+        var page = OpenShop("[shopRow(5, 'Axe', 900)]");
+
+        Assert.Matches("^You need \\d+ more points$", page.Text("frame.contentDocument.querySelector('.sr').querySelector('.why').textContent"));
+        Assert.Equal("none", page.Text("frame.contentDocument.querySelector('.sr').querySelector('button').style.display"));
     }
 
     [Fact]

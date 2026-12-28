@@ -92,12 +92,12 @@ public class RewardsTabTests
               { id: 40002, cost: 12, name: { en: 'Two II', zh: '二 Lv2' }, pools: { 9102: 5 } } ] } ])
             """);
 
-        Assert.Contains("1 level<", Text("T.rowsHtml()"));
-        Assert.Contains("2 levels<", Text("T.rowsHtml()"));
+        Assert.Contains("1 level<", Text(Rows));
+        Assert.Contains("2 levels<", Text(Rows));
 
         _engine.Execute("T.st.lang = 'zh';");
 
-        Assert.Contains("2级<", Text("T.rowsHtml()"));
+        Assert.Contains("2级<", Text(Rows));
     }
 
     // A pool that holds only this reward says "1 reward", and "not in the day draw" when it is in none of the days.
@@ -164,8 +164,8 @@ public class RewardsTabTests
             var html = T.levelTableHtml(wind);
             """);
 
-        Assert.Contains("MORE POWER<small>this level</small>", Text("html"));
-        Assert.Contains(">IN TOTAL<", Text("html"));
+        Assert.Contains("More power<small>this level</small>", Text("html"));
+        Assert.Contains(">In total<", Text("html"));
         Assert.Contains("+45%", Text("html"));
         Assert.Contains("Each level adds to the ones below it", Text("html"));
         Assert.DoesNotContain("Discounts multiply", Text("html"));
@@ -237,7 +237,7 @@ public class RewardsTabTests
 
         var named = Text("T.detailHtml(T.st.entries[0], ed.cat.list)");
 
-        Assert.Contains("WHAT THE GAME SAYS", named);
+        Assert.Contains("What the game says", named);
         Assert.Contains("Big Entryway", named);
         Assert.Contains("The Entryway holds more packages.", named);
         Assert.Contains("Level 2: The Entryway holds even more packages.", named);
@@ -325,7 +325,7 @@ public class RewardsTabTests
         Load("""{ "rewards": [] }""");
 
         Assert.Contains("You get 5 cards a day (OptionCount), so More Rewards draws the other 2", Text("T.dayHtml(1)"));
-        Assert.Contains("BIGGEST", Text("T.dayHtml(1)"));
+        Assert.Contains("Biggest", Text("T.dayHtml(1)"));
         Assert.Contains("4 rewards, Day 1</small>", Text("T.dayHtml(1)"));
         Assert.Contains("2 rewards, Days 7+</small>", Text("T.dayHtml(7)"));
 
@@ -387,6 +387,9 @@ public class RewardsTabTests
             })();
             """);
     }
+
+    // Every row of the list on the left, which the page draws a few at a time.
+    private const string Rows = "(function () { var v = T.listView(), out = ''; for (var i = 0; i < v.count; i++) out += v.rowAt(i); return out; })()";
 
     private int Weight(int pool, int id) => (int)_engine.Evaluate($"(function () {{ var m = (T.poolIndex()[{pool}] || []).find(function (x) {{ return x.id === {id}; }}); return m ? m.weight : 0; }})()").AsNumber();
 

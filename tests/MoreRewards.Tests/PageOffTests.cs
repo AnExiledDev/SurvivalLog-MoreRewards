@@ -118,7 +118,7 @@ public class PageOffTests
         Assert.Equal(acts, Count(page, ".mr-acts"));
         Assert.Equal(5, Count(page, ".mr-life"));
         Assert.Equal(1, Count(page, ".mr-foot-btns"));
-        Assert.Equal("\U0001F512 1/3", page.Text("frame.contentDocument.querySelector('.pin-count').textContent"));
+        Assert.Equal("1/3", page.Text("frame.contentDocument.querySelector('.pin-count').textContent"));
         Assert.EndsWith("(1/3)", page.Text("slotOf(frame, 1).querySelector('.pin-tip').textContent"));
     }
 }

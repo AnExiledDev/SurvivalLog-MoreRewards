@@ -70,6 +70,14 @@ var FakeElement = class {
 
     get firstChild() { return this.children[0] || null; }
 
+    get parentNode() { return this.parentElement; }
+
+    get nextSibling() {
+        var siblings = this.parentElement ? this.parentElement.children : [];
+
+        return siblings[siblings.indexOf(this) + 1] || null;
+    }
+
     // Like the DOM: in its document's tree. An element inside an iframe's document stays connected after the iframe
     // itself is removed, as in a browser.
     get isConnected() {
@@ -116,6 +124,10 @@ var FakeElement = class {
     remove() {
         if (this.parentElement) this.parentElement.removeChild(this);
     }
+
+    setAttribute(name, value) { (this.attributes = this.attributes || {})[name] = String(value); }
+
+    removeAttribute(name) { if (this.attributes) delete this.attributes[name]; }
 
     removeChildren() {
         this.children = [];

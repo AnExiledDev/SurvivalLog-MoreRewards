@@ -149,6 +149,9 @@ internal sealed class RewardCatalog
 
     public string NameOf(int id) => Talent(id) is { } talent ? Text(talent.Name) : id.ToString();
 
+    /// <summary>The address of the reward's picture, or empty when it has none.</summary>
+    public string IconOf(int id) => Talent(id)?.WebIcon ?? "";
+
     /// <summary>The table for the game's tables now, built on the spot if it is not ready (only a click that beats the build pays for that).</summary>
     private PlanTable Table() => Key() is { } key ? _plans.Get(key) : PlanTable.Empty;
 

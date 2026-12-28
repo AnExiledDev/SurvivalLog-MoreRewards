@@ -19,12 +19,12 @@
       }
     },
     "MoreRewards.RewardsTabTexts.ReadsAt.One": {
-      "en": "HOW IT READS AT {0} LEVEL",
+      "en": "How it reads at {0} level",
       "zh": "显示效果：{0}级",
       "text": "{0}レベルでの表示"
     },
     "MoreRewards.RewardsTabTexts.ReadsAt.Many": {
-      "en": "HOW IT READS AT {0} LEVELS",
+      "en": "How it reads at {0} levels",
       "zh": "显示效果：{0}级",
       "text": "{0}レベルでの表示",
       "counts": {
@@ -184,8 +184,8 @@
       "zh": "游戏没有发来每日抽取表。",
       "text": "ゲームから日ごとの表が届きませんでした。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.DAYS": {
-      "en": "DAYS",
+    "MoreRewards.RewardsTabTexts.Screen.Days": {
+      "en": "Days",
       "zh": "天数",
       "text": "日"
     },
@@ -194,8 +194,8 @@
       "zh": "最后一天之后，游戏一直用最后一天的设置。",
       "text": "最終日のあとは、ゲームは最後の日の表を使い続けます。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.BIGGEST": {
-      "en": "BIGGEST",
+    "MoreRewards.RewardsTabTexts.Screen.Biggest": {
+      "en": "Biggest",
       "zh": "最大",
       "text": "最大"
     },
@@ -229,13 +229,13 @@
       "zh": "移除",
       "text": "外す"
     },
-    "MoreRewards.RewardsTabTexts.Screen.ADD A POOL": {
-      "en": "ADD A POOL",
+    "MoreRewards.RewardsTabTexts.Screen.Add a pool": {
+      "en": "Add a pool",
       "zh": "添加卡池",
       "text": "プールを追加"
     },
-    "MoreRewards.RewardsTabTexts.Screen.BACK TO THE GAME'S": {
-      "en": "BACK TO THE GAME'S",
+    "MoreRewards.RewardsTabTexts.Screen.Back to the game's": {
+      "en": "Back to the game's",
       "zh": "恢复游戏原设",
       "text": "ゲームの設定に戻す"
     },
@@ -244,8 +244,8 @@
       "zh": "没有卡池，这一天什么都不会出现。",
       "text": "プールがないので、この日は何も出ません。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.TEST DRAW": {
-      "en": "TEST DRAW",
+    "MoreRewards.RewardsTabTexts.Screen.Test draw": {
+      "en": "Test draw",
       "zh": "试抽",
       "text": "試し抽選"
     },
@@ -254,8 +254,8 @@
       "zh": "使用本页的卡池和权重，包括没保存的修改，也看开始和最后一天。它不知道你拥有什么、你的角色和条件，所以游戏可能会跳过其中一些。",
       "text": "このタブのプールと重み(保存していない変更も含む)、最初の日と最後の日を使います。持っている物、キャラクター、必要条件はわからないので、ゲームではこのうちいくつかが出ないことがあります。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.DRAW": {
-      "en": "DRAW",
+    "MoreRewards.RewardsTabTexts.Screen.Draw": {
+      "en": "Draw",
       "zh": "抽取",
       "text": "抽選"
     },
@@ -324,8 +324,8 @@
       "zh": "正在读取奖励...",
       "text": "報酬を読み込み中..."
     },
-    "MoreRewards.RewardsTabTexts.Screen.END-OF-DAY REWARDS": {
-      "en": "END-OF-DAY REWARDS",
+    "MoreRewards.RewardsTabTexts.Screen.End-of-day rewards": {
+      "en": "End-of-day rewards",
       "zh": "每日奖励",
       "text": "1日の終わりの報酬"
     },
@@ -334,34 +334,34 @@
       "zh": "每个奖励的消耗、等级、效果和所在卡池。保存后立即生效。",
       "text": "各報酬の値段、レベル、効果、出てくるプール。保存するとすぐ反映されます。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.DISCARD": {
-      "en": "DISCARD",
+    "MoreRewards.RewardsTabTexts.Screen.Discard": {
+      "en": "Discard",
       "zh": "放弃",
       "text": "破棄"
     },
-    "MoreRewards.RewardsTabTexts.Screen.SAVE": {
-      "en": "SAVE",
+    "MoreRewards.RewardsTabTexts.Screen.Save": {
+      "en": "Save",
       "zh": "保存",
       "text": "保存"
     },
-    "MoreRewards.RewardsTabTexts.Screen.CHANGED {0}": {
-      "en": "CHANGED {0}",
+    "MoreRewards.RewardsTabTexts.Screen.Changed {0}": {
+      "en": "Changed {0}",
       "zh": "已修改 {0}",
       "text": "変更済み {0}"
     },
-    "MoreRewards.RewardsTabTexts.Screen.ALL REWARDS {0}": {
-      "en": "ALL REWARDS {0}",
+    "MoreRewards.RewardsTabTexts.Screen.All rewards {0}": {
+      "en": "All rewards {0}",
       "zh": "全部奖励 {0}",
       "text": "すべての報酬 {0}"
     },
-    "MoreRewards.RewardsTabTexts.Screen.DAY DRAW {0}": {
-      "en": "DAY DRAW {0}",
+    "MoreRewards.RewardsTabTexts.Screen.Day draw {0}": {
+      "en": "Day draw {0}",
       "zh": "每日抽取 {0}",
       "text": "その日の抽選 {0}"
     },
-    "MoreRewards.RewardsTabTexts.Screen.NEW REWARD": {
-      "en": "NEW REWARD",
-      "zh": "新建奖励",
+    "MoreRewards.RewardsTabTexts.Screen.New reward": {
+      "en": "New reward",
+      "zh": "新奖励",
       "text": "新しい報酬"
     },
     "MoreRewards.RewardsTabTexts.Screen.The rewards file could not be read, so this tab will not save over it. Fix or delete MoreRewards.Rewards.json, then restart the game.": {
@@ -374,28 +374,28 @@
       "zh": "还没有改过任何奖励。",
       "text": "まだ変更した報酬はありません。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.SHOW ALL REWARDS": {
-      "en": "SHOW ALL REWARDS",
+    "MoreRewards.RewardsTabTexts.Screen.Show all rewards": {
+      "en": "Show all rewards",
       "zh": "查看全部奖励",
       "text": "すべての報酬を表示"
     },
-    "MoreRewards.RewardsTabTexts.Screen.ALL REWARDS": {
-      "en": "ALL REWARDS",
+    "MoreRewards.RewardsTabTexts.Screen.All rewards": {
+      "en": "All rewards",
       "zh": "全部奖励",
       "text": "すべての報酬"
     },
-    "MoreRewards.RewardsTabTexts.Screen.CHANGED": {
-      "en": "CHANGED",
+    "MoreRewards.RewardsTabTexts.Screen.Changed": {
+      "en": "Changed",
       "zh": "已修改",
       "text": "変更済み"
     },
-    "MoreRewards.RewardsTabTexts.Screen.MORE REWARDS": {
-      "en": "MORE REWARDS",
+    "MoreRewards.RewardsTabTexts.Screen.More Rewards": {
+      "en": "More Rewards",
       "zh": "更多奖励",
       "text": "報酬追加"
     },
-    "MoreRewards.RewardsTabTexts.Screen.NEW": {
-      "en": "NEW",
+    "MoreRewards.RewardsTabTexts.Screen.New": {
+      "en": "New",
       "zh": "新",
       "text": "新規"
     },
@@ -459,8 +459,8 @@
       "zh": "此奖励由游戏的代码运行，没有可显示的效果。添加的效果会额外生效。",
       "text": "この報酬はゲームのコードが処理するので、表示する効果がありません。追加した効果はそれに上乗せされます。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.LOOK": {
-      "en": "LOOK",
+    "MoreRewards.RewardsTabTexts.Screen.Look": {
+      "en": "Look",
       "zh": "外观",
       "text": "見た目"
     },
@@ -469,8 +469,8 @@
       "zh": "图标和名称",
       "text": "アイコンと名前"
     },
-    "MoreRewards.RewardsTabTexts.Screen.CHANGE": {
-      "en": "CHANGE",
+    "MoreRewards.RewardsTabTexts.Screen.Change": {
+      "en": "Change",
       "zh": "更换",
       "text": "変更"
     },
@@ -479,13 +479,13 @@
       "zh": "名称",
       "text": "名前"
     },
-    "MoreRewards.RewardsTabTexts.Screen.GAME": {
-      "en": "GAME",
+    "MoreRewards.RewardsTabTexts.Screen.Game": {
+      "en": "Game",
       "zh": "游戏",
       "text": "ゲーム"
     },
-    "MoreRewards.RewardsTabTexts.Screen.WHAT IT GIVES": {
-      "en": "WHAT IT GIVES",
+    "MoreRewards.RewardsTabTexts.Screen.What it gives": {
+      "en": "What it gives",
       "zh": "效果",
       "text": "効果"
     },
@@ -499,13 +499,13 @@
       "zh": "还没有效果。奖励至少需要一个效果。",
       "text": "まだありません。報酬には効果が1つ以上必要です。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.CHOOSE WHAT IT GIVES": {
-      "en": "CHOOSE WHAT IT GIVES",
+    "MoreRewards.RewardsTabTexts.Screen.Choose what it gives": {
+      "en": "Choose what it gives",
       "zh": "选择效果",
       "text": "効果を選ぶ"
     },
-    "MoreRewards.RewardsTabTexts.Screen.ADD ANOTHER EFFECT": {
-      "en": "ADD ANOTHER EFFECT",
+    "MoreRewards.RewardsTabTexts.Screen.Add another effect": {
+      "en": "Add another effect",
       "zh": "再添加一个效果",
       "text": "効果をもう1つ追加"
     },
@@ -519,8 +519,8 @@
       "zh": "游戏里每一级都是单独的奖励，有自己的名称、描述和消耗。玩家拥有前一级后，才会出现下一级。",
       "text": "ゲームでは各レベルがそれぞれ別の報酬で、名前、文、値段も別です。1つ下のレベルを持っていないと、そのレベルは出ません。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.The game's levels above Lv.{0} are switched off, so they are never offered. + LEVEL puts them back.": {
-      "en": "The game's levels above Lv.{0} are switched off, so they are never offered. + LEVEL puts them back.",
+    "MoreRewards.RewardsTabTexts.Screen.The game's levels above Lv.{0} are switched off, so they are never offered. + Level puts them back.": {
+      "en": "The game's levels above Lv.{0} are switched off, so they are never offered. + Level puts them back.",
       "zh": "游戏在 Lv.{0} 以上的等级已关闭，不会再出现。点「+ 等级」可以加回来。",
       "text": "Lv.{0}より上のゲームのレベルはオフなので、出ません。+ レベルで戻せます。"
     },
@@ -534,13 +534,13 @@
       "zh": "权重",
       "text": "重み"
     },
-    "MoreRewards.RewardsTabTexts.Screen.ADD TO A POOL": {
-      "en": "ADD TO A POOL",
+    "MoreRewards.RewardsTabTexts.Screen.Add to a pool": {
+      "en": "Add to a pool",
       "zh": "加入卡池",
       "text": "プールに追加"
     },
-    "MoreRewards.RewardsTabTexts.Screen.USE THESE POOLS FOR EVERY LEVEL": {
-      "en": "USE THESE POOLS FOR EVERY LEVEL",
+    "MoreRewards.RewardsTabTexts.Screen.Use these pools for every level": {
+      "en": "Use these pools for every level",
       "zh": "所有等级使用这些卡池",
       "text": "すべてのレベルにこのプールを使う"
     },
@@ -559,8 +559,8 @@
       "zh": "「任何一天」还会把它以权重 {0} 加入卡池 {1}。这些是每天最大的卡池。",
       "text": "「いつでも」で、この報酬は重み{0}でプール{1}にも入ります。各日の一番大きなプールです。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.POOLS (Lv.{0})": {
-      "en": "POOLS (Lv.{0})",
+    "MoreRewards.RewardsTabTexts.Screen.Pools (Lv.{0})": {
+      "en": "Pools (Lv.{0})",
       "zh": "卡池 (Lv.{0})",
       "text": "プール(Lv.{0})"
     },
@@ -624,8 +624,8 @@
       "zh": "游戏设定",
       "text": "ゲームが決める"
     },
-    "MoreRewards.RewardsTabTexts.Screen.WHEN IT IS OFFERED": {
-      "en": "WHEN IT IS OFFERED",
+    "MoreRewards.RewardsTabTexts.Screen.When it is offered": {
+      "en": "When it is offered",
       "zh": "出现条件",
       "text": "出る時期"
     },
@@ -734,8 +734,8 @@
       "zh": "拥有后还会出现，可以再次购买",
       "text": "持っていても再び出て、また買える"
     },
-    "MoreRewards.RewardsTabTexts.Screen.TEXT THE PLAYER SEES": {
-      "en": "TEXT THE PLAYER SEES",
+    "MoreRewards.RewardsTabTexts.Screen.Text the player sees": {
+      "en": "Text the player sees",
       "zh": "玩家看到的文字",
       "text": "プレイヤーに見える文"
     },
@@ -769,13 +769,13 @@
       "zh": "留空则使用游戏原文（灰色显示）。",
       "text": "空欄はグレーで表示されているゲームの文を使います。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.DELETE THIS REWARD": {
-      "en": "DELETE THIS REWARD",
+    "MoreRewards.RewardsTabTexts.Screen.Delete this reward": {
+      "en": "Delete this reward",
       "zh": "删除此奖励",
       "text": "この報酬を削除"
     },
-    "MoreRewards.RewardsTabTexts.Screen.RESET THIS REWARD": {
-      "en": "RESET THIS REWARD",
+    "MoreRewards.RewardsTabTexts.Screen.Reset this reward": {
+      "en": "Reset this reward",
       "zh": "重置此奖励",
       "text": "この報酬をリセット"
     },
@@ -804,8 +804,8 @@
       "zh": "按名称、效果或使用它的奖励搜索...",
       "text": "名前、効果の内容、使っている報酬で検索..."
     },
-    "MoreRewards.RewardsTabTexts.Screen.ALL": {
-      "en": "ALL",
+    "MoreRewards.RewardsTabTexts.Screen.All": {
+      "en": "All",
       "zh": "全部",
       "text": "すべて"
     },
@@ -829,18 +829,18 @@
       "zh": "此效果没有数值，所以只有此效果的奖励每级都一样。",
       "text": "この効果には数値がないので、この効果だけの報酬はどのレベルでも同じです。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.NUMBERS IT TAKES": {
-      "en": "NUMBERS IT TAKES",
+    "MoreRewards.RewardsTabTexts.Screen.Numbers it takes": {
+      "en": "Numbers it takes",
       "zh": "数值",
       "text": "使う数値"
     },
-    "MoreRewards.RewardsTabTexts.Screen.REWARDS THAT USE IT": {
-      "en": "REWARDS THAT USE IT",
+    "MoreRewards.RewardsTabTexts.Screen.Rewards that use it": {
+      "en": "Rewards that use it",
       "zh": "使用它的奖励",
       "text": "これを使う報酬"
     },
-    "MoreRewards.RewardsTabTexts.Screen.NOTES": {
-      "en": "NOTES",
+    "MoreRewards.RewardsTabTexts.Screen.Notes": {
+      "en": "Notes",
       "zh": "提示",
       "text": "メモ"
     },
@@ -859,18 +859,18 @@
       "zh": "没有匹配的卡池。",
       "text": "一致するプールがありません。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.POOLS WITH REWARDS": {
-      "en": "POOLS WITH REWARDS",
+    "MoreRewards.RewardsTabTexts.Screen.Pools with rewards": {
+      "en": "Pools with rewards",
       "zh": "有奖励的卡池",
       "text": "報酬があるプール"
     },
-    "MoreRewards.RewardsTabTexts.Screen.IN THE DAY DRAW": {
-      "en": "IN THE DAY DRAW",
+    "MoreRewards.RewardsTabTexts.Screen.In the day draw": {
+      "en": "In the day draw",
       "zh": "在每日抽取中",
       "text": "その日の抽選に入っている"
     },
-    "MoreRewards.RewardsTabTexts.Screen.EMPTY POOLS": {
-      "en": "EMPTY POOLS",
+    "MoreRewards.RewardsTabTexts.Screen.Empty pools": {
+      "en": "Empty pools",
       "zh": "空卡池",
       "text": "空のプール"
     },
@@ -879,8 +879,8 @@
       "zh": "这些卡池里还没有奖励。",
       "text": "まだ報酬が入っていません。"
     },
-    "MoreRewards.RewardsTabTexts.Screen.NOT IN THE DAY DRAW": {
-      "en": "NOT IN THE DAY DRAW",
+    "MoreRewards.RewardsTabTexts.Screen.Not in the day draw": {
+      "en": "Not in the day draw",
       "zh": "不在每日抽取中",
       "text": "その日の抽選に入っていない"
     },
@@ -898,6 +898,19 @@
       "en": "Empty",
       "zh": "空",
       "text": "空"
+    },
+    "MoreRewards.RewardsTabTexts.Points.One": {
+      "en": "{0} point",
+      "zh": "{0} 点",
+      "text": "{0}ポイント"
+    },
+    "MoreRewards.RewardsTabTexts.Points.Many": {
+      "en": "{0} points",
+      "zh": "{0} 点",
+      "text": "{0}ポイント",
+      "counts": {
+        "other": "{0}ポイント"
+      }
     },
     "MoreRewards.RewardsTabTexts.Screen.There is no free reward number left.": {
       "en": "There is no free reward number left.",
@@ -1043,16 +1056,6 @@
       "zh": "未保存：{0}",
       "text": "保存されていません: {0}"
     },
-    "MoreRewards.Texts.Page.Lines.PERMANENT": {
-      "en": "PERMANENT",
-      "zh": "永久",
-      "text": "永続"
-    },
-    "MoreRewards.Texts.Page.Lines.ONE-TIME": {
-      "en": "ONE-TIME",
-      "zh": "一次性",
-      "text": "1回限り"
-    },
     "MoreRewards.Texts.Page.Lines.Ban": {
       "en": "Ban",
       "zh": "禁用",
@@ -1083,11 +1086,6 @@
       "zh": "离开时换成现金：${0}",
       "text": "去る時の現金: ${0}"
     },
-    "MoreRewards.Texts.Page.Lines.SHOP": {
-      "en": "SHOP",
-      "zh": "商 店",
-      "text": "ショップ"
-    },
     "MoreRewards.Texts.Page.Lines.Prices now: card price {0}": {
       "en": "Prices now: card price {0}",
       "zh": "当前价格：卡片价格 {0}",
@@ -1107,11 +1105,6 @@
       "en": "Each purchase adds {0}, never resets",
       "zh": "每次购买再涨 {0}，不重置",
       "text": "購入ごとに{0}上がり、リセットなし"
-    },
-    "MoreRewards.Texts.Page.Lines.purchases left today: {0}": {
-      "en": "purchases left today: {0}",
-      "zh": "今日还可购买 {0}",
-      "text": "今日の残り購入回数: {0}"
     },
     "MoreRewards.Texts.Page.Lines.Search rewards by name or what they do": {
       "en": "Search rewards by name or what they do",
@@ -1133,11 +1126,6 @@
       "zh": "游戏可能给你的任何奖励都能在这里买到，今天不会出现的也可以。",
       "text": "ゲームが出せる報酬なら、今日は出ないものでも何でもここで買えます。"
     },
-    "MoreRewards.Texts.Page.Lines.BUY": {
-      "en": "BUY",
-      "zh": "购买",
-      "text": "購入"
-    },
     "MoreRewards.Texts.Page.Lines.Needs another reward first: double price": {
       "en": "Needs another reward first: double price",
       "zh": "还没获得前置奖励：双倍价格",
@@ -1147,11 +1135,6 @@
       "en": "No reward matches.",
       "zh": "没有匹配的奖励。",
       "text": "一致する報酬がありません。"
-    },
-    "MoreRewards.Texts.Page.Lines.BANS": {
-      "en": "BANS",
-      "zh": "禁用列表",
-      "text": "除外リスト"
     },
     "MoreRewards.Texts.Page.Lines.Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.": {
       "en": "Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.",
@@ -1163,16 +1146,6 @@
       "zh": "本局没有禁用任何奖励。",
       "text": "このプレイで除外したものはありません。"
     },
-    "MoreRewards.Texts.Page.Lines.REMOVE": {
-      "en": "REMOVE",
-      "zh": "解除",
-      "text": "解除"
-    },
-    "MoreRewards.Texts.Page.Lines.SETTINGS": {
-      "en": "SETTINGS",
-      "zh": "设 置",
-      "text": "設定"
-    },
     "MoreRewards.Texts.Page.Lines.More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.": {
       "en": "More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.",
       "zh": "更多奖励的设置。修改会保存并立即生效，标明需要重启的除外。",
@@ -1183,15 +1156,40 @@
       "zh": "重启游戏后生效",
       "text": "再起動後に反映"
     },
-    "MoreRewards.Texts.Page.Lines.ON": {
-      "en": "ON",
-      "zh": "开",
-      "text": "オン"
+    "MoreRewards.Texts.Page.Lines.Purchases left today: {0}": {
+      "en": "Purchases left today: {0}",
+      "zh": "今日还可购买 {0}",
+      "text": "今日の残り購入回数: {0}"
     },
-    "MoreRewards.Texts.Page.Lines.OFF": {
-      "en": "OFF",
-      "zh": "关",
-      "text": "オフ"
+    "MoreRewards.Texts.Page.Lines.Buy": {
+      "en": "Buy",
+      "zh": "购买",
+      "text": "購入"
+    },
+    "MoreRewards.Texts.Page.Lines.Bans": {
+      "en": "Bans",
+      "zh": "禁用列表",
+      "text": "除外リスト"
+    },
+    "MoreRewards.Texts.Page.Lines.Free bans left: {0}": {
+      "en": "Free bans left: {0}",
+      "zh": "剩余免费禁用次数：{0}",
+      "text": "残りの無料除外: {0}"
+    },
+    "MoreRewards.Texts.Page.Lines.Remove": {
+      "en": "Remove",
+      "zh": "解除",
+      "text": "解除"
+    },
+    "MoreRewards.Texts.Page.Lines.Settings": {
+      "en": "Settings",
+      "zh": "设置",
+      "text": "設定"
+    },
+    "MoreRewards.Texts.Page.Lines.Default: {0}": {
+      "en": "Default: {0}",
+      "zh": "默认：{0}",
+      "text": "デフォルト: {0}"
     },
     "MoreRewards.Texts.Page.Sections.General": {
       "en": "General",
@@ -1313,37 +1311,6 @@
       "zh": "限时",
       "text": "期間限定"
     },
-    "MoreRewards.Texts.Page.Counts.{0} DAYS.One": {
-      "en": "{0} DAY",
-      "zh": "持续{0}天",
-      "text": "{0}日間"
-    },
-    "MoreRewards.Texts.Page.Counts.{0} DAYS.Many": {
-      "en": "{0} DAYS",
-      "zh": "持续{0}天",
-      "text": "{0}日間",
-      "counts": {
-        "other": "{0}日間"
-      }
-    },
-    "MoreRewards.Texts.Page.Counts.{0} HOURS.One": {
-      "en": "{0} HOUR",
-      "zh": "持续{0}小时",
-      "text": "{0}時間"
-    },
-    "MoreRewards.Texts.Page.Counts.{0} HOURS.Many": {
-      "en": "{0} HOURS",
-      "zh": "持续{0}小时",
-      "text": "{0}時間",
-      "counts": {
-        "other": "{0}時間"
-      }
-    },
-    "MoreRewards.Texts.Page.Counts.{0} MIN.One": {
-      "en": "{0} MIN",
-      "zh": "持续{0}分钟",
-      "text": "{0}分"
-    },
     "MoreRewards.about.Name": {
       "en": "More Rewards",
       "zh": "更多奖励",
@@ -1458,6 +1425,50 @@
       "en": "true lets you buy a reward in the shop before you have the reward it needs, at double the price.",
       "zh": "设为 true 时，还没获得前置规划也能在商店购买，价格翻倍。",
       "text": "trueなら、先に必要な報酬を持っていなくても、ショップで2倍の値段で買えます。"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} days.One": {
+      "en": "{0} day",
+      "zh": "持续{0}天",
+      "text": "{0}日間"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} days.Many": {
+      "en": "{0} days",
+      "zh": "持续{0}天",
+      "text": "{0}日間",
+      "counts": {
+        "other": "{0}日間"
+      }
+    },
+    "MoreRewards.Texts.Page.Counts.{0} hours.One": {
+      "en": "{0} hour",
+      "zh": "持续{0}小时",
+      "text": "{0}時間"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} hours.Many": {
+      "en": "{0} hours",
+      "zh": "持续{0}小时",
+      "text": "{0}時間",
+      "counts": {
+        "other": "{0}時間"
+      }
+    },
+    "MoreRewards.Texts.Page.Counts.{0} min.One": {
+      "en": "{0} min",
+      "zh": "持续{0}分钟",
+      "text": "{0}分"
+    },
+    "MoreRewards.Texts.Page.Counts.You need {0} more points.One": {
+      "en": "You need {0} more point",
+      "zh": "还差 {0} 点",
+      "text": "あと{0}ポイント必要"
+    },
+    "MoreRewards.Texts.Page.Counts.You need {0} more points.Many": {
+      "en": "You need {0} more points",
+      "zh": "还差 {0} 点",
+      "text": "あと{0}ポイント必要",
+      "counts": {
+        "other": "あと{0}ポイント必要"
+      }
     }
   }
 }

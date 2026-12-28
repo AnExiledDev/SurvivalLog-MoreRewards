@@ -26,7 +26,7 @@ public class PageCheckCostTests
 
         Assert.Equal(before, page.Number("searches"));
         Assert.True(page.Is("rootOf(frame).classList.contains('slmr-many')"));
-        Assert.Equal("\U0001F512 1/3", page.Text("frame.contentDocument.querySelector('.pin-count').textContent"));
+        Assert.Equal("1/3", page.Text("frame.contentDocument.querySelector('.pin-count').textContent"));
     }
 
     [Fact]
@@ -59,7 +59,7 @@ public class PageCheckCostTests
         page.Run("stateOf(frame).cards[1].pinned = true;");
         page.Tick();
 
-        Assert.Equal("\U0001F512 2/3", page.Text("frame.contentDocument.querySelector('.pin-count').textContent"));
+        Assert.Equal("2/3", page.Text("frame.contentDocument.querySelector('.pin-count').textContent"));
         Assert.EndsWith("(2/3)", page.Text("slotOf(frame, 4).querySelector('.pin-tip').textContent"));
     }
 

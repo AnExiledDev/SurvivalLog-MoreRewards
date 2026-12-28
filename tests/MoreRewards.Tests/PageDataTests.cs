@@ -62,13 +62,15 @@ public class PageDataTests
     [Fact]
     public void The_ban_list_carries_each_ban_with_its_names_and_refund()
     {
-        var rows = new[] { new BanRow(30012, new[] { "A \"one\"", "B" }, 3) };
+        var rows = new[] { new BanRow(30012, new[] { "A \"one\"", "B" }, "Res/icon/a.png", 3) };
 
-        using var json = JsonDocument.Parse(PageData.Bans(rows, 50, Language.English));
+        using var json = JsonDocument.Parse(PageData.Bans(rows, 50, 2, Language.English));
         var root = json.RootElement;
         var row = root.GetProperty("rows")[0];
 
         Assert.Equal(50, root.GetProperty("refund").GetInt32());
+        Assert.Equal(2, root.GetProperty("free").GetInt32());
+        Assert.Equal("Res/icon/a.png", row.GetProperty("icon").GetString());
         Assert.Equal(30012, row.GetProperty("id").GetInt32());
         Assert.Equal("A \"one\"", row.GetProperty("names")[0].GetString());
         Assert.Equal(3, row.GetProperty("refund").GetInt32());
@@ -79,9 +81,9 @@ public class PageDataTests
     {
         var rows = new[]
         {
-            new SettingRow("Shop.ShopPerDay", "Shop", "ShopPerDay", SettingKind.Int, "2", 0, 20, Array.Empty<string>(), "How many", false, true),
-            new SettingRow("Shop.ShopReset", "Shop", "ShopReset", SettingKind.Choice, "Day", 0, 0, new[] { "Never", "Day", "Week" }, "When", false, true),
-            new SettingRow("General.Enabled", "General", "Enabled", SettingKind.Bool, "true", 0, 0, Array.Empty<string>(), "On", true, true),
+            new SettingRow("Shop.ShopPerDay", "Shop", "ShopPerDay", SettingKind.Int, "2", "0", 0, 20, Array.Empty<string>(), "How many", false, true),
+            new SettingRow("Shop.ShopReset", "Shop", "ShopReset", SettingKind.Choice, "Day", "Week", 0, 0, new[] { "Never", "Day", "Week" }, "When", false, true),
+            new SettingRow("General.Enabled", "General", "Enabled", SettingKind.Bool, "true", "false", 0, 0, Array.Empty<string>(), "On", true, true),
         };
 
         using var json = JsonDocument.Parse(PageData.Settings(rows, Language.English));
@@ -90,6 +92,7 @@ public class PageDataTests
         Assert.Equal("int", list[0].GetProperty("kind").GetString());
         Assert.Equal(20, list[0].GetProperty("max").GetInt32());
         Assert.Equal("2", list[0].GetProperty("value").GetString());
+        Assert.Equal("0", list[0].GetProperty("standard").GetString());
         Assert.Equal("Week", list[1].GetProperty("options")[2].GetString());
         Assert.Equal("bool", list[2].GetProperty("kind").GetString());
         Assert.True(list[2].GetProperty("restart").GetBoolean());

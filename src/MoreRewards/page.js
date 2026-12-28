@@ -25,8 +25,15 @@
   var LOCKS_LEFT = 'slmr-locks';
   var LOCKS_FULL = 'slmr-full';
   var COLUMNS = '--slmr-columns';
-  var LOCK = '\uD83D\uDD12';
-  var DOT = ' \u00B7 ';
+  var FOOT = 'slmr-foot';
+  // How many shop rows are drawn at first, and how many more each time the end of the list comes near.
+  var ROW_STEP = 40;
+  // The mod's icons, as the shapes of a 24 by 24 drawing.
+  var LOCK = '<path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z"/>';
+  var BASKET = '<path d="M8.5 3 5 9H2v2h1.2l1.7 8.3A2 2 0 0 0 6.9 21h10.2a2 2 0 0 0 2-1.7L20.8 11H22V9h-3l-3.5-6-1.7 1 2.9 5H7.3l2.9-5zM8 13h2v5H8zm6 0h2v5h-2z"/>';
+  var BLOCKED = '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM4.5 12a7.5 7.5 0 0 1 12-6L6 16.5A7.4 7.4 0 0 1 4.5 12zm7.5 7.5a7.4 7.4 0 0 1-4.5-1.5L18 7.5a7.5 7.5 0 0 1-6 12z"/>';
+  var GEAR = '<path d="M10 2h4l.6 2.7 1.9.8 2.4-1.5 2.8 2.8-1.5 2.4.8 1.9L22 10v4l-2.7.6-.8 1.9 1.5 2.4-2.8 2.8-2.4-1.5-1.9.8L14 22h-4l-.6-2.7-1.9-.8-2.4 1.5-2.8-2.8 1.5-2.4-.8-1.9L2 14v-4l2.7-.6.8-1.9L4 5.1l2.8-2.8 2.4 1.5 1.9-.8zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/>';
+  var LENS = '<path d="M10 3a7 7 0 1 0 4.3 12.5l5 5 1.4-1.4-5-5A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/>';
   // The game's page is a flex column (.panel > .content) with the card grid between the title and the footer. Many
   // cards: the grid takes only the height left over and scrolls inside it, and its columns come from --slmr-columns.
   // A scrolling box clips what spills over its edges, so the padding holds what the game's cards draw outside
@@ -48,6 +55,10 @@
     'html.slmr-compact .card-cost{overflow-wrap:anywhere;margin-bottom:8px}',
     'html.slmr-compact .card-btn{font-size:14px;letter-spacing:2px;white-space:normal;overflow-wrap:anywhere;padding:9px 6px 10px}'
   ];
+  function picture(color, shape) {
+    return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#' + color + '">' + shape + '</svg>') + '")';
+  }
+
   // The game greys every lock button but the locked one once a card is locked; with more locks allowed, the mod lifts
   // that while locks are left and greys the rest itself when they run out. The shop and the notices are fixed to the
   // window, so they sit above the cards however the page scrolls.
@@ -59,90 +70,81 @@
     'html.slmr-full .pin-btn svg{opacity:.4}',
     'html.slmr-full .pin-btn.on{cursor:pointer}',
     'html.slmr-full .pin-btn.on svg{opacity:1}',
-    '.card .mr-life{position:absolute;top:14px;left:14px;z-index:3;font:11px var(--font-num);letter-spacing:2px;padding:2px 7px;border:1px solid;background:rgba(0,0,0,0.35)}',
-    '.card .mr-life.perm{color:#9fd38a;border-color:rgba(140,210,120,0.45)}',
-    '.card .mr-life.once{color:#e0b070;border-color:rgba(224,176,112,0.5)}',
-    '.card .mr-life.timed{color:#8ec5e8;border-color:rgba(142,197,232,0.5)}',
-    '.mr-acts{display:flex;justify-content:space-between;margin-top:10px;gap:8px}',
-    '.mr-acts button{flex:1;background:transparent;border:1px solid var(--border-light);color:var(--text-meta);font:12px var(--font-main);letter-spacing:1px;padding:5px 4px;cursor:pointer}',
-    '.mr-acts button:hover{color:var(--text-main);border-color:var(--border-highlight)}',
-    '.mr-acts button.ban:hover{color:var(--danger);border-color:rgba(255,82,82,0.6)}',
-    '.mr-acts button b{font-family:var(--font-num);color:var(--highlight);font-weight:normal;margin-left:3px}',
-    '.pin-count{font-family:var(--font-num);color:var(--highlight);margin-left:14px;font-size:14px}',
-    '.mr-foot-btns .ghost-btn{margin-left:18px;border-color:var(--border-highlight) !important;color:var(--highlight) !important}',
+    '.card .mr-life{position:absolute;top:10px;left:10px;z-index:3;padding:2px 8px;border-radius:9px;background:#2c251e;color:#d9cfc0;font:700 11px/14px var(--font-main);letter-spacing:0}',
+    // The star the game puts on a special card has the corner, so the label goes under it.
+    '.card.exclusive .mr-life{top:46px}',
+    '.mr-life.perm{color:#74d162}',
+    '.mr-life.once{color:#ffb02e}',
+    '.mr-life.timed{color:#8ec5e8}',
+    '.mr-acts{display:flex;margin-top:10px}',
+    '.mr-acts button,.mr-foot-btns button{border:0;border-radius:8px;background:#40372d;color:#f4efe6;font:700 13px/18px var(--font-main);letter-spacing:0;cursor:pointer}',
+    '.mr-acts button:hover,.mr-foot-btns button:hover{background:#5a4d3e}',
+    '.mr-acts button{flex:1;padding:6px 8px}',
+    '.mr-acts button b{margin-left:6px;color:#ffc933}',
+    '.pin-count{flex:none;margin-left:14px;padding-left:20px;background:' + picture('ffc933', LOCK) + ' left center/16px no-repeat;color:#ffc933;font:700 14px var(--font-main)}',
+    '.mr-foot-btns{display:flex;gap:8px;margin-left:14px}',
+    '.mr-foot-btns button{padding:10px 14px 10px 38px;white-space:nowrap;background-repeat:no-repeat;background-position:13px center;background-size:18px}',
+    '.mr-foot-btns .mr-shop-btn{background-image:' + picture('ffc933', BASKET) + '}',
+    '.mr-foot-btns .mr-bans-btn{background-image:' + picture('ffc933', BLOCKED) + '}',
+    '.mr-foot-btns .mr-set-btn{background-image:' + picture('ffc933', GEAR) + '}',
+    // The game keeps its footer 1050px wide, too narrow for the three extra buttons on one line.
+    'html.slmr-foot .footer{max-width:min(1500px,96vw)}',
     '.footer-left{min-width:max-content;overflow:visible}',
     '.mr-foot small{display:block;color:var(--text-meta);font-size:13px;margin-top:2px;white-space:nowrap}',
-    '.shop{position:fixed;inset:0;z-index:200;background:rgba(8,6,4,0.82);display:flex;align-items:center;justify-content:center}',
-    '.shop[hidden]{display:none}',
-    '.shop-card{width:min(1500px,92vw);height:min(900px,88vh);display:grid;grid-template-rows:auto auto auto 1fr auto;border:1px solid var(--border-highlight);background:linear-gradient(180deg,rgba(40,34,26,0.98),rgba(22,18,14,0.98));box-shadow:0 30px 90px rgba(0,0,0,0.8)}',
-    '.shop-hd{display:flex;align-items:center;gap:24px;padding:20px 28px 12px}',
-    '.shop-hd h2{color:#fff;font-size:30px;letter-spacing:10px;font-weight:bold;margin:0}',
-    '.shop-hd .rate{color:var(--text-dim);font-size:15px;line-height:1.5}',
-    '.shop-hd .rate b{color:var(--highlight);font-family:var(--font-num)}',
-    '.shop-hd .sp{flex:1}',
-    '.shop-hd .x{font-size:28px;color:var(--text-dim);cursor:pointer;background:none;border:0}',
-    '.shop-hd .x:hover{color:#fff}',
-    '.shop-tools{display:flex;gap:14px;align-items:center;padding:0 28px 14px;border-bottom:1px solid var(--border-divider)}',
-    '.shop-tools input{flex:1;background:rgba(0,0,0,0.45);border:1px solid var(--border-light);color:#fff;padding:10px 14px;font:17px var(--font-main);outline:none;user-select:text}',
-    '.shop-tools input:focus{border-color:var(--highlight)}',
-    '.chips{display:flex;flex-wrap:wrap;gap:6px}',
-    '.chips span{padding:6px 12px;border:1px solid var(--border-light);color:var(--text-dim);font-size:14px;cursor:pointer}',
-    '.chips span.on{background:rgba(255,200,58,0.15);color:var(--highlight);border-color:var(--border-highlight)}',
-    '.chips span i{font-style:normal;font-family:var(--font-num);color:var(--text-meta);margin-left:5px}',
-    '.shop-cats{padding:10px 28px}',
-    '.shop-list{overflow-y:auto;padding:4px 28px 10px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;align-content:start;min-height:0}',
-    '.shop-list::-webkit-scrollbar{width:8px}',
-    '.shop-list::-webkit-scrollbar-thumb{background:rgba(255,200,80,.35)}',
-    '.sr{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 14px;border:1px solid var(--border-card);background:rgba(40,34,26,0.85)}',
-    '.sr img{width:60px;height:60px;object-fit:contain}',
-    '.sr .n{color:#fff;font-size:17px;font-weight:bold;display:flex;gap:10px;align-items:center}',
-    '.sr .d{color:var(--text-dim);font-size:13px;line-height:1.45;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
-    '.sr .why{color:#e0a070;font-size:13px;margin-top:4px}',
-    '.sr .early{color:var(--text-meta);font-size:12px;margin-top:4px}',
-    '.sr .buy{text-align:right}',
-    '.sr .p{font-family:var(--font-num);font-size:22px;color:var(--highlight)}',
-    '.sr .p s{color:var(--text-meta);font-size:14px;margin-right:6px}',
-    '.sr button{margin-top:6px;background:rgba(255,200,58,0.12);border:1px solid var(--border-highlight);color:var(--highlight);padding:6px 18px;font:bold 14px var(--font-main);letter-spacing:3px;cursor:pointer}',
-    '.sr button:hover{background:rgba(255,200,58,0.28);color:#fff}',
-    '.sr.grey{opacity:.45}',
-    '.sr.grey button{visibility:hidden}',
-    '.sr.poor .p{color:var(--danger)}',
-    '.sr.poor button{opacity:.4;pointer-events:none}',
-    '.sr .tag{font:11px var(--font-num);letter-spacing:2px;padding:1px 6px;border:1px solid;font-weight:normal}',
-    '.sr .tag.perm{color:#9fd38a;border-color:rgba(140,210,120,0.45)}',
-    '.sr .tag.once{color:#e0b070;border-color:rgba(224,176,112,0.5)}',
-    '.sr .tag.timed{color:#8ec5e8;border-color:rgba(142,197,232,0.5)}',
-    '.shop-ft{display:flex;align-items:center;gap:20px;padding:14px 28px;border-top:1px solid var(--border-divider);color:var(--text-dim);font-size:15px}',
-    '.shop-ft b{color:var(--highlight);font-family:var(--font-num);font-size:20px}',
-    '.shop-ft .sp{flex:1}',
-    '.shop-none{grid-column:1 / -1;padding:60px;text-align:center;color:var(--text-dim)}',
-    '.mr-pane{position:fixed;inset:0;z-index:200;background:rgba(8,6,4,0.82);display:flex;align-items:center;justify-content:center}',
-    '.mr-pane[hidden]{display:none}',
-    '.mr-pane-card{width:min(1100px,90vw);max-height:88vh;display:flex;flex-direction:column;border:1px solid var(--border-highlight);background:linear-gradient(180deg,rgba(40,34,26,0.98),rgba(22,18,14,0.98));box-shadow:0 30px 90px rgba(0,0,0,0.8)}',
-    '.mr-pane-hd{display:flex;align-items:center;padding:20px 28px 8px}',
-    '.mr-pane-hd h2{color:#fff;font-size:28px;letter-spacing:8px;font-weight:bold;margin:0}',
-    '.mr-pane-hd .sp{flex:1}',
-    '.mr-pane-hd .x{font-size:28px;color:var(--text-dim);cursor:pointer;background:none;border:0}',
-    '.mr-pane-hd .x:hover{color:#fff}',
-    '.mr-pane-note{color:var(--text-dim);font-size:14px;line-height:1.5;padding:0 28px 12px;border-bottom:1px solid var(--border-divider)}',
-    '.mr-pane-list{overflow-y:auto;padding:10px 28px 20px;min-height:0}',
-    '.mr-pane-list::-webkit-scrollbar{width:8px}',
-    '.mr-pane-list::-webkit-scrollbar-thumb{background:rgba(255,200,80,.35)}',
-    '.mr-pane-list h3{color:var(--highlight);font-size:15px;letter-spacing:3px;margin:16px 0 6px}',
-    '.mr-pane-none{padding:40px;text-align:center;color:var(--text-dim)}',
-    '.mr-row{display:flex;align-items:center;gap:16px;padding:10px 14px;border:1px solid var(--border-card);background:rgba(40,34,26,0.85);margin-bottom:6px}',
-    '.mr-row .txt{flex:1;min-width:0}',
-    '.mr-row .n{color:#fff;font-size:16px}',
-    '.mr-row .d{color:var(--text-dim);font-size:13px;line-height:1.45;margin-top:3px}',
-    '.mr-row .rs{color:#e0b070;font-size:12px;margin-left:10px}',
-    '.mr-row .r{font-family:var(--font-num);color:var(--highlight);font-size:18px}',
-    '.mr-row .ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:45%}',
-    '.mr-row button{background:rgba(255,200,58,0.12);border:1px solid var(--border-highlight);color:var(--highlight);padding:6px 14px;font:bold 14px var(--font-main);letter-spacing:2px;cursor:pointer}',
-    '.mr-row button:hover{background:rgba(255,200,58,0.28);color:#fff}',
-    '.mr-row button.off{background:transparent;color:var(--text-meta);border-color:var(--border-light)}',
-    '.mr-row input{width:72px;background:rgba(0,0,0,0.45);border:1px solid var(--border-light);color:#fff;padding:6px 8px;font:16px var(--font-num);text-align:center;outline:none;user-select:text}',
-    '.mr-row input:focus{border-color:var(--highlight)}',
-    '.toast2{position:fixed;left:50%;top:40px;transform:translateX(-50%);z-index:300;background:rgba(20,16,12,0.95);border:1px solid var(--border-highlight);color:var(--text-main);padding:10px 22px;font-size:16px}'
+    // ----- The windows -----
+    '.shop,.mr-pane{z-index:200}',
+    '.shop[hidden],.mr-pane[hidden]{display:none!important}',
+    '.shop-card{width:min(1180px,96vw);height:min(780px,92vh)}',
+    '.mr-pane-card{width:min(860px,94vw);height:min(720px,90vh)}',
+    '.mr-pane-bans .mr-pane-card{height:min(560px,90vh)}',
+    '.shop .ex-logo,.mr-pane .ex-logo{background-repeat:no-repeat;background-position:center;background-size:24px}',
+    '.shop .ex-logo{background-image:' + picture('ffc933', BASKET) + '}',
+    '.mr-pane-bans .ex-logo{background-image:' + picture('ffc933', BLOCKED) + '}',
+    '.mr-pane-settings .ex-logo{background-image:' + picture('ffc933', GEAR) + '}',
+    '.shop .ex-find::before{content:"";width:16px;height:16px;flex:none;background:' + picture('a9a196', LENS) + ' center/16px no-repeat}',
+    '.shop .ex-side{width:218px}',
+    '.shop-cats button{display:flex;align-items:center;gap:9px;width:100%;height:38px;margin-bottom:4px;padding:0 10px 0 7px;border:0;border-radius:8px;background:transparent;color:#d9cfc0;font:inherit;text-align:left;cursor:pointer}',
+    '.shop-cats button:hover{background:#2c251e}',
+    '.shop-cats button.on{background:#51442f;color:#fff}',
+    '.shop-cats i{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none}',
+    '.shop-cats button:first-child i{background:' + picture('ffc933', BASKET) + ' center/20px no-repeat}',
+    '.shop-cats img{max-width:28px;max-height:28px;object-fit:contain}',
+    '.shop-cats span{flex:1;min-width:0}',
+    '.shop-cats b{color:#a9a196;font-size:12px}',
+    '.shop-cats .on b{color:#ffc933}',
+    '.shop-picks,.shop-life{display:flex;flex-wrap:wrap;gap:6px}',
+    '.shop-picks{flex:none;gap:6px 18px;padding-right:8px}',
+    '.shop-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}',
+    '.sr{display:flex;align-items:flex-start;gap:10px;min-height:76px;contain:layout paint style}',
+    '.sr>img,.mr-ban>img{width:48px;height:48px;flex:none;object-fit:contain}',
+    '.sr .txt,.mr-ban .txt,.mr-setting .txt{flex:1;min-width:0}',
+    '.sr .n{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}',
+    '.sr .n b{font-size:14px;overflow-wrap:anywhere}',
+    '.sr .d{margin-top:3px;color:#a9a196;font-size:12px;line-height:1.4;overflow-wrap:anywhere}',
+    '.sr .why{margin-top:3px;color:#ffb02e;font-size:12px;white-space:pre-line}',
+    '.sr.grey>img,.sr.grey .n,.sr.grey .d,.sr.grey .p{opacity:.5}',
+    '.tag{font-size:11px;font-weight:700}',
+    '.tag.perm{color:#74d162}',
+    '.tag.once{color:#ffb02e}',
+    '.tag.timed{color:#8ec5e8}',
+    '.buy{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}',
+    '.buy .p{display:flex;align-items:baseline;gap:6px;color:#ffc933;font-size:18px;font-weight:700;line-height:1.1}',
+    '.buy s{color:#a9a196;font-size:12px;font-weight:400}',
+    '.sr.poor .p{color:#ff8a78}',
+    '.mr-pane .ex-main{padding-left:14px}',
+    '.mr-pane-note{flex:none;padding-right:12px;color:#a9a196;line-height:1.45}',
+    '.mr-ban,.mr-setting{display:flex;align-items:center;gap:12px;margin-bottom:6px;padding:8px 10px;border-radius:8px;background:#211b16}',
+    '.mr-ban .n{font-weight:700;overflow-wrap:anywhere}',
+    '.mr-ban .r{color:#ffc933;font-size:16px;font-weight:700}',
+    '.mr-group h3{margin:4px 0 8px;color:#ffc933;font-size:14px;letter-spacing:0}',
+    '.mr-setting{background:#17130f;contain:layout paint style}',
+    '.mr-setting:last-child{margin-bottom:0}',
+    '.mr-setting .n{font-weight:700}',
+    '.mr-setting .rs{margin-left:8px;color:#ffb02e;font-size:12px;font-weight:400}',
+    '.mr-setting .d{margin-top:2px;color:#a9a196;font-size:12px;line-height:1.4}',
+    '.mr-setting .ctl{display:flex;flex:none;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;max-width:45%}',
+    '.mr-setting input{width:64px;text-align:center;user-select:text}',
+    '.toast2{position:fixed;left:50%;top:40px;z-index:300;padding:11px 20px;transform:translateX(-50%);border:1px solid #ffc93366;border-radius:10px;background:#17130f;color:#f4efe6;font:700 14px/1.35 var(--font-main)}'
   ];
 
   // The page keeps only the English. The mod sends the words for the game's language as window.__slmorerewardsWords
@@ -208,11 +210,11 @@
     var query = (view.query || '').trim().toLowerCase();
     var noBuys = data.left === 0 ? tr('No shop purchases left today') : null;
     var matching = data.rows.map(function (row) {
-      return { row: row, life: lifeLabel(row.life).kind, why: row.why || noBuys, isPoor: !row.why && !noBuys && row.price > data.points };
+      return { row: row, life: lifeKind(row.life), why: row.why || noBuys, isPoor: !row.why && !noBuys && row.price > data.points };
     }).filter(function (entry) {
       if (view.onlyBuyable && (entry.why || entry.isPoor)) return false;
 
-      return !query || (entry.row.name + ' ' + entry.row.desc).toLowerCase().indexOf(query) >= 0;
+      return !query || searchText(entry.row).indexOf(query) >= 0;
     });
     var inLife = function (life) { return function (entry) { return life === 'all' || entry.life === life; }; };
     var inCat = function (cat) { return function (entry) { return cat === 'all' || entry.row.cat === cat; }; };
@@ -236,6 +238,11 @@
     };
   }
 
+  // Kept on the row, so typing does not join and lower-case every reward's text again.
+  function searchText(row) {
+    return row.__slmrText || (row.__slmrText = (row.name + ' ' + row.desc).toLowerCase());
+  }
+
   function tally(entries, key) {
     var counts = { all: entries.length };
 
@@ -255,15 +262,23 @@
   // A card's or shop row's label from how long its reward lasts, in game seconds: below 0 is permanent, 0 is one-time,
   // and anything else is how long, in whole days from 2 days up, otherwise in hours or minutes.
   function lifeLabel(seconds) {
-    if (seconds === undefined || seconds === null || seconds < 0) return { kind: 'perm', text: tr('PERMANENT') };
+    var kind = lifeKind(seconds);
 
-    if (seconds === 0) return { kind: 'once', text: tr('ONE-TIME') };
+    if (kind === 'perm') return { kind: kind, text: tr('Permanent') };
 
-    if (seconds >= 2 * 86400 && seconds % 86400 === 0) return timed(seconds / 86400, '{0} DAY', '{0} DAYS');
+    if (kind === 'once') return { kind: kind, text: tr('One-time') };
 
-    if (seconds % 3600 === 0) return timed(seconds / 3600, '{0} HOUR', '{0} HOURS');
+    if (seconds >= 2 * 86400 && seconds % 86400 === 0) return timed(seconds / 86400, '{0} day', '{0} days');
 
-    return timed(Math.round(seconds / 60), '{0} MIN', '{0} MIN');
+    if (seconds % 3600 === 0) return timed(seconds / 3600, '{0} hour', '{0} hours');
+
+    return timed(Math.round(seconds / 60), '{0} min', '{0} min');
+  }
+
+  function lifeKind(seconds) {
+    if (seconds === undefined || seconds === null || seconds < 0) return 'perm';
+
+    return seconds === 0 ? 'once' : 'timed';
   }
 
   function timed(count, one, many) {
@@ -348,6 +363,7 @@
 
     root.classList.remove(LOCKS_LEFT);
     root.classList.remove(LOCKS_FULL);
+    root.classList.remove(FOOT);
     ['.mr-life', '.mr-acts', '.mr-foot', '.mr-foot-btns', '.pin-count', '.shop', '.mr-pane'].forEach(function (selector) { removeAll(doc, selector); });
 
     // A card keeps the key of what it last showed; cleared, a later setup draws its buttons again.
@@ -618,11 +634,13 @@
     var points = Number(state.ownPoints) || 0;
 
     if (left) {
-      setText(left, 'pin-count', setupData.maxLocked > 1 ? LOCK + ' ' + locked + '/' + setupData.maxLocked : null);
+      setText(left, 'pin-count', setupData.maxLocked > 1 ? locked + '/' + setupData.maxLocked : null);
       footLines(left, points);
     }
 
     if (center) footButtons(doc, center);
+
+    if (!doc.documentElement.classList.contains(FOOT)) doc.documentElement.classList.add(FOOT);
   }
 
   function footLines(left, points) {
@@ -652,20 +670,20 @@
     removeChildren(box);
 
     if (setupData.shop) {
-      box.appendChild(button(doc, 'ghost-btn mr-shop-btn', tr('SHOP'), function () {
+      box.appendChild(button(doc, 'mr-shop-btn', tr('Shop'), function () {
         isShopAsked = true;
         post('shop');
       }));
     }
 
     if (setupData.ban) {
-      box.appendChild(button(doc, 'ghost-btn mr-bans-btn', tr('BANS'), function () {
+      box.appendChild(button(doc, 'mr-bans-btn', tr('Bans'), function () {
         asked.bans = true;
         post('bans');
       }));
     }
 
-    box.appendChild(button(doc, 'ghost-btn mr-set-btn', tr('SETTINGS'), function () {
+    box.appendChild(button(doc, 'mr-set-btn', tr('Settings'), function () {
       asked.settings = true;
       post('settings');
     }));
@@ -722,6 +740,94 @@
     return -1;
   }
 
+  // ---------- The windows ----------
+
+  // The shared look (Exiled's Toolkit), which the mod sends ahead of this script.
+  function look() {
+    return window.ExiledLook;
+  }
+
+  // The frame the shop, the ban list and the settings share, built once: a full-screen mask with a window on it, and in
+  // the window's head an icon, a title, a line under it, the figures and the close button. One listener hears every
+  // click in the window: the node clicked, or one around it, says what to do in __act.
+  function openable(doc, className, cardClass, acts) {
+    var L = look();
+    var panel = L.el(doc, 'div', className + ' ex-ui ex-mask');
+    var card = panel.appendChild(L.el(doc, 'div', cardClass + ' ex-win'));
+    var head = card.appendChild(L.el(doc, 'div', 'ex-head'));
+
+    head.appendChild(L.el(doc, 'div', 'ex-logo'));
+
+    var names = head.appendChild(L.el(doc, 'div'));
+
+    head.appendChild(L.el(doc, 'div', 'ex-gap'));
+
+    var figures = head.appendChild(L.el(doc, 'div', 'ex-figs rate'));
+
+    head.appendChild(acting(L.el(doc, 'button', 'x ex-x', 'X'), 'close'));
+    acts.close = function () { panel.hidden = true; };
+    panel.__bits = {
+      doc: doc,
+      card: card,
+      title: names.appendChild(L.el(doc, 'div', 'ex-title')),
+      sub: names.appendChild(L.el(doc, 'div', 'ex-sub')),
+      figures: figures
+    };
+    panel.addEventListener('click', function (e) {
+      if (e.target === panel) acts.close();
+      else actOn(e.target, panel, acts);
+    });
+    // Typed keys stay in the window: the game must not read them as hotkeys. Escape closes it.
+    panel.addEventListener('keydown', function (e) {
+      if (String(e.target.tagName).toUpperCase() !== 'INPUT') return;
+
+      e.stopPropagation();
+
+      if (e.key === 'Escape') acts.close();
+    });
+    watchTyping(panel);
+
+    return panel;
+  }
+
+  // Marks a node with what a click on it does; no name takes it away again.
+  function acting(node, act, arg) {
+    node.__act = act;
+    node.__arg = arg;
+
+    return node;
+  }
+
+  function actOn(node, panel, acts) {
+    while (node && node !== panel && !node.__act) node = node.parentElement;
+
+    if (node && node !== panel && acts[node.__act]) acts[node.__act](node.__arg);
+  }
+
+  // Drawn at the player's UI size (Exiled's Toolkit). The full-screen mask always fills the screen, so the window on it
+  // is what must fit.
+  function place(panel) {
+    panel.__bits.doc.body.appendChild(panel);
+    uiSize(panel, { fit: panel.__bits.card });
+  }
+
+  // The style the windows need, and the shared one, before a window is drawn.
+  function dress(doc) {
+    look().dress(doc);
+    addStyle(doc);
+  }
+
+  // A line kept in node with each {n} in bold, written again only when it reads differently.
+  function keptLine(node, en, values) {
+    var key = lang() + en + values.join('|');
+
+    if (node.__slmrLine === key) return;
+
+    node.__slmrLine = key;
+    removeChildren(node);
+    boldLine(node, en, values);
+  }
+
   // ---------- The shop ----------
 
   function isShopOpen(doc) {
@@ -733,303 +839,458 @@
   function drawShop(doc) {
     if (!shopData || !doc.body) return;
 
-    addStyle(doc);
+    dress(doc);
 
     var panel = doc.body.querySelector('.shop') || buildShop(doc);
 
+    // Shown before the list is drawn, so the end of the list can ask for more rows.
     panel.hidden = false;
-    drawShopHeader(panel);
-    drawShopList(panel);
+    drawShopHeader(panel.__bits);
+    drawShopList(panel.__bits);
   }
 
-  // The frame of the shop is built once; the header, list and points are drawn again whenever the plugin sends the
-  // shop, and the list again on every keystroke.
   function buildShop(doc) {
-    var panel = el(doc, 'div', 'shop');
-    var card = panel.appendChild(el(doc, 'div', 'shop-card'));
-    var head = card.appendChild(el(doc, 'div', 'shop-hd'));
-    var tools = card.appendChild(el(doc, 'div', 'shop-tools'));
-    var input = tools.appendChild(doc.createElement('input'));
-    var lives = tools.appendChild(el(doc, 'div', 'shop-life chips'));
-    var chips = tools.appendChild(el(doc, 'div', 'chips'));
-    var only = chips.appendChild(el(doc, 'span', 'only-buyable'));
+    var L = look();
+    var bits = null;
+    var again = function () {
+      bits.shown = ROW_STEP;
+      bits.scroll.scrollTop = 0;
+      drawShopList(bits);
+    };
+    var choose = function (key) {
+      return function (value) {
+        shopView[key] = value;
+        again();
+      };
+    };
+    var panel = openable(doc, 'shop', 'shop-card', {
+      cat: choose('cat'),
+      life: choose('life'),
+      only: function () { choose('onlyBuyable')(!shopView.onlyBuyable); },
+      buy: function (id) { post('shopbuy|' + id); }
+    });
 
-    head.appendChild(el(doc, 'h2'));
-    head.appendChild(el(doc, 'div', 'rate'));
-    head.appendChild(el(doc, 'span', 'sp'));
-    head.appendChild(button(doc, 'x', '\u2715', function () { panel.hidden = true; }));
-    card.appendChild(el(doc, 'div', 'shop-cats chips'));
-    card.appendChild(el(doc, 'div', 'shop-list'));
-    card.appendChild(el(doc, 'div', 'shop-ft'));
+    bits = panel.__bits;
+    bits.shown = ROW_STEP;
+    bits.rise = bits.figures.appendChild(L.el(doc, 'div', 'ex-fig'));
+    bits.left = bits.figures.appendChild(L.el(doc, 'div', 'ex-fig'));
+    bits.points = bits.figures.appendChild(L.el(doc, 'div', 'ex-fig'));
 
-    input.value = shopView.query;
-    input.addEventListener('input', function () {
-      shopView.query = input.value;
-      drawShopList(panel);
-    });
-    // Typed keys stay in the box: the game must not read them as hotkeys. Escape closes the shop.
-    input.addEventListener('keydown', function (e) {
-      e.stopPropagation();
+    var columns = bits.card.appendChild(L.el(doc, 'div', 'ex-cols'));
+    var side = columns.appendChild(L.el(doc, 'div', 'ex-side'));
+    var main = columns.appendChild(L.el(doc, 'div', 'ex-main'));
+    var find = main.appendChild(L.el(doc, 'div', 'shop-tools ex-find'));
+    var picks = main.appendChild(L.el(doc, 'div', 'shop-picks'));
 
-      if (e.key === 'Escape') panel.hidden = true;
+    bits.cats = side.appendChild(L.el(doc, 'div', 'shop-cats ex-scroll'));
+    bits.input = find.appendChild(doc.createElement('input'));
+    bits.lives = picks.appendChild(L.el(doc, 'div', 'shop-life'));
+    bits.only = picks.appendChild(acting(L.el(doc, 'button'), 'only'));
+    bits.none = main.appendChild(L.el(doc, 'div', 'shop-none ex-note'));
+    bits.scroll = main.appendChild(L.el(doc, 'div', 'shop-scroll ex-scroll'));
+    bits.list = bits.scroll.appendChild(L.el(doc, 'div', 'shop-list'));
+    bits.foot = bits.card.appendChild(L.el(doc, 'div', 'shop-ft ex-foot'));
+    bits.grow = L.grow(bits.scroll, function () { moreRows(bits); });
+    bits.input.value = shopView.query;
+    bits.input.addEventListener('input', function () {
+      shopView.query = bits.input.value;
+      again();
     });
-    only.addEventListener('click', function () {
-      shopView.onlyBuyable = !shopView.onlyBuyable;
-      drawShopList(panel);
-    });
-    panel.addEventListener('click', function (e) {
-      if (e.target === panel) panel.hidden = true;
-    });
-    watchTyping(panel);
-    doc.body.appendChild(panel);
-    // Drawn at the player's UI size (Exiled's Toolkit). The full-screen mask always fills the screen, so the window on
-    // it is what must fit.
-    uiSize(panel, { fit: card });
+    place(panel);
 
     return panel;
   }
 
-  function drawShopHeader(panel) {
-    var doc = panel.ownerDocument;
-    var rate = panel.querySelector('.rate');
-    var foot = panel.querySelector('.shop-ft');
+  function drawShopHeader(bits) {
+    var L = look();
+    var hasLimit = shopData.left !== null && shopData.left !== undefined;
+    var resets = RESETS[setupData ? setupData.shopReset : 'day'] || RESETS.day;
+    var search = tr('Search rewards by name or what they do');
 
-    panel.querySelector('h2').textContent = tr('SHOP');
-    panel.querySelector('input').placeholder = tr('Search rewards by name or what they do');
-    panel.querySelector('.only-buyable').textContent = tr('Only what I can buy');
+    L.text(bits.title, tr('Shop'));
+    L.text(bits.sub, tr(resets, setupData ? setupData.shopIncrease + '%' : ''));
+    keptLine(bits.rise, 'Prices now: card price {0}', ['+' + shopData.rise + '%']);
+    L.show(bits.left, hasLimit);
 
-    removeChildren(rate);
-    boldLine(rate, 'Prices now: card price {0}', ['+' + shopData.rise + '%']);
-    rate.appendChild(doc.createElement('br'));
-    boldLine(rate, RESETS[setupData ? setupData.shopReset : 'day'] || RESETS.day, [setupData ? setupData.shopIncrease + '%' : '']);
+    if (hasLimit) keptLine(bits.left, 'Purchases left today: {0}', [shopData.left]);
 
-    if (shopData.left !== null && shopData.left !== undefined) {
-      rate.appendChild(el(doc, 'span', '', DOT));
-      boldLine(rate, 'purchases left today: {0}', [shopData.left]);
-    }
+    keptLine(bits.points, 'Survival points: {0}', [shopData.points]);
+    L.text(bits.only, tr('Only what I can buy'));
+    L.text(bits.none, tr('No reward matches.'));
+    L.text(bits.foot, tr('You can buy any reward the game could offer you here, even ones that would not show up today.'));
 
-    removeChildren(foot);
-    boldLine(foot, 'Survival points: {0}', [shopData.points]);
-    foot.appendChild(el(doc, 'span', 'sp'));
-    foot.appendChild(el(doc, 'span', '', tr('You can buy any reward the game could offer you here, even ones that would not show up today.')));
+    if (bits.input.placeholder !== search) bits.input.placeholder = search;
   }
 
-  function drawShopList(panel) {
-    var doc = panel.ownerDocument;
+  // Works out what the filters leave, then draws the first rows of it; the rest follow as the list is scrolled.
+  function drawShopList(bits) {
+    var L = look();
     var view = shopList(shopData, shopView);
-    var cats = panel.querySelector('.shop-cats');
-    var list = panel.querySelector('.shop-list');
 
     shopView.cat = view.cat;
     shopView.life = view.life;
-    drawChips(panel, panel.querySelector('.shop-life'), view.lives, view.life, 'life');
-    panel.querySelector('.only-buyable').className = 'only-buyable' + (shopView.onlyBuyable ? ' on' : '');
-    drawChips(panel, cats, view.cats, view.cat, 'cat');
-    removeChildren(list);
-
-    if (!view.rows.length) list.appendChild(el(doc, 'div', 'shop-none', tr('No reward matches.')));
-
-    view.rows.forEach(function (entry) { list.appendChild(shopRow(doc, entry)); });
+    bits.rows = view.rows;
+    drawCats(bits, view);
+    drawLives(bits, view);
+    L.cls(bits.only, 'only-buyable ex-chip' + (shopView.onlyBuyable ? ' on' : ''));
+    L.show(bits.none, !view.rows.length);
+    L.show(bits.scroll, view.rows.length > 0);
+    drawRows(bits);
   }
 
-  // One row of filter chips, each with its count; clicking one sets that filter and draws the list again.
-  function drawChips(panel, box, chips, chosen, key) {
-    var doc = panel.ownerDocument;
+  function drawRows(bits) {
+    var doc = bits.doc;
+    // Without the observer nothing asks for more rows, so all of them are drawn.
+    var isPaged = typeof IntersectionObserver !== 'undefined';
+    var rows = isPaged ? bits.rows.slice(0, bits.shown) : bits.rows;
 
-    removeChildren(box);
-    chips.forEach(function (chipData) {
-      var chip = box.appendChild(el(doc, 'span', chipData.key === chosen ? 'on' : '', chipData.label));
+    look().list(bits.list, rows, function (entry) { return entry.row.id; }, function () { return makeShopRow(doc); }, drawShopRow);
+    bits.grow.again();
+  }
 
-      chip.appendChild(el(doc, 'i', '', String(chipData.count)));
-      chip.addEventListener('click', function () {
-        shopView[key] = chipData.key;
-        drawShopList(panel);
-      });
+  function moreRows(bits) {
+    if (!bits.rows || bits.shown >= bits.rows.length) return;
+
+    bits.shown += ROW_STEP;
+    drawRows(bits);
+  }
+
+  // The categories, each with the picture of the first reward in it.
+  function drawCats(bits, view) {
+    var L = look();
+    var doc = bits.doc;
+    var pictures = catPictures();
+
+    L.list(bits.cats, view.cats, function (cat) { return cat.key; }, function (cat) {
+      var node = acting(L.el(doc, 'button'), 'cat', cat.key);
+
+      node.__icon = node.appendChild(L.el(doc, 'i')).appendChild(doc.createElement('img'));
+      node.__name = node.appendChild(L.el(doc, 'span'));
+      node.__count = node.appendChild(L.el(doc, 'b'));
+
+      return node;
+    }, function (node, cat) {
+      L.cls(node, cat.key === view.cat ? 'on' : '');
+      L.img(node.__icon, pictures[cat.key]);
+      L.text(node.__name, cat.label);
+      L.text(node.__count, cat.count);
     });
   }
 
-  function shopRow(doc, entry) {
+  // Found once for each answer from the plugin.
+  function catPictures() {
+    if (shopData.__slmrPictures) return shopData.__slmrPictures;
+
+    var pictures = shopData.__slmrPictures = {};
+
+    shopData.rows.forEach(function (row) {
+      if (row.icon && !pictures[row.cat]) pictures[row.cat] = row.icon;
+    });
+
+    return pictures;
+  }
+
+  function drawLives(bits, view) {
+    var L = look();
+    var doc = bits.doc;
+
+    L.list(bits.lives, view.lives, function (life) { return life.key; }, function (life) {
+      var node = acting(L.el(doc, 'button'), 'life', life.key);
+
+      node.__name = node.appendChild(L.el(doc, 'span'));
+      node.__count = node.appendChild(L.el(doc, 'b'));
+
+      return node;
+    }, function (node, life) {
+      L.cls(node, 'ex-chip' + (life.key === view.life ? ' on' : ''));
+      L.text(node.__name, life.label);
+      L.text(node.__count, life.count);
+    });
+  }
+
+  function makeShopRow(doc) {
+    var L = look();
+    var node = L.el(doc, 'div');
+    var icon = node.appendChild(doc.createElement('img'));
+    var text = node.appendChild(L.el(doc, 'div', 'txt'));
+    var name = text.appendChild(L.el(doc, 'div', 'n'));
+    var side = L.el(doc, 'div', 'buy');
+    var price = side.appendChild(L.el(doc, 'div', 'p'));
+
+    node.__bits = {
+      icon: icon,
+      name: name.appendChild(L.el(doc, 'b')),
+      life: name.appendChild(L.el(doc, 'span')),
+      desc: text.appendChild(L.el(doc, 'div', 'd')),
+      why: text.appendChild(L.el(doc, 'div', 'why')),
+      cost: price.appendChild(L.el(doc, 's')),
+      price: price.appendChild(L.el(doc, 'span')),
+      buy: side.appendChild(L.el(doc, 'button', 'ex-btn on'))
+    };
+    node.appendChild(side);
+
+    return node;
+  }
+
+  function drawShopRow(node, entry) {
+    var L = look();
+    var bits = node.__bits;
     var row = entry.row;
-    var line = el(doc, 'div', 'sr' + (entry.why ? ' grey' : '') + (entry.isPoor ? ' poor' : ''));
-    var text = el(doc, 'div', 'txt');
-    var name = text.appendChild(el(doc, 'div', 'n', row.name));
-    var buy = el(doc, 'div', 'buy');
-    var price = buy.appendChild(el(doc, 'div', 'p'));
+    var label = setupData && setupData.labels ? lifeLabel(row.life) : null;
+    var why = shopReason(entry);
+    var canBuy = !entry.why && !entry.isPoor;
 
-    if (row.icon) {
-      var icon = line.appendChild(doc.createElement('img'));
+    L.cls(node, 'sr ex-card' + (entry.why ? ' grey' : '') + (entry.isPoor ? ' poor' : ''));
+    L.img(bits.icon, row.icon);
+    L.text(bits.name, row.name);
+    L.show(bits.life, !!label);
 
-      icon.src = row.icon;
-    } else {
-      line.appendChild(el(doc, 'span'));
+    if (label) {
+      L.cls(bits.life, 'tag ' + label.kind);
+      L.text(bits.life, label.text);
     }
 
-    if (setupData && setupData.labels) {
-      var label = lifeLabel(row.life);
+    L.text(bits.desc, row.desc);
+    L.show(bits.why, !!why);
+    L.text(bits.why, why);
+    L.show(bits.cost, row.cost !== row.price);
+    L.text(bits.cost, row.cost);
+    L.text(bits.price, row.price);
+    L.text(bits.buy, tr('Buy'));
+    L.show(bits.buy, canBuy);
+    acting(bits.buy, canBuy ? 'buy' : null, row.id);
+  }
 
-      name.appendChild(el(doc, 'span', 'tag ' + label.kind, label.text));
-    }
+  // Why the reward cannot be bought, or why it costs double, or how many points are still missing.
+  function shopReason(entry) {
+    if (entry.why) return entry.why;
 
-    text.appendChild(el(doc, 'div', 'd', row.desc));
+    var early = entry.row.early ? tr('Needs another reward first: double price') : '';
 
-    if (entry.why) text.appendChild(el(doc, 'div', 'why', entry.why));
-    else if (row.early) text.appendChild(el(doc, 'div', 'early', tr('Needs another reward first: double price')));
+    if (!entry.isPoor) return early;
 
-    price.appendChild(el(doc, 's', '', String(row.cost)));
-    price.appendChild(el(doc, 'span', '', String(row.price)));
+    var missing = entry.row.price - shopData.points;
+    var short = window.ExiledText.count(window.__slmorerewardsWords, 'You need {0} more point', 'You need {0} more points', missing);
 
-    if (!entry.why && !entry.isPoor) buy.appendChild(button(doc, '', tr('BUY'), function () { post('shopbuy|' + row.id); }));
-
-    line.appendChild(text);
-    line.appendChild(buy);
-
-    return line;
+    return early ? early + '\n' + short : short;
   }
 
   // ---------- The ban list and the settings ----------
 
-  // The frame both panels share, built once: a title, a note, and a list drawn again with each answer from the plugin.
-  function pane(doc, name) {
+  // One of the two, built the first time, with its title and note.
+  function openPane(doc, name, title, note, acts) {
+    dress(doc);
+
+    var L = look();
     var panel = doc.body.querySelector('.mr-pane-' + name);
 
-    if (panel) return panel;
+    if (!panel) {
+      panel = openable(doc, 'mr-pane mr-pane-' + name, 'mr-pane-card', acts);
 
-    panel = el(doc, 'div', 'mr-pane mr-pane-' + name);
+      var main = panel.__bits.card.appendChild(L.el(doc, 'div', 'ex-main'));
 
-    var card = panel.appendChild(el(doc, 'div', 'mr-pane-card'));
-    var head = card.appendChild(el(doc, 'div', 'mr-pane-hd'));
-
-    head.appendChild(el(doc, 'h2'));
-    head.appendChild(el(doc, 'span', 'sp'));
-    head.appendChild(button(doc, 'x', '\u2715', function () { panel.hidden = true; }));
-    card.appendChild(el(doc, 'div', 'mr-pane-note'));
-    card.appendChild(el(doc, 'div', 'mr-pane-list'));
-    panel.addEventListener('click', function (e) {
-      if (e.target === panel) panel.hidden = true;
-    });
-    watchTyping(panel);
-    doc.body.appendChild(panel);
-    uiSize(panel, { fit: card });
-
-    return panel;
-  }
-
-  // Opens the panel with its title and note, and hands back its list, emptied, keeping how far it was scrolled.
-  function openPane(doc, name, title, note) {
-    addStyle(doc);
-
-    var panel = pane(doc, name);
-    var list = panel.querySelector('.mr-pane-list');
-    var scrolled = list.scrollTop || 0;
+      panel.__bits.note = main.appendChild(L.el(doc, 'div', 'mr-pane-note'));
+      panel.__bits.none = main.appendChild(L.el(doc, 'div', 'mr-pane-none ex-note'));
+      panel.__bits.list = main.appendChild(L.el(doc, 'div', 'mr-pane-list ex-scroll'));
+      place(panel);
+    }
 
     panel.hidden = false;
-    panel.querySelector('h2').textContent = title;
-    panel.querySelector('.mr-pane-note').textContent = note;
-    removeChildren(list);
-    setTimeout(function () { list.scrollTop = scrolled; });
+    L.text(panel.__bits.title, title);
+    L.text(panel.__bits.note, note);
 
-    return list;
+    return panel.__bits;
   }
 
   function drawBans(doc) {
     if (!bansData) return;
 
-    var list = openPane(doc, 'bans', tr('BANS'), tr('Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.', bansData.refund));
+    var L = look();
+    var note = tr('Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.', bansData.refund);
+    var bits = openPane(doc, 'bans', tr('Bans'), note, { unban: function (id) { post('unban|' + id); } });
+    var isEmpty = !bansData.rows.length;
 
-    if (!bansData.rows.length) list.appendChild(el(doc, 'div', 'mr-pane-none', tr('Nothing is banned this run.')));
+    bits.free = bits.free || bits.figures.appendChild(L.el(doc, 'div', 'ex-fig'));
+    L.show(bits.free, bansData.free > 0);
 
-    bansData.rows.forEach(function (row) {
-      var line = list.appendChild(el(doc, 'div', 'mr-row mr-ban'));
+    if (bansData.free > 0) keptLine(bits.free, 'Free bans left: {0}', [bansData.free]);
 
-      line.appendChild(el(doc, 'div', 'txt')).appendChild(el(doc, 'div', 'n', row.names.join(tr(', '))));
+    L.text(bits.none, tr('Nothing is banned this run.'));
+    L.show(bits.none, isEmpty);
+    L.show(bits.list, !isEmpty);
+    L.list(bits.list, bansData.rows, function (row) { return row.id; }, function (row) { return makeBan(doc, row); }, drawBan);
+  }
 
-      if (row.refund > 0) line.appendChild(el(doc, 'span', 'r', '+' + row.refund));
+  function makeBan(doc, row) {
+    var L = look();
+    var node = L.el(doc, 'div', 'mr-ban');
 
-      line.appendChild(button(doc, '', tr('REMOVE'), function () { post('unban|' + row.id); }));
-    });
+    node.__icon = node.appendChild(doc.createElement('img'));
+    node.__names = node.appendChild(L.el(doc, 'div', 'txt')).appendChild(L.el(doc, 'div', 'n'));
+    node.__refund = node.appendChild(L.el(doc, 'span', 'r'));
+    node.__remove = node.appendChild(acting(L.el(doc, 'button', 'ex-btn'), 'unban', row.id));
+
+    return node;
+  }
+
+  function drawBan(node, row) {
+    var L = look();
+
+    L.img(node.__icon, row.icon);
+    L.text(node.__names, row.names.join(tr(', ')));
+    L.text(node.__refund, row.refund > 0 ? '+' + row.refund : '');
+    L.text(node.__remove, tr('Remove'));
   }
 
   function drawSettings(doc) {
     if (!settingsData) return;
 
-    var list = openPane(doc, 'settings', tr('SETTINGS'), tr('More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.'));
-    var section = '';
+    var L = look();
+    var note = tr('More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.');
+    var bits = openPane(doc, 'settings', tr('Settings'), note, {
+      set: function (change) { setSetting(change.row, change.value); },
+      step: function (step) { sendNumber(step.node, (Number(step.node.__sent) || 0) + step.by); }
+    });
 
-    settingsData.rows.forEach(function (row) {
+    L.show(bits.none, false);
+    L.list(bits.list, settingGroups(settingsData.rows), function (group) { return group.name; }, function () { return makeGroup(doc); }, function (node, group) {
+      L.text(node.__title, tr(group.name));
+      L.list(node.__rows, group.rows, function (row) { return row.key; }, function (row) { return makeSetting(doc, row); }, drawSetting);
+    });
+  }
+
+  // The settings to show, under their section, in the order they were sent.
+  function settingGroups(rows) {
+    var groups = [];
+
+    rows.forEach(function (row) {
       if (!row.shown) return;
 
-      if (row.section !== section) {
-        section = row.section;
-        list.appendChild(el(doc, 'h3', '', tr(section)));
-      }
+      var last = groups[groups.length - 1];
 
-      list.appendChild(settingRow(doc, row));
+      if (!last || last.name !== row.section) groups.push(last = { name: row.section, rows: [] });
+
+      last.rows.push(row);
+    });
+
+    return groups;
+  }
+
+  function makeGroup(doc) {
+    var L = look();
+    var node = L.el(doc, 'div', 'mr-group ex-grp');
+
+    node.__title = node.appendChild(L.el(doc, 'h3'));
+    node.__rows = node.appendChild(L.el(doc, 'div'));
+
+    return node;
+  }
+
+  function makeSetting(doc, row) {
+    var L = look();
+    var node = L.el(doc, 'div', 'mr-setting');
+    var text = node.appendChild(L.el(doc, 'div', 'txt'));
+    var name = text.appendChild(L.el(doc, 'div', 'n'));
+
+    node.__name = name.appendChild(L.el(doc, 'span'));
+    node.__restart = name.appendChild(L.el(doc, 'span', 'rs'));
+    node.__desc = text.appendChild(L.el(doc, 'div', 'd'));
+    node.__controls = node.appendChild(L.el(doc, 'div', 'ctl'));
+
+    if (row.kind === 'bool') node.__switch = node.__controls.appendChild(L.el(doc, 'button'));
+    else if (row.kind !== 'choice') makeNumber(doc, node);
+
+    return node;
+  }
+
+  function drawSetting(node, row) {
+    var L = look();
+
+    node.__row = row;
+    // The config file's name for it, with its words apart: OptionCount reads Option Count.
+    L.text(node.__name, row.name.replace(/([a-z])([A-Z])/g, '$1 $2'));
+    L.text(node.__restart, tr('takes effect after a restart'));
+    L.show(node.__restart, row.restart);
+    L.text(node.__desc, row.desc);
+
+    if (row.kind === 'bool') drawSwitch(node, row);
+    else if (row.kind === 'choice') drawChoices(node, row);
+    else drawNumber(node, row);
+  }
+
+  function drawSwitch(node, row) {
+    var isOn = row.value === 'true';
+
+    look().cls(node.__switch, 'ex-sw' + (isOn ? ' on' : ''));
+    acting(node.__switch, 'set', { row: row, value: isOn ? 'false' : 'true' });
+  }
+
+  function drawChoices(node, row) {
+    var L = look();
+    var doc = node.ownerDocument;
+
+    L.list(node.__controls, row.options, function (option) { return option; }, function (option) {
+      return L.el(doc, 'button', '', option);
+    }, function (chip, option) {
+      L.cls(chip, 'ex-chip' + (option === row.value ? ' on' : ''));
+      acting(chip, 'set', { row: row, value: option });
     });
   }
 
-  function settingRow(doc, row) {
-    var line = el(doc, 'div', 'mr-row mr-setting');
-    var text = line.appendChild(el(doc, 'div', 'txt'));
-    var name = text.appendChild(el(doc, 'div', 'n', row.name));
-    var controls = line.appendChild(el(doc, 'div', 'ctl'));
+  // A number box between - and +, and a button for the default while the number is another one. A typed number is sent
+  // when the box loses focus or on Enter.
+  function makeNumber(doc, node) {
+    var L = look();
+    var box = node.__controls;
+    var input = doc.createElement('input');
+    // Number('') is 0, so a box left blank would set the lowest value.
+    var send = function () { sendNumber(node, input.value.trim() === '' ? NaN : Number(input.value)); };
 
-    if (row.restart) name.appendChild(el(doc, 'span', 'rs', tr('takes effect after a restart')));
-
-    text.appendChild(el(doc, 'div', 'd', row.desc));
-
-    if (row.kind === 'bool') {
-      var isOn = row.value === 'true';
-
-      controls.appendChild(button(doc, isOn ? 'on' : 'off', tr(isOn ? 'ON' : 'OFF'), function () { setSetting(row, isOn ? 'false' : 'true'); }));
-    } else if (row.kind === 'choice') {
-      var chips = controls.appendChild(el(doc, 'div', 'chips'));
-
-      row.options.forEach(function (option) {
-        var chip = chips.appendChild(el(doc, 'span', option === row.value ? 'on' : '', option));
-
-        chip.addEventListener('click', function () { setSetting(row, option); });
-      });
-    } else {
-      numberControls(doc, controls, row);
-    }
-
-    return line;
+    node.__default = L.el(doc, 'button', 'to-default ex-btn');
+    node.__input = input;
+    input.className = 'ex-in';
+    box.appendChild(acting(L.el(doc, 'button', 'ex-btn', '-'), 'step', { node: node, by: -1 }));
+    box.appendChild(input);
+    box.appendChild(acting(L.el(doc, 'button', 'ex-btn', '+'), 'step', { node: node, by: 1 }));
+    box.insertBefore(node.__default, box.firstChild);
+    input.addEventListener('change', send);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') send();
+    });
   }
 
-  // A number box between - and +. A typed number is sent when the box loses focus or on Enter, held to the range.
+  function drawNumber(node, row) {
+    var L = look();
+    var isChanged = row.standard !== undefined && row.standard !== row.value;
+
+    // A number being typed stays while something else is changed.
+    if (node.__sent !== row.value) node.__input.value = row.value;
+
+    node.__sent = row.value;
+    L.show(node.__default, isChanged);
+    L.text(node.__default, tr('Default: {0}', row.standard));
+    acting(node.__default, isChanged ? 'set' : null, { row: row, value: row.standard });
+  }
+
   // The box always ends up showing the number the setting will have: a blank box or one with no number in it changes
   // nothing and shows the setting again, and a number past the range shows the end of the range it was held to.
-  function numberControls(doc, controls, row) {
-    var value = Number(row.value) || 0;
-    var input = doc.createElement('input');
-    var send = function (number) {
-      if (isNaN(number)) {
-        input.value = row.value;
-        return;
-      }
+  function sendNumber(node, number) {
+    var row = node.__row;
 
-      var held = Math.max(row.min, Math.min(row.max, Math.round(number)));
+    if (isNaN(number)) {
+      node.__input.value = row.value;
+      return;
+    }
 
-      input.value = String(held);
+    var held = String(Math.max(row.min, Math.min(row.max, Math.round(number))));
 
-      if (String(held) !== row.value) setSetting(row, String(held));
-    };
-    // Number('') is 0, so a box left blank would set the lowest value.
-    var typed = function () { return input.value.trim() === '' ? NaN : Number(input.value); };
+    node.__input.value = held;
 
-    controls.appendChild(button(doc, '', '-', function () { send(value - 1); }));
-    controls.appendChild(input);
-    controls.appendChild(button(doc, '', '+', function () { send(value + 1); }));
-    input.value = row.value;
-    input.addEventListener('change', function () { send(typed()); });
-    // Typed keys stay in the box: the game must not read them as hotkeys.
-    input.addEventListener('keydown', function (e) {
-      e.stopPropagation();
+    if (held === node.__sent) return;
 
-      if (e.key === 'Enter') send(typed());
-
-      if (e.key === 'Escape') input.closest('.mr-pane').hidden = true;
-    });
+    // What the plugin answers is what the box shows, also when it keeps the old number.
+    node.__sent = held;
+    setSetting(row, held);
   }
 
   function setSetting(row, value) {

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.13.0
+
+- New look for the shop, the ban list, the settings window and the Rewards tab, to match the other new windows. Needs Exiled's Toolkit 0.51.0 or newer.
+- The shop has a list of categories with a picture and a count for each, and shows your points, today's prices and how many purchases you have left at the top. "Only what I can buy" hides the rest.
+- A reward that costs too much says how many points you are missing.
+- The ban list shows a picture for each reward, the points you get back, and how many free bans you have left.
+- A setting you changed on the rewards screen shows its default.
+- Pressing - and then + quickly on a setting now saves both presses.
+- Opening the shop, buying from it and searching it are much faster. So is the Rewards tab.
+- On the rewards screen, setting descriptions now show in your language.
+
 ## 0.12.11
 
 - Made for Survival Log 1.2.24806.
