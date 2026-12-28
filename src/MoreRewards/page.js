@@ -175,6 +175,8 @@
   var isShopAsked = false;
   var bansData = null;
   var settingsData = null;
+  // Settings sent to the plugin that it has not answered yet.
+  var answersDue = 0;
   var asked = { bans: false, settings: false };
   var rewardsDoc = null;
   var rewardsFrame = null;
@@ -351,6 +353,7 @@
     shopData = null;
     bansData = null;
     settingsData = null;
+    answersDue = 0;
     isShopAsked = false;
     asked.bans = false;
     asked.settings = false;
@@ -398,6 +401,7 @@
 
   function settings(data) {
     settingsData = data;
+    answersDue = Math.max(0, answersDue - 1);
     drawIfWanted('settings', drawSettings);
   }
 
@@ -1263,6 +1267,10 @@
     var L = look();
     var isChanged = row.standard !== undefined && row.standard !== row.value;
 
+    // Quick presses on + are answered one by one. An answer to an earlier press would set the number back, so only the
+    // last one counts.
+    if (answersDue > 0 && node.__sent !== undefined) return;
+
     // A number being typed stays while something else is changed.
     if (node.__sent !== row.value) node.__input.value = row.value;
 
@@ -1294,6 +1302,7 @@
   }
 
   function setSetting(row, value) {
+    answersDue++;
     post('set|' + row.key + '|' + value);
   }
 

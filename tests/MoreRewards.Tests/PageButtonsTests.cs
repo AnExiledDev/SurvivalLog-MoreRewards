@@ -276,6 +276,27 @@ public class PageButtonsTests
     }
 
     [Fact]
+    public void Quick_presses_on_plus_all_count_while_the_answers_come_in()
+    {
+        var page = OpenSettings();
+        const string row = "{key: 'Shop.ShopPerDay', section: 'Shop', name: 'ShopPerDay', kind: 'int', value: VALUE, standard: '0', min: 0, max: 20, options: [], desc: 'x', restart: false, shown: true}";
+        var plus = "fire(" + Row(0) + ".querySelectorAll('button').filter(function (node) { return node.textContent === '+'; })[0], 'click');";
+
+        void Answer(string value) => page.Run("window.__slmorerewards.settings({lang: 'en', rows: [" + row.Replace("VALUE", "'" + value + "'") + "]});");
+
+        Answer("5");
+        page.Run(plus);
+        page.Run(plus);
+        Answer("6");
+        page.Run(plus);
+        Answer("7");
+        Answer("8");
+
+        Assert.Equal(string.Join(",", Prefix + "set|Shop.ShopPerDay|6", Prefix + "set|Shop.ShopPerDay|7", Prefix + "set|Shop.ShopPerDay|8"), page.Text("posted.join(',')"));
+        Assert.Equal("8", page.Text(Row(0) + ".querySelector('input').value"));
+    }
+
+    [Fact]
     public void A_choice_sends_the_one_clicked()
     {
         var page = OpenSettings();
