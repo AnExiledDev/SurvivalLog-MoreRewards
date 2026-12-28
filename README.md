@@ -15,7 +15,7 @@ At the end of each day, Survival Log offers 3 rewards you can buy with survival 
 - **Lock more than one reward**: set `MaxLocked` and lock up to 1 less than the number of rewards. Locked rewards stay through a refresh and are still there the next day. The footer shows how many locks are in use.
 - **Ban**: a 「Ban」 button swaps a card for another and keeps that reward away for the rest of the run. A ban costs survival points (2 by default), and you can set it to ban every level of the same reward.
 - **The ban list**: a 「Bans」 button in the footer lists this run's bans, each with its picture and the points you get back. Removing one lets its rewards come back and gives back half of what the ban cost (configurable).
-- **Settings on the rewards screen**: a 「Settings」 button in the footer changes every More Rewards setting right there, and the change takes effect at once. A setting you changed shows its default.
+- **Settings on the rewards screen**: a 「Settings」 button in the footer changes every More Rewards setting right there, and the change takes effect at once. A number you changed shows its default next to it.
 - **How long a reward lasts**: each card says whether its reward is permanent, one-time, or lasts for a time, such as 「3 DAYS」.
 - **No repeats on refresh** (off by default): a refresh shows rewards you have not seen yet that day.
 - **Tomorrow's interest**: the footer shows the interest you will get when the day ends.
