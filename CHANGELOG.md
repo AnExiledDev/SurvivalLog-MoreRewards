@@ -10,6 +10,7 @@
 - Pressing - and then + quickly on a setting now saves both presses.
 - Opening the shop, buying from it and searching it are much faster. So is the Rewards tab.
 - On the rewards screen, setting descriptions now show in your language.
+- Made for Survival Log 1.3.25706.
 
 ## 0.12.11
 
