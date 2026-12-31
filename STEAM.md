@@ -5,8 +5,8 @@ Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/3-remove-with-care.png?v=2[/img]
-[img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
-[url=https://sldb.core-directive.com/mods/more-rewards/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 모드 페이지와 설치 가이드 / 日本語のMODページと導入ガイド / Страница мода и гайд по установке на русском / Page du mod et guide d'installation en français[/url]
+[img]https://sldb.core-directive.com/media/steam/languages-7.png?v=1[/img]
+[url=https://sldb.core-directive.com/mods/more-rewards/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 모드 페이지와 설치 가이드 / 日本語のMODページと導入ガイド / Страница мода и гайд по установке на русском / Page du mod et guide d'installation en français / Página del mod y guía de instalación en español[/url]
 
 [h2]Before you subscribe[/h2]
 [list]
@@ -27,7 +27,7 @@ At the end of each day, Survival Log offers 3 rewards you can buy with survival 
 [*][b]A shop[/b] (off by default) with every reward you can get, at prices and limits you set.[/*]
 [*][b]Your own rewards:[/b] add new ones or change the game's in a rewards file, or on Mod Manager's Rewards tab.[/*]
 [*][b]38 extra rewards[/b] (off by default), and wind rewards if you have Wind Power 0.9.3 or later.[/*]
-[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
+[*][b]Seven languages:[/b] English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -60,7 +60,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\more-rewards.log.
 [*][b]商店[/b]（默认关闭）：包含所有能获得的规划卡，价格和次数由你设定。[/*]
 [*][b]自定义规划卡：[/b]在奖励文件里新增卡或修改游戏原有的卡，也可以用 Mod Manager 的「奖励」页。[/*]
 [*][b]38 张额外规划卡[/b]（默认关闭），装有 Wind Power 0.9.3 或更高版本时还有风力规划卡。[/*]
-[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
+[*][b]七种语言：[/b]英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
 
 [h2]会用到什么[/h2]

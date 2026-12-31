@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.1
+
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
+
 ## 0.13.0
 
 - New look for the shop, the ban list, the settings window and the Rewards tab, to match the other new windows. Needs Exiled's Toolkit 0.51.0 or newer.

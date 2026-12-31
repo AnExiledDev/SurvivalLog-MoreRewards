@@ -1,0 +1,1484 @@
+{
+  "format": 1,
+  "language": "es-ES",
+  "name": "Español",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "MoreRewards.RewardsTabTexts.Levels.One": {
+      "en": "{0} level",
+      "zh": "{0}级",
+      "text": "{0} nivel"
+    },
+    "MoreRewards.RewardsTabTexts.Levels.Many": {
+      "en": "{0} levels",
+      "zh": "{0}级",
+      "text": "{0} niveles",
+      "counts": {
+        "one": "{0} nivel",
+        "other": "{0} niveles"
+      }
+    },
+    "MoreRewards.RewardsTabTexts.ReadsAt.One": {
+      "en": "How it reads at {0} level",
+      "zh": "显示效果：{0}级",
+      "text": "Cómo se lee con {0} nivel"
+    },
+    "MoreRewards.RewardsTabTexts.ReadsAt.Many": {
+      "en": "How it reads at {0} levels",
+      "zh": "显示效果：{0}级",
+      "text": "Cómo se lee con {0} niveles",
+      "counts": {
+        "one": "Cómo se lee con {0} nivel",
+        "other": "Cómo se lee con {0} niveles"
+      }
+    },
+    "MoreRewards.RewardsTabTexts.Rewards.One": {
+      "en": "{0} reward",
+      "zh": "{0}个奖励",
+      "text": "{0} recompensa"
+    },
+    "MoreRewards.RewardsTabTexts.Rewards.Many": {
+      "en": "{0} rewards",
+      "zh": "{0}个奖励",
+      "text": "{0} recompensas",
+      "counts": {
+        "one": "{0} recompensa",
+        "other": "{0} recompensas"
+      }
+    },
+    "MoreRewards.RewardsTabTexts.Names.Better wind turbines": {
+      "en": "Better wind turbines",
+      "zh": "风力增效",
+      "text": "Mejores aerogeneradores"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Higher interest": {
+      "en": "Higher interest",
+      "zh": "更高回息",
+      "text": "Más intereses"
+    },
+    "MoreRewards.RewardsTabTexts.Names.More cards to pick from": {
+      "en": "More cards to pick from",
+      "zh": "更多可选卡片",
+      "text": "Más cartas para elegir"
+    },
+    "MoreRewards.RewardsTabTexts.Names.More locks": {
+      "en": "More locks",
+      "zh": "更多锁定",
+      "text": "Más bloqueos"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Free refreshes": {
+      "en": "Free refreshes",
+      "zh": "免费刷新",
+      "text": "Renovaciones gratis"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Free bans": {
+      "en": "Free bans",
+      "zh": "免费禁用",
+      "text": "Vetos gratis"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Lottery": {
+      "en": "Lottery",
+      "zh": "彩票",
+      "text": "Lotería"
+    },
+    "MoreRewards.RewardsTabTexts.Names.Supply crate": {
+      "en": "Supply crate",
+      "zh": "补给箱",
+      "text": "Caja de suministros"
+    },
+    "MoreRewards.RewardsTabTexts.What.Wind turbines make more power. Needs Wind Power.": {
+      "en": "Wind turbines make more power. Needs Wind Power.",
+      "zh": "风力发电机产电更多。需要Wind Power模组。",
+      "text": "Los aerogeneradores producen más electricidad. Requiere Wind Power."
+    },
+    "MoreRewards.RewardsTabTexts.What.Your survival points earn more interest each day, and the most a day can pay goes up.": {
+      "en": "Your survival points earn more interest each day, and the most a day can pay goes up.",
+      "zh": "每天生存点的回息更多，单日回息上限也提高。",
+      "text": "Tus puntos de supervivencia dan más intereses cada día, y sube el máximo que puede pagar un día."
+    },
+    "MoreRewards.RewardsTabTexts.What.The end of the day and each refresh show more cards, up to 20.": {
+      "en": "The end of the day and each refresh show more cards, up to 20.",
+      "zh": "每天结束时和每次刷新显示更多卡片，最多 20 张。",
+      "text": "El final del día y cada renovación muestran más cartas, hasta 20."
+    },
+    "MoreRewards.RewardsTabTexts.What.You can lock more cards on the rewards screen. One card is always left unlocked.": {
+      "en": "You can lock more cards on the rewards screen. One card is always left unlocked.",
+      "zh": "生存规划界面可以锁定更多卡片。总会留一张不锁定。",
+      "text": "Puedes bloquear más cartas en la pantalla de recompensas. Siempre queda una carta sin bloquear."
+    },
+    "MoreRewards.RewardsTabTexts.What.The first refreshes each day cost nothing.": {
+      "en": "The first refreshes each day cost nothing.",
+      "zh": "每天前几次刷新不花生存点。",
+      "text": "Las primeras renovaciones de cada día no cuestan nada."
+    },
+    "MoreRewards.RewardsTabTexts.What.Ban cards for free, even with the ban button turned off in the settings. Each one is used up.": {
+      "en": "Ban cards for free, even with the ban button turned off in the settings. Each one is used up.",
+      "zh": "可以免费禁用卡片，即使设置里关闭了禁用按钮。每次用掉一个。",
+      "text": "Veta cartas gratis, incluso con el botón de vetar desactivado en los ajustes. Cada veto gratis se gasta al usarlo."
+    },
+    "MoreRewards.RewardsTabTexts.What.Pays out a random number of survival points when bought.": {
+      "en": "Pays out a random number of survival points when bought.",
+      "zh": "购买时随机获得生存点。",
+      "text": "Da una cantidad aleatoria de puntos de supervivencia al comprarla."
+    },
+    "MoreRewards.RewardsTabTexts.What.Puts a set list of items in your bag when bought. Change the items in MoreRewards.Rewards.json.": {
+      "en": "Puts a set list of items in your bag when bought. Change the items in MoreRewards.Rewards.json.",
+      "zh": "购买时把固定的物品放进背包。物品在 MoreRewards.Rewards.json 中修改。",
+      "text": "Pone una lista fija de objetos en tu mochila al comprarla. Cambia los objetos en MoreRewards.Rewards.json."
+    },
+    "MoreRewards.RewardsTabTexts.Labels.More interest": {
+      "en": "More interest",
+      "zh": "回息增加",
+      "text": "Más intereses"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.Higher limit": {
+      "en": "Higher limit",
+      "zh": "上限增加",
+      "text": "Límite más alto"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.More cards": {
+      "en": "More cards",
+      "zh": "卡片增加",
+      "text": "Más cartas"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.Free a day": {
+      "en": "Free a day",
+      "zh": "每天免费",
+      "text": "Gratis al día"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.Least": {
+      "en": "Least",
+      "zh": "最少",
+      "text": "Mínimo"
+    },
+    "MoreRewards.RewardsTabTexts.Labels.Most": {
+      "en": "Most",
+      "zh": "最多",
+      "text": "Máximo"
+    },
+    "MoreRewards.RewardsTabTexts.Units.points": {
+      "en": "points",
+      "zh": "点",
+      "text": "puntos"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Day {0}": {
+      "en": "Day {0}",
+      "zh": "第{0}天",
+      "text": "Día {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Every day": {
+      "en": "Every day",
+      "zh": "每天",
+      "text": "Todos los días"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.{0} days in {1}-{2}": {
+      "en": "{0} days in {1}-{2}",
+      "zh": "第{1}-{2}天中的{0}天",
+      "text": "{0} días en {1}-{2}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Days {0}": {
+      "en": "Days {0}",
+      "zh": "第{0}天",
+      "text": "Días {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game sent no day table.": {
+      "en": "The game sent no day table.",
+      "zh": "游戏没有发来每日抽取表。",
+      "text": "El juego no envió la tabla de días."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Days": {
+      "en": "Days",
+      "zh": "天数",
+      "text": "Días"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.After the last day, the game keeps using the last one.": {
+      "en": "After the last day, the game keeps using the last one.",
+      "zh": "最后一天之后，游戏一直用最后一天的设置。",
+      "text": "Después del último día, el juego sigue usando los datos de ese día."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Biggest": {
+      "en": "Biggest",
+      "zh": "最大",
+      "text": "El mayor"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.empty": {
+      "en": "empty",
+      "zh": "空",
+      "text": "vacío"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Draw earlier": {
+      "en": "Draw earlier",
+      "zh": "提前抽取",
+      "text": "Sortear antes"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Draw later": {
+      "en": "Draw later",
+      "zh": "推后抽取",
+      "text": "Sortear después"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Pool {0}": {
+      "en": "Pool {0}",
+      "zh": "卡池 {0}",
+      "text": "Grupo {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.drawn": {
+      "en": "drawn",
+      "zh": "个",
+      "text": "por sorteo"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Remove": {
+      "en": "Remove",
+      "zh": "移除",
+      "text": "Quitar"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Add a pool": {
+      "en": "Add a pool",
+      "zh": "添加卡池",
+      "text": "Añadir un grupo"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Back to the game's": {
+      "en": "Back to the game's",
+      "zh": "恢复游戏原设",
+      "text": "Volver a los del juego"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.No pools, so this day offers nothing.": {
+      "en": "No pools, so this day offers nothing.",
+      "zh": "没有卡池，这一天什么都不会出现。",
+      "text": "No hay grupos, así que este día no ofrece nada."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Test draw": {
+      "en": "Test draw",
+      "zh": "试抽",
+      "text": "Sorteo de prueba"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Uses the pools and weights in this tab, unsaved changes too, and the first and last days. It does not know what you own, your character or your needs, so the game may skip some of these.": {
+      "en": "Uses the pools and weights in this tab, unsaved changes too, and the first and last days. It does not know what you own, your character or your needs, so the game may skip some of these.",
+      "zh": "使用本页的卡池和权重，包括没保存的修改，也看开始和最后一天。它不知道你拥有什么、你的角色和条件，所以游戏可能会跳过其中一些。",
+      "text": "Usa los grupos y pesos de esta pestaña, incluidos los cambios sin guardar, y los días primero y último. No sabe lo que tienes, ni tu personaje ni tus necesidades, así que el juego puede saltarse algunas de estas."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Draw": {
+      "en": "Draw",
+      "zh": "抽取",
+      "text": "Sortear"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.At the end of this day the game goes down this list in order and draws that many rewards from each pool, never the same one twice. It keeps the first 3, so a pool lower down only comes up when the ones above come up short.": {
+      "en": "At the end of this day the game goes down this list in order and draws that many rewards from each pool, never the same one twice. It keeps the first 3, so a pool lower down only comes up when the ones above come up short.",
+      "zh": "这一天结束时，游戏按顺序从每个卡池抽出设定数量的奖励，不会重复。它只留前 3 个，所以下面的卡池只在上面的抽不够时才会出现。",
+      "text": "Al final de este día, el juego recorre esta lista en orden y sortea esa cantidad de recompensas de cada grupo, sin repetir ninguna. Se queda con las 3 primeras, así que un grupo de más abajo solo sale cuando los de arriba no llegan."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You get {0} cards a day (OptionCount), so More Rewards draws the other {1} from these pools. A pool that draws 2 gives twice as many of them as a pool that draws 1. More cards means every reward comes up more often.": {
+      "en": "You get {0} cards a day (OptionCount), so More Rewards draws the other {1} from these pools. A pool that draws 2 gives twice as many of them as a pool that draws 1. More cards means every reward comes up more often.",
+      "zh": "你每天有 {0} 张卡（OptionCount），所以更多奖励会从这些卡池再抽 {1} 张。抽 2 张的卡池给的是抽 1 张的两倍。卡越多，每个奖励出现得越常。",
+      "text": "Recibes {0} cartas al día (OptionCount), así que More Rewards sortea las otras {1} de estos grupos. Un grupo que sortea 2 da el doble que un grupo que sortea 1. Con más cartas, todas las recompensas salen más a menudo."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Always offered rewards take the first cards.": {
+      "en": "Always offered rewards take the first cards.",
+      "zh": "必定出现的奖励占前几张卡。",
+      "text": "Las recompensas que se ofrecen siempre ocupan las primeras cartas."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Click a pool to see what is in it.": {
+      "en": "Click a pool to see what is in it.",
+      "zh": "点卡池可以看里面有什么。",
+      "text": "Haz clic en un grupo para ver lo que contiene."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Nothing is in this pool.": {
+      "en": "Nothing is in this pool.",
+      "zh": "这个卡池是空的。",
+      "text": "No hay nada en este grupo."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.weight {0}": {
+      "en": "weight {0}",
+      "zh": "权重 {0}",
+      "text": "peso {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Nothing came up: these pools are empty.": {
+      "en": "Nothing came up: these pools are empty.",
+      "zh": "什么都没抽到：这些卡池是空的。",
+      "text": "No salió nada: estos grupos están vacíos."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Always offered": {
+      "en": "Always offered",
+      "zh": "必定出现",
+      "text": "Ofrecer siempre"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.not shown": {
+      "en": "not shown",
+      "zh": "不显示",
+      "text": "no se muestra"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The rewards file could not be read, so this tab will not save over it.": {
+      "en": "The rewards file could not be read, so this tab will not save over it.",
+      "zh": "无法读取奖励文件，本页不会覆盖它。",
+      "text": "No se pudo leer el archivo de recompensas, así que esta pestaña no lo sobrescribirá."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Choose what it gives first: {0}": {
+      "en": "Choose what it gives first: {0}",
+      "zh": "请先选择效果：{0}",
+      "text": "Elige primero lo que da: {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Put every level in a pool first, or it is never offered: {0}": {
+      "en": "Put every level in a pool first, or it is never offered: {0}",
+      "zh": "请先把每一级放进卡池，否则永远不会出现：{0}",
+      "text": "Pon primero cada nivel en un grupo o nunca se ofrecerá: {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Reading the rewards...": {
+      "en": "Reading the rewards...",
+      "zh": "正在读取奖励...",
+      "text": "Leyendo las recompensas..."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.End-of-day rewards": {
+      "en": "End-of-day rewards",
+      "zh": "每日奖励",
+      "text": "Recompensas de fin del día"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.What each reward costs, its levels, what it gives and the pools it comes from. Saving applies at once.": {
+      "en": "What each reward costs, its levels, what it gives and the pools it comes from. Saving applies at once.",
+      "zh": "每个奖励的消耗、等级、效果和所在卡池。保存后立即生效。",
+      "text": "Lo que cuesta cada recompensa, sus niveles, lo que da y los grupos de los que sale. Los cambios se aplican al guardar."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Discard": {
+      "en": "Discard",
+      "zh": "放弃",
+      "text": "Descartar"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Save": {
+      "en": "Save",
+      "zh": "保存",
+      "text": "Guardar"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Changed {0}": {
+      "en": "Changed {0}",
+      "zh": "已修改 {0}",
+      "text": "Cambiadas {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.All rewards {0}": {
+      "en": "All rewards {0}",
+      "zh": "全部奖励 {0}",
+      "text": "Todas las recompensas {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Day draw {0}": {
+      "en": "Day draw {0}",
+      "zh": "每日抽取 {0}",
+      "text": "Sorteo diario {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.New reward": {
+      "en": "New reward",
+      "zh": "新奖励",
+      "text": "Nueva recompensa"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The rewards file could not be read, so this tab will not save over it. Fix or delete MoreRewards.Rewards.json, then restart the game.": {
+      "en": "The rewards file could not be read, so this tab will not save over it. Fix or delete MoreRewards.Rewards.json, then restart the game.",
+      "zh": "无法读取奖励文件，本页不会覆盖它。请修复或删除 MoreRewards.Rewards.json，然后重启游戏。",
+      "text": "No se pudo leer el archivo de recompensas, así que esta pestaña no lo sobrescribirá. Corrige o borra MoreRewards.Rewards.json y reinicia el juego."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You have not changed any rewards yet.": {
+      "en": "You have not changed any rewards yet.",
+      "zh": "还没有改过任何奖励。",
+      "text": "Aún no has cambiado ninguna recompensa."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Show all rewards": {
+      "en": "Show all rewards",
+      "zh": "查看全部奖励",
+      "text": "Ver todas las recompensas"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.All rewards": {
+      "en": "All rewards",
+      "zh": "全部奖励",
+      "text": "Todas las recompensas"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Changed": {
+      "en": "Changed",
+      "zh": "已修改",
+      "text": "Cambiadas"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.More Rewards": {
+      "en": "More Rewards",
+      "zh": "更多奖励",
+      "text": "More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.New": {
+      "en": "New",
+      "zh": "新",
+      "text": "Nueva"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Switch your changes on or off": {
+      "en": "Switch your changes on or off",
+      "zh": "开关你的修改",
+      "text": "Activa o desactiva tus cambios"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Switch this reward on or off": {
+      "en": "Switch this reward on or off",
+      "zh": "开关此奖励",
+      "text": "Activa o desactiva esta recompensa"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.This reward uses parts of the file the tab cannot edit. Change it in MoreRewards.Rewards.json.": {
+      "en": "This reward uses parts of the file the tab cannot edit. Change it in MoreRewards.Rewards.json.",
+      "zh": "此奖励使用了本页无法编辑的文件内容。请在 MoreRewards.Rewards.json 中修改。",
+      "text": "Esta recompensa usa partes del archivo que la pestaña no puede editar. Cámbiala en MoreRewards.Rewards.json."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.More Rewards adds this reward while ExtraRewards is on. Change it here and your version replaces it.": {
+      "en": "More Rewards adds this reward while ExtraRewards is on. Change it here and your version replaces it.",
+      "zh": "开启ExtraRewards时，更多奖励会加入此奖励。在这里修改后，你的版本会替换它。",
+      "text": "More Rewards añade esta recompensa mientras ExtraRewards está activado. Si la cambias aquí, tu versión la reemplaza."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.More Rewards adds this reward while Wind Power is installed. Change it here and your version replaces it.": {
+      "en": "More Rewards adds this reward while Wind Power is installed. Change it here and your version replaces it.",
+      "zh": "安装Wind Power时，更多奖励会加入此奖励。在这里修改后，你的版本会替换它。",
+      "text": "More Rewards añade esta recompensa mientras Wind Power está instalado. Si la cambias aquí, tu versión la reemplaza."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.This is one of the game's rewards, and it hasn't been changed.": {
+      "en": "This is one of the game's rewards, and it hasn't been changed.",
+      "zh": "这是游戏中的奖励，没有改动过。",
+      "text": "Es una de las recompensas del juego y no se ha cambiado."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Your version of a reward More Rewards adds. Reset puts back the mod's.": {
+      "en": "Your version of a reward More Rewards adds. Reset puts back the mod's.",
+      "zh": "你修改过的更多奖励自带奖励。重置可恢复模组的版本。",
+      "text": "Tu versión de una recompensa que añade More Rewards. Restablecer vuelve a poner la del mod."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.A reward of your own. Pick its icon, name, effects and pools. The description is made from the numbers.": {
+      "en": "A reward of your own. Pick its icon, name, effects and pools. The description is made from the numbers.",
+      "zh": "你自己的奖励。选图标、名称、效果和卡池。描述会根据数字生成。",
+      "text": "Una recompensa tuya. Elige su icono, nombre, efectos y grupos. La descripción se crea a partir de los números."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.A new reward, copied from {0}": {
+      "en": "A new reward, copied from {0}",
+      "zh": "一个新奖励，复制自{0}",
+      "text": "Una recompensa nueva, copiada de {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You can change what it gives, its cost, levels and text here.": {
+      "en": "You can change what it gives, its cost, levels and text here.",
+      "zh": "这里可以改效果、消耗、等级和文字。",
+      "text": "Aquí puedes cambiar lo que da, su coste, sus niveles y su texto."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You can change this reward's cost, levels and text here, but not what it gives.": {
+      "en": "You can change this reward's cost, levels and text here, but not what it gives.",
+      "zh": "这里可以修改此奖励的消耗、等级和文字，但不能修改它的效果。",
+      "text": "Aquí puedes cambiar el coste, los niveles y el texto de esta recompensa, pero no lo que da."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game's code runs this reward, so there is no effect to show. Any effect you add works on top of it.": {
+      "en": "The game's code runs this reward, so there is no effect to show. Any effect you add works on top of it.",
+      "zh": "此奖励由游戏的代码运行，没有可显示的效果。添加的效果会额外生效。",
+      "text": "Esta recompensa la ejecuta el código del juego, así que no hay ningún efecto que mostrar. Los efectos que añadas se suman al suyo."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Look": {
+      "en": "Look",
+      "zh": "外观",
+      "text": "Aspecto"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Icon and name": {
+      "en": "Icon and name",
+      "zh": "图标和名称",
+      "text": "Icono y nombre"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Change": {
+      "en": "Change",
+      "zh": "更换",
+      "text": "Cambiar"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Name": {
+      "en": "Name",
+      "zh": "名称",
+      "text": "Nombre"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Game": {
+      "en": "Game",
+      "zh": "游戏",
+      "text": "Juego"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.What it gives": {
+      "en": "What it gives",
+      "zh": "效果",
+      "text": "Lo que da"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Effects from the game and More Rewards": {
+      "en": "Effects from the game and More Rewards",
+      "zh": "来自游戏和更多奖励的效果",
+      "text": "Efectos del juego y de More Rewards"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Nothing yet. A reward needs at least one effect.": {
+      "en": "Nothing yet. A reward needs at least one effect.",
+      "zh": "还没有效果。奖励至少需要一个效果。",
+      "text": "Aún no hay nada. Una recompensa necesita al menos un efecto."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Choose what it gives": {
+      "en": "Choose what it gives",
+      "zh": "选择效果",
+      "text": "Elige lo que da"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Add another effect": {
+      "en": "Add another effect",
+      "zh": "再添加一个效果",
+      "text": "Añadir otro efecto"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.this level": {
+      "en": "this level",
+      "zh": "本级",
+      "text": "este nivel"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.In the game each level is a reward of its own, with its own name, text and cost. A level only comes up once the player owns the one below it.": {
+      "en": "In the game each level is a reward of its own, with its own name, text and cost. A level only comes up once the player owns the one below it.",
+      "zh": "游戏里每一级都是单独的奖励，有自己的名称、描述和消耗。玩家拥有前一级后，才会出现下一级。",
+      "text": "En el juego, cada nivel es una recompensa aparte, con su nombre, su texto y su coste. Un nivel solo sale cuando el jugador ya tiene el anterior."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game's levels above Lv.{0} are switched off, so they are never offered. + Level puts them back.": {
+      "en": "The game's levels above Lv.{0} are switched off, so they are never offered. + Level puts them back.",
+      "zh": "游戏在 Lv.{0} 以上的等级已关闭，不会再出现。点「+ 等级」可以加回来。",
+      "text": "Los niveles del juego por encima de Lv.{0} están desactivados, así que nunca se ofrecen. + Nivel los recupera."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.not in the day draw": {
+      "en": "not in the day draw",
+      "zh": "不在每日抽取中",
+      "text": "fuera del sorteo diario"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.weight": {
+      "en": "weight",
+      "zh": "权重",
+      "text": "peso"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Add to a pool": {
+      "en": "Add to a pool",
+      "zh": "加入卡池",
+      "text": "Añadir a un grupo"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Use these pools for every level": {
+      "en": "Use these pools for every level",
+      "zh": "所有等级使用这些卡池",
+      "text": "Usar estos grupos en todos los niveles"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Not in any pool, so the game never offers this level.": {
+      "en": "Not in any pool, so the game never offers this level.",
+      "zh": "不在任何卡池中，游戏永远不会提供这一级。",
+      "text": "No está en ningún grupo, así que el juego nunca ofrece este nivel."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.\"Any day\" also puts it in pool {1} at weight {0}. That is a day's biggest pool.": {
+      "en": "\"Any day\" also puts it in pool {1} at weight {0}. That is a day's biggest pool.",
+      "zh": "「任何一天」还会把它以权重 {0} 加入卡池 {1}。这是某一天最大的卡池。",
+      "text": "«Cualquier día» también lo pone en el grupo {1} con peso {0}. Es el grupo más grande de un día."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.\"Any day\" also puts it in pools {1} at weight {0}. Those are the biggest pools of each day.": {
+      "en": "\"Any day\" also puts it in pools {1} at weight {0}. Those are the biggest pools of each day.",
+      "zh": "「任何一天」还会把它以权重 {0} 加入卡池 {1}。这些是每天最大的卡池。",
+      "text": "«Cualquier día» también lo pone en los grupos {1} con peso {0}. Son los grupos más grandes de cada día."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Pools (Lv.{0})": {
+      "en": "Pools (Lv.{0})",
+      "zh": "卡池 (Lv.{0})",
+      "text": "Grupos (Lv.{0})"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Where the game draws it from. A higher weight comes up more often.": {
+      "en": "Where the game draws it from. A higher weight comes up more often.",
+      "zh": "游戏从哪些卡池抽取它。权重越高越常出现。",
+      "text": "De dónde lo saca el juego. Con un peso mayor sale más a menudo."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.You can't remove the game's pools, only change their weight.": {
+      "en": "You can't remove the game's pools, only change their weight.",
+      "zh": "游戏原有的卡池不能移除，只能改权重。",
+      "text": "No puedes quitar los grupos del juego, solo cambiar su peso."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.none": {
+      "en": "none",
+      "zh": "无",
+      "text": "ninguno"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Offered from day {0}": {
+      "en": "Offered from day {0}",
+      "zh": "第{0}天起出现",
+      "text": "Se ofrece desde el día {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Offered from the first day": {
+      "en": "Offered from the first day",
+      "zh": "从第一天起出现",
+      "text": "Se ofrece desde el primer día"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.No last day": {
+      "en": "No last day",
+      "zh": "没有最后一天",
+      "text": "Sin último día"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Before its first day, so it is never offered": {
+      "en": "Before its first day, so it is never offered",
+      "zh": "早于开始的那天，所以永远不会出现",
+      "text": "Es anterior a su primer día, así que nunca se ofrece"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Not offered after day {0}": {
+      "en": "Not offered after day {0}",
+      "zh": "第{0}天之后不再出现",
+      "text": "No se ofrece después del día {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.In the biggest pool of every day at this weight": {
+      "en": "In the biggest pool of every day at this weight",
+      "zh": "以这个权重加入每天最大的卡池",
+      "text": "En el grupo más grande de cada día con este peso"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Off. Give it a weight to add it to the biggest pool of every day.": {
+      "en": "Off. Give it a weight to add it to the biggest pool of every day.",
+      "zh": "关闭。给它一个权重，就会加入每天最大的卡池。",
+      "text": "Desactivado. Ponle un peso para añadirla al grupo más grande de cada día."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Also needs": {
+      "en": "Also needs",
+      "zh": "还需要",
+      "text": "También requiere"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Set by the game": {
+      "en": "Set by the game",
+      "zh": "游戏设定",
+      "text": "Fijado por el juego"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.When it is offered": {
+      "en": "When it is offered",
+      "zh": "出现条件",
+      "text": "Cuándo se ofrece"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.When the game can offer it, and to whom.": {
+      "en": "When the game can offer it, and to whom.",
+      "zh": "游戏什么时候、给谁提供它。",
+      "text": "Cuándo puede ofrecerla el juego y a quién."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.From day": {
+      "en": "From day",
+      "zh": "从第几天",
+      "text": "Desde el día"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.To day": {
+      "en": "To day",
+      "zh": "到第几天",
+      "text": "Hasta el día"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Any day": {
+      "en": "Any day",
+      "zh": "任何一天",
+      "text": "Cualquier día"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Runs": {
+      "en": "Runs",
+      "zh": "模式",
+      "text": "Modos"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Characters": {
+      "en": "Characters",
+      "zh": "角色",
+      "text": "Personajes"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.None picked, so every character gets it": {
+      "en": "None picked, so every character gets it",
+      "zh": "未选，所有角色都能拿到",
+      "text": "Sin elegir ninguno, así que la reciben todos los personajes"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Rewards you need first": {
+      "en": "Rewards you need first",
+      "zh": "需要先拥有的奖励",
+      "text": "Recompensas que necesitas antes"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Furniture you can build": {
+      "en": "Furniture you can build",
+      "zh": "可以建造的家具",
+      "text": "Muebles que puedes construir"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Type IDs split by commas. Leave a box empty to keep the game's list.": {
+      "en": "Type IDs split by commas. Leave a box empty to keep the game's list.",
+      "zh": "填ID，用逗号分隔。留空则用游戏原有的。",
+      "text": "Escribe los ID separados por comas. Deja una casilla vacía para mantener la lista del juego."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Its card comes first, and one card is always left for the day's draw. With {0} cards a day, {1} rewards at most can be always offered. Past that, the first ones in the file get the cards.": {
+      "en": "Its card comes first, and one card is always left for the day's draw. With {0} cards a day, {1} rewards at most can be always offered. Past that, the first ones in the file get the cards.",
+      "zh": "它的卡排在最前，并且总会留一张卡给当天的抽取。每天 {0} 张卡时，最多 {1} 个奖励可以必定出现。超出时，文件里靠前的先占卡。",
+      "text": "Su carta sale primero, y siempre queda una carta para el sorteo del día. Con {0} cartas al día, se pueden ofrecer siempre {1} recompensas como máximo. Si hay más, las cartas son para las primeras del archivo."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.It can be bought again, so it takes a card every day.": {
+      "en": "It can be bought again, so it takes a card every day.",
+      "zh": "它可以再次购买，所以每天都占一张卡。",
+      "text": "Se puede volver a comprar, así que ocupa una carta cada día."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Always offered: it takes a card every day it can be offered, until you buy it": {
+      "en": "Always offered: it takes a card every day it can be offered, until you buy it",
+      "zh": "必定出现：在能出现的每一天都占一张卡，直到你买下",
+      "text": "Ofrecer siempre: ocupa una carta cada día que se pueda ofrecer, hasta que la compres"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Any run": {
+      "en": "Any run",
+      "zh": "任何模式",
+      "text": "Cualquier modo"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Endless Mode only": {
+      "en": "Endless Mode only",
+      "zh": "仅无尽模式",
+      "text": "Solo modo infinito"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.As the game has it ({0})": {
+      "en": "As the game has it ({0})",
+      "zh": "游戏原设（{0}）",
+      "text": "Como en el juego ({0})"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game sent no characters.": {
+      "en": "The game sent no characters.",
+      "zh": "游戏没有发来角色。",
+      "text": "El juego no envió ningún personaje."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Stacks up to": {
+      "en": "Stacks up to",
+      "zh": "最多叠加",
+      "text": "Se acumula hasta"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.times": {
+      "en": "times",
+      "zh": "次",
+      "text": "veces"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Each time it is bought, its effect stacks once more, up to this many.": {
+      "en": "Each time it is bought, its effect stacks once more, up to this many.",
+      "zh": "每买一次，效果多叠加一层，最多到这个数。",
+      "text": "Cada vez que se compra, su efecto se acumula una vez más, hasta este número."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Can be offered and bought again after you own it": {
+      "en": "Can be offered and bought again after you own it",
+      "zh": "拥有后还会出现，可以再次购买",
+      "text": "Se puede ofrecer y comprar otra vez cuando ya la tienes"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Text the player sees": {
+      "en": "Text the player sees",
+      "zh": "玩家看到的文字",
+      "text": "Texto que ve el jugador"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Description (Lv.{0})": {
+      "en": "Description (Lv.{0})",
+      "zh": "描述 (Lv.{0})",
+      "text": "Descripción (Lv.{0})"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Description": {
+      "en": "Description",
+      "zh": "描述",
+      "text": "Descripción"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Write the description from the numbers above": {
+      "en": "Write the description from the numbers above",
+      "zh": "根据上面的数字自动生成描述",
+      "text": "Escribir la descripción a partir de los números de arriba"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Level name (Lv.{0})": {
+      "en": "Level name (Lv.{0})",
+      "zh": "等级名称 (Lv.{0})",
+      "text": "Nombre del nivel (Lv.{0})"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Untick the box to write your own text.": {
+      "en": "Untick the box to write your own text.",
+      "zh": "取消勾选即可自己写文字。",
+      "text": "Desmarca la casilla para escribir tu propio texto."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Empty boxes use the game's text, shown in grey.": {
+      "en": "Empty boxes use the game's text, shown in grey.",
+      "zh": "留空则使用游戏原文（灰色显示）。",
+      "text": "Los campos vacíos usan el texto del juego, que se ve en gris."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Delete this reward": {
+      "en": "Delete this reward",
+      "zh": "删除此奖励",
+      "text": "Borrar esta recompensa"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Reset this reward": {
+      "en": "Reset this reward",
+      "zh": "重置此奖励",
+      "text": "Restablecer esta recompensa"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Unsaved changes": {
+      "en": "Unsaved changes",
+      "zh": "有未保存的修改",
+      "text": "Cambios sin guardar"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.they apply when you save": {
+      "en": "they apply when you save",
+      "zh": "保存后立即生效",
+      "text": "se aplican al guardar"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.saved": {
+      "en": "saved",
+      "zh": "已保存",
+      "text": "guardado"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Replacing {0}": {
+      "en": "Replacing {0}",
+      "zh": "替换 {0}",
+      "text": "Reemplazando {0}"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Search by name, what it does, or a reward that uses it...": {
+      "en": "Search by name, what it does, or a reward that uses it...",
+      "zh": "按名称、效果或使用它的奖励搜索...",
+      "text": "Buscar por nombre, por lo que hace o por una recompensa que lo usa..."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.All": {
+      "en": "All",
+      "zh": "全部",
+      "text": "Todos"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Close": {
+      "en": "Close",
+      "zh": "关闭",
+      "text": "Cerrar"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.The game only applies this in Endless mode.": {
+      "en": "The game only applies this in Endless mode.",
+      "zh": "游戏只在无尽模式中生效。",
+      "text": "El juego solo aplica esto en el modo infinito."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.More Rewards runs this effect itself.": {
+      "en": "More Rewards runs this effect itself.",
+      "zh": "由更多奖励自身实现。",
+      "text": "De este efecto se encarga More Rewards."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.This effect has no numbers, so a reward with only this effect is the same at every level.": {
+      "en": "This effect has no numbers, so a reward with only this effect is the same at every level.",
+      "zh": "此效果没有数值，所以只有此效果的奖励每级都一样。",
+      "text": "Este efecto no tiene números, así que una recompensa que solo tenga este efecto es igual en todos los niveles."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Numbers it takes": {
+      "en": "Numbers it takes",
+      "zh": "数值",
+      "text": "Números que usa"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Rewards that use it": {
+      "en": "Rewards that use it",
+      "zh": "使用它的奖励",
+      "text": "Recompensas que lo usan"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Notes": {
+      "en": "Notes",
+      "zh": "提示",
+      "text": "Notas"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Search by pool number or a reward in it": {
+      "en": "Search by pool number or a reward in it",
+      "zh": "按卡池编号或其中的奖励搜索",
+      "text": "Buscar por número de grupo o por una recompensa que contenga"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Up and Down to move, Enter to add, Esc to close": {
+      "en": "Up and Down to move, Enter to add, Esc to close",
+      "zh": "上下键移动，回车添加，Esc 关闭",
+      "text": "Arriba y Abajo para moverte, Enter para añadir, Esc para cerrar"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.No pool matches.": {
+      "en": "No pool matches.",
+      "zh": "没有匹配的卡池。",
+      "text": "Ningún grupo coincide."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Pools with rewards": {
+      "en": "Pools with rewards",
+      "zh": "有奖励的卡池",
+      "text": "Grupos con recompensas"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.In the day draw": {
+      "en": "In the day draw",
+      "zh": "在每日抽取中",
+      "text": "En el sorteo diario"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Empty pools": {
+      "en": "Empty pools",
+      "zh": "空卡池",
+      "text": "Grupos vacíos"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.These have no rewards in them yet.": {
+      "en": "These have no rewards in them yet.",
+      "zh": "这些卡池里还没有奖励。",
+      "text": "Aún no tienen recompensas."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Not in the day draw": {
+      "en": "Not in the day draw",
+      "zh": "不在每日抽取中",
+      "text": "Fuera del sorteo diario"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.A reward that is only in these never shows up.": {
+      "en": "A reward that is only in these never shows up.",
+      "zh": "只在这些卡池里的奖励永远不会出现。",
+      "text": "Una recompensa que solo está en estos no aparece nunca."
+    },
+    "MoreRewards.RewardsTabTexts.Screen.{0} and {1} more": {
+      "en": "{0} and {1} more",
+      "zh": "{0}，另有{1}个",
+      "text": "{0} y {1} más"
+    },
+    "MoreRewards.RewardsTabTexts.Screen.Empty": {
+      "en": "Empty",
+      "zh": "空",
+      "text": "Vacío"
+    },
+    "MoreRewards.RewardsTabTexts.Points.One": {
+      "en": "{0} point",
+      "zh": "{0} 点",
+      "text": "{0} punto"
+    },
+    "MoreRewards.RewardsTabTexts.Points.Many": {
+      "en": "{0} points",
+      "zh": "{0} 点",
+      "text": "{0} puntos",
+      "counts": {
+        "one": "{0} punto",
+        "other": "{0} puntos"
+      }
+    },
+    "MoreRewards.RewardsTabTexts.Screen.There is no free reward number left.": {
+      "en": "There is no free reward number left.",
+      "zh": "没有可用的奖励编号了。",
+      "text": "No quedan números de recompensa libres."
+    },
+    "MoreRewards.Texts.ListComma": {
+      "en": ", ",
+      "zh": "、",
+      "text": ", "
+    },
+    "MoreRewards.Texts.Why.SwitchedOff": {
+      "en": "Switched off in the game",
+      "zh": "游戏中已关闭",
+      "text": "Desactivada en el juego"
+    },
+    "MoreRewards.Texts.Why.Banned": {
+      "en": "Banned this run",
+      "zh": "本局已禁用",
+      "text": "Vetada en esta partida"
+    },
+    "MoreRewards.Texts.Why.Owned": {
+      "en": "You own it",
+      "zh": "已拥有",
+      "text": "Ya la tienes"
+    },
+    "MoreRewards.Texts.Why.ModeBlocked": {
+      "en": "Not in this game mode",
+      "zh": "当前模式不可用",
+      "text": "No disponible en este modo de juego"
+    },
+    "MoreRewards.Texts.Why.OnlyFor": {
+      "en": "For {0} only",
+      "zh": "仅限 {0}",
+      "text": "Solo para {0}"
+    },
+    "MoreRewards.Texts.Why.FromDay": {
+      "en": "From day {0}",
+      "zh": "第 {0} 天起",
+      "text": "Desde el día {0}"
+    },
+    "MoreRewards.Texts.Why.Needs": {
+      "en": "Needs {0} first",
+      "zh": "需要先获得 {0}",
+      "text": "Requiere antes {0}"
+    },
+    "MoreRewards.Texts.Why.NotYet": {
+      "en": "Not available yet",
+      "zh": "暂不可用",
+      "text": "Aún no disponible"
+    },
+    "MoreRewards.Texts.Why.NoBuysLeft": {
+      "en": "No shop purchases left today",
+      "zh": "今日购买次数已用完",
+      "text": "Hoy no te quedan compras en la tienda"
+    },
+    "MoreRewards.Texts.Toast.LocksFull": {
+      "en": "All {0} locks are in use",
+      "zh": "{0} 个锁定已全部使用",
+      "text": "Los {0} bloqueos están en uso"
+    },
+    "MoreRewards.Texts.Toast.BanCost.One": {
+      "en": "Banning costs {0} survival point",
+      "zh": "禁用需要 {0} 生存点",
+      "text": "Vetar cuesta {0} punto de supervivencia"
+    },
+    "MoreRewards.Texts.Toast.BanCost.Many": {
+      "en": "Banning costs {0} survival points",
+      "zh": "禁用需要 {0} 生存点",
+      "text": "Vetar cuesta {0} puntos de supervivencia",
+      "counts": {
+        "one": "Vetar cuesta {0} punto de supervivencia",
+        "other": "Vetar cuesta {0} puntos de supervivencia"
+      }
+    },
+    "MoreRewards.Texts.Toast.Banned": {
+      "en": "Banned: {0}",
+      "zh": "已禁用：{0}",
+      "text": "Vetada: {0}"
+    },
+    "MoreRewards.Texts.Toast.BannedFree": {
+      "en": "Banned: {0} (free ban, {1} left)",
+      "zh": "已禁用：{0}（免费禁用，剩余 {1} 次）",
+      "text": "Vetada: {0} (veto gratis, quedan {1})"
+    },
+    "MoreRewards.Texts.Toast.Unbanned": {
+      "en": "Ban removed: {0}",
+      "zh": "已解除禁用：{0}",
+      "text": "Veto retirado: {0}"
+    },
+    "MoreRewards.Texts.Toast.UnbannedRefund.One": {
+      "en": "Ban removed: {1} (+{0} survival point)",
+      "zh": "已解除禁用：{1}（+{0} 生存点）",
+      "text": "Veto retirado: {1} (+{0} punto de supervivencia)"
+    },
+    "MoreRewards.Texts.Toast.UnbannedRefund.Many": {
+      "en": "Ban removed: {1} (+{0} survival points)",
+      "zh": "已解除禁用：{1}（+{0} 生存点）",
+      "text": "Veto retirado: {1} (+{0} puntos de supervivencia)",
+      "counts": {
+        "one": "Veto retirado: {1} (+{0} punto de supervivencia)",
+        "other": "Veto retirado: {1} (+{0} puntos de supervivencia)"
+      }
+    },
+    "MoreRewards.Texts.Toast.TooPoor": {
+      "en": "Not enough survival points ({0} needed)",
+      "zh": "生存点不足（需要 {0}）",
+      "text": "No tienes suficientes puntos de supervivencia (se necesitan {0})"
+    },
+    "MoreRewards.Texts.Toast.Lottery.One": {
+      "en": "Lottery ticket: {0} survival point",
+      "zh": "彩票：{0} 生存点",
+      "text": "Billete de lotería: {0} punto de supervivencia"
+    },
+    "MoreRewards.Texts.Toast.Lottery.Many": {
+      "en": "Lottery ticket: {0} survival points",
+      "zh": "彩票：{0} 生存点",
+      "text": "Billete de lotería: {0} puntos de supervivencia",
+      "counts": {
+        "one": "Billete de lotería: {0} punto de supervivencia",
+        "other": "Billete de lotería: {0} puntos de supervivencia"
+      }
+    },
+    "MoreRewards.Texts.Toast.Crate": {
+      "en": "Supply crate: {0}",
+      "zh": "补给箱：{0}",
+      "text": "Caja de suministros: {0}"
+    },
+    "MoreRewards.Texts.Toast.CrateFull": {
+      "en": "Supply crate: {0} (your bag was full, so some are on the ground)",
+      "zh": "补给箱：{0}（背包已满，部分物品掉在地上）",
+      "text": "Caja de suministros: {0} (tu mochila estaba llena, así que hay objetos en el suelo)"
+    },
+    "MoreRewards.Texts.Toast.CrateItem": {
+      "en": "{0} {1}",
+      "zh": "{1} x{0}",
+      "text": "{0} {1}"
+    },
+    "MoreRewards.Texts.Tab.Saved": {
+      "en": "Saved. The changes apply now.",
+      "zh": "已保存，修改立即生效。",
+      "text": "Guardado. Los cambios ya se aplican."
+    },
+    "MoreRewards.Texts.Tab.NotSaved": {
+      "en": "Not saved: {0}",
+      "zh": "未保存：{0}",
+      "text": "No se guardó: {0}"
+    },
+    "MoreRewards.Texts.Page.Lines.Ban": {
+      "en": "Ban",
+      "zh": "禁用",
+      "text": "Vetar"
+    },
+    "MoreRewards.Texts.Page.Lines.Lock: keep it through refreshes and into tomorrow ({0}/{1})": {
+      "en": "Lock: keep it through refreshes and into tomorrow ({0}/{1})",
+      "zh": "锁定：刷新和第二天都会保留它（{0}/{1}）",
+      "text": "Bloquear: se conserva al renovar y hasta mañana ({0}/{1})"
+    },
+    "MoreRewards.Texts.Page.Lines.Locked: kept through refreshes and into tomorrow. Click again to unlock.": {
+      "en": "Locked: kept through refreshes and into tomorrow. Click again to unlock.",
+      "zh": "已锁定：刷新和第二天都会保留。再点一次解除锁定。",
+      "text": "Bloqueada: se conserva al renovar y hasta mañana. Haz clic otra vez para desbloquearla."
+    },
+    "MoreRewards.Texts.Page.Lines.All locks are in use. Unlock a card first.": {
+      "en": "All locks are in use. Unlock a card first.",
+      "zh": "锁定已用完，先解除一张的锁定。",
+      "text": "Todos los bloqueos están en uso. Desbloquea antes una carta."
+    },
+    "MoreRewards.Texts.Page.Lines.Interest tomorrow: +{0}": {
+      "en": "Interest tomorrow: +{0}",
+      "zh": "明日利息：+{0}",
+      "text": "Intereses de mañana: +{0}"
+    },
+    "MoreRewards.Texts.Page.Lines.Cash when you leave: ${0}": {
+      "en": "Cash when you leave: ${0}",
+      "zh": "离开时换成现金：${0}",
+      "text": "Dinero al salir: ${0}"
+    },
+    "MoreRewards.Texts.Page.Lines.Prices now: card price {0}": {
+      "en": "Prices now: card price {0}",
+      "zh": "当前价格：卡片价格 {0}",
+      "text": "Precios ahora: precio de la carta {0}"
+    },
+    "MoreRewards.Texts.Page.Lines.Each purchase adds {0}, resets every day": {
+      "en": "Each purchase adds {0}, resets every day",
+      "zh": "每次购买再涨 {0}，每天重置",
+      "text": "Cada compra suma {0}, se restablece cada día"
+    },
+    "MoreRewards.Texts.Page.Lines.Each purchase adds {0}, resets every 7 days": {
+      "en": "Each purchase adds {0}, resets every 7 days",
+      "zh": "每次购买再涨 {0}，每 7 天重置",
+      "text": "Cada compra suma {0}, se restablece cada 7 días"
+    },
+    "MoreRewards.Texts.Page.Lines.Each purchase adds {0}, never resets": {
+      "en": "Each purchase adds {0}, never resets",
+      "zh": "每次购买再涨 {0}，不重置",
+      "text": "Cada compra suma {0}, no se restablece nunca"
+    },
+    "MoreRewards.Texts.Page.Lines.Search rewards by name or what they do": {
+      "en": "Search rewards by name or what they do",
+      "zh": "搜索奖励名称或描述",
+      "text": "Buscar recompensas por nombre o por lo que hacen"
+    },
+    "MoreRewards.Texts.Page.Lines.Only what I can buy": {
+      "en": "Only what I can buy",
+      "zh": "只看可购买",
+      "text": "Solo lo que puedo comprar"
+    },
+    "MoreRewards.Texts.Page.Lines.Survival points: {0}": {
+      "en": "Survival points: {0}",
+      "zh": "拥有生存点：{0}",
+      "text": "Puntos de supervivencia: {0}"
+    },
+    "MoreRewards.Texts.Page.Lines.You can buy any reward the game could offer you here, even ones that would not show up today.": {
+      "en": "You can buy any reward the game could offer you here, even ones that would not show up today.",
+      "zh": "游戏可能给你的任何奖励都能在这里买到，今天不会出现的也可以。",
+      "text": "Aquí puedes comprar cualquier recompensa que el juego te pueda ofrecer, incluso las que hoy no saldrían."
+    },
+    "MoreRewards.Texts.Page.Lines.Needs another reward first: double price": {
+      "en": "Needs another reward first: double price",
+      "zh": "还没获得前置奖励：双倍价格",
+      "text": "Requiere antes otra recompensa: precio doble"
+    },
+    "MoreRewards.Texts.Page.Lines.No reward matches.": {
+      "en": "No reward matches.",
+      "zh": "没有匹配的奖励。",
+      "text": "Ninguna recompensa coincide."
+    },
+    "MoreRewards.Texts.Page.Lines.Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.": {
+      "en": "Removing a ban lets its rewards be offered again and gives back {0}% of what it cost.",
+      "zh": "解除禁用后，这些奖励可以再次出现，并退还禁用花费的 {0}%。",
+      "text": "Al retirar un veto, sus recompensas se pueden volver a ofrecer y recuperas el {0}% de lo que costó."
+    },
+    "MoreRewards.Texts.Page.Lines.Nothing is banned this run.": {
+      "en": "Nothing is banned this run.",
+      "zh": "本局没有禁用任何奖励。",
+      "text": "No hay nada vetado en esta partida."
+    },
+    "MoreRewards.Texts.Page.Lines.More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.": {
+      "en": "More Rewards settings. Changes are saved and apply at once, except the ones marked as needing a restart.",
+      "zh": "更多奖励的设置。修改会保存并立即生效，标明需要重启的除外。",
+      "text": "Ajustes de More Rewards. Los cambios se guardan y se aplican al momento, excepto los que indican que hay que reiniciar."
+    },
+    "MoreRewards.Texts.Page.Lines.takes effect after a restart": {
+      "en": "takes effect after a restart",
+      "zh": "重启游戏后生效",
+      "text": "se aplica al reiniciar"
+    },
+    "MoreRewards.Texts.Page.Lines.Purchases left today: {0}": {
+      "en": "Purchases left today: {0}",
+      "zh": "今日还可购买 {0}",
+      "text": "Compras que quedan hoy: {0}"
+    },
+    "MoreRewards.Texts.Page.Lines.Buy": {
+      "en": "Buy",
+      "zh": "购买",
+      "text": "Comprar"
+    },
+    "MoreRewards.Texts.Page.Lines.Bans": {
+      "en": "Bans",
+      "zh": "禁用列表",
+      "text": "Vetos"
+    },
+    "MoreRewards.Texts.Page.Lines.Free bans left: {0}": {
+      "en": "Free bans left: {0}",
+      "zh": "剩余免费禁用次数：{0}",
+      "text": "Vetos gratis restantes: {0}"
+    },
+    "MoreRewards.Texts.Page.Lines.Remove": {
+      "en": "Remove",
+      "zh": "解除",
+      "text": "Quitar"
+    },
+    "MoreRewards.Texts.Page.Lines.Settings": {
+      "en": "Settings",
+      "zh": "设置",
+      "text": "Ajustes"
+    },
+    "MoreRewards.Texts.Page.Lines.Default: {0}": {
+      "en": "Default: {0}",
+      "zh": "默认：{0}",
+      "text": "Predeterminado: {0}"
+    },
+    "MoreRewards.Texts.Page.Sections.General": {
+      "en": "General",
+      "zh": "通用",
+      "text": "General"
+    },
+    "MoreRewards.Texts.Page.Sections.Rewards": {
+      "en": "Rewards",
+      "zh": "奖励",
+      "text": "Recompensas"
+    },
+    "MoreRewards.Texts.Page.Sections.Interest": {
+      "en": "Interest",
+      "zh": "利息",
+      "text": "Intereses"
+    },
+    "MoreRewards.Texts.Page.Sections.Locks": {
+      "en": "Locks",
+      "zh": "锁定",
+      "text": "Bloqueos"
+    },
+    "MoreRewards.Texts.Page.Sections.Cards": {
+      "en": "Cards",
+      "zh": "卡片",
+      "text": "Cartas"
+    },
+    "MoreRewards.Texts.Page.Sections.Shop": {
+      "en": "Shop",
+      "zh": "商店",
+      "text": "Tienda"
+    },
+    "MoreRewards.Texts.Page.Categories.all": {
+      "en": "All",
+      "zh": "全部",
+      "text": "Todos"
+    },
+    "MoreRewards.Texts.Page.Categories.body": {
+      "en": "Body",
+      "zh": "身体",
+      "text": "Cuerpo"
+    },
+    "MoreRewards.Texts.Page.Categories.food": {
+      "en": "Food",
+      "zh": "食物",
+      "text": "Comida"
+    },
+    "MoreRewards.Texts.Page.Categories.farming": {
+      "en": "Farming",
+      "zh": "种植",
+      "text": "Cultivo"
+    },
+    "MoreRewards.Texts.Page.Categories.recipes": {
+      "en": "Recipes",
+      "zh": "配方",
+      "text": "Recetas"
+    },
+    "MoreRewards.Texts.Page.Categories.cooking": {
+      "en": "Cooking",
+      "zh": "烹饪",
+      "text": "Cocina"
+    },
+    "MoreRewards.Texts.Page.Categories.traps": {
+      "en": "Traps",
+      "zh": "陷阱",
+      "text": "Trampas"
+    },
+    "MoreRewards.Texts.Page.Categories.trade": {
+      "en": "Trade",
+      "zh": "交易",
+      "text": "Intercambio"
+    },
+    "MoreRewards.Texts.Page.Categories.power": {
+      "en": "Power",
+      "zh": "电力",
+      "text": "Electricidad"
+    },
+    "MoreRewards.Texts.Page.Categories.airdrops": {
+      "en": "Airdrops",
+      "zh": "空投",
+      "text": "Entregas aéreas"
+    },
+    "MoreRewards.Texts.Page.Categories.skills": {
+      "en": "Skills",
+      "zh": "技能",
+      "text": "Habilidades"
+    },
+    "MoreRewards.Texts.Page.Categories.defense": {
+      "en": "Defense",
+      "zh": "防御",
+      "text": "Defensa"
+    },
+    "MoreRewards.Texts.Page.Categories.storage": {
+      "en": "Storage",
+      "zh": "储物",
+      "text": "Almacenamiento"
+    },
+    "MoreRewards.Texts.Page.Categories.crafting": {
+      "en": "Crafting",
+      "zh": "制作",
+      "text": "Fabricación"
+    },
+    "MoreRewards.Texts.Page.Categories.speed": {
+      "en": "Speed",
+      "zh": "速度",
+      "text": "Velocidad"
+    },
+    "MoreRewards.Texts.Page.Lives.perm": {
+      "en": "Permanent",
+      "zh": "永久",
+      "text": "Permanente"
+    },
+    "MoreRewards.Texts.Page.Lives.once": {
+      "en": "One-time",
+      "zh": "一次性",
+      "text": "Un solo uso"
+    },
+    "MoreRewards.Texts.Page.Lives.timed": {
+      "en": "Temporary",
+      "zh": "限时",
+      "text": "Temporal"
+    },
+    "MoreRewards.about.Name": {
+      "en": "More Rewards",
+      "zh": "更多奖励",
+      "text": "More Rewards"
+    },
+    "MoreRewards.about.Description": {
+      "en": "Choose from up to 20 rewards at the end of each day instead of 3, lock more than one, ban cards you do not want, and set your own interest on survival points. An optional shop lets you buy any reward you can get.",
+      "zh": "每天结束时可选的规划卡从 3 张增加到最多 20 张，可锁定多张，可禁用不想要的卡，还能自定生存点回息。可选的商店能购买任何可获得的生存规划。",
+      "text": "Elige entre un máximo de 20 recompensas al final de cada día en vez de 3, bloquea más de una, veta las cartas que no quieras y fija los intereses de tus puntos de supervivencia. Una tienda opcional te deja comprar cualquier recompensa que puedas conseguir."
+    },
+    "MoreRewards.config.Interface.UiScale": {
+      "en": "How big More Rewards's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "More Rewards 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Tamaño de las ventanas, paneles y mensajes de More Rewards, en porcentaje, de 75 a 200. Ponlo en 0 para usar el ajuste UiScale de Exiled's Toolkit."
+    },
+    "MoreRewards.config.General.Enabled": {
+      "en": "Turn the mod on or off. false leaves the end-of-day rewards, the refresh cost and the interest on survival points as the game has them, and takes the mod's buttons off the rewards screen. Applies at once.",
+      "zh": "开启或关闭本模组。设为 false 时，每天结束时的生存规划、刷新花费和生存点回息都保持游戏原样，生存规划界面上也不再显示本模组的按钮。立即生效。",
+      "text": "Activa o desactiva el mod. false deja las recompensas de fin del día, el coste de renovar y los intereses de los puntos de supervivencia como en el juego, y quita los botones del mod de la pantalla de recompensas. Se aplica al momento."
+    },
+    "MoreRewards.config.Rewards.OptionCount": {
+      "en": "How many rewards you can choose from at the end of a day and after each refresh. 3 is the game's number, and you can set any number from 3 to 20.",
+      "zh": "每天结束时和每次刷新后可供选择的生存规划数量。3 是游戏原本的数量，可设为 3 到 20 之间的任意数。",
+      "text": "Cuántas recompensas tienes para elegir al final del día y después de cada renovación. 3 es el número del juego, y puedes poner cualquiera de 3 a 20."
+    },
+    "MoreRewards.config.Rewards.RefreshCost": {
+      "en": "How many survival points a refresh costs. -1 is automatic: with 3 rewards a refresh costs what the game charges, and it costs 1 more at 4, 6, 8 rewards and so on (4 or 5 rewards cost 3, 6 or 7 cost 4, 10 cost 6). 0 makes every refresh free, and any number from 1 to 99 is the cost of every refresh.",
+      "zh": "每次刷新花费的生存点。-1 为自动：3 个生存规划时与游戏原价相同，数量到 4、6、8 个等时各加 1 点（4 或 5 个花 3 点，6 或 7 个花 4 点，10 个花 6 点）。0 表示刷新免费，1 到 99 则是每次刷新的固定花费。",
+      "text": "Cuántos puntos de supervivencia cuesta renovar. -1 es automático: con 3 recompensas, renovar cuesta lo que cobra el juego, y cuesta 1 más con 4, 6, 8 recompensas y así sucesivamente (4 o 5 recompensas cuestan 3, 6 o 7 cuestan 4, 10 cuestan 6). Con 0 renovar siempre es gratis, y cualquier número de 1 a 99 es lo que cuesta cada renovación."
+    },
+    "MoreRewards.config.Interest.InterestRate": {
+      "en": "The interest rate, in percent, on the survival points you hold when a day ends. 0 keeps the game's rate of 5%, and any number from 1 to 100 sets a new rate. The interest still stops at MaxInterest.",
+      "zh": "每天结算时持有生存点的回息比例（百分比）。设为 0 保持游戏原本的 5%，设为 1 到 100 则以该数作为新的比例。回息仍受 MaxInterest 上限限制。",
+      "text": "El tipo de interés, en porcentaje, de los puntos de supervivencia que tienes al terminar el día. 0 mantiene el del juego, un 5%, y cualquier número de 1 a 100 fija uno nuevo. Los intereses siguen sin pasar de MaxInterest."
+    },
+    "MoreRewards.config.Interest.MaxInterest": {
+      "en": "The most interest your survival points can earn when a day ends. 0 keeps the game's limit of 10, and any number from 1 to 100 sets a new limit. The interest is the points you hold times InterestRate, rounded down, and at least 1 while you hold any points.",
+      "zh": "每天结算时生存点回息的上限。设为 0 保持游戏原本的上限 10，设为 1 到 100 则以该数作为新的上限。回息为持有生存点乘以 InterestRate 的比例，向下取整，只要持有生存点就至少 1 点。",
+      "text": "Los intereses máximos que pueden dar tus puntos de supervivencia al terminar el día. 0 mantiene el límite del juego, que es 10, y cualquier número de 1 a 100 fija un límite nuevo. Los intereses son los puntos que tienes por InterestRate, redondeados hacia abajo, y al menos 1 mientras tengas algún punto."
+    },
+    "MoreRewards.config.Rewards.ExtraRewards": {
+      "en": "Adds 38 new rewards to the end-of-day cards: higher levels of the game's rewards, airdrops, more cards, more locks, free refreshes, free bans, more interest, supply crates with glass in them and lottery tickets. It also lets 9 rewards the game never offers show up on the cards: the drone part blueprints. You can change or turn off each one in the Rewards tab. Applies at once.",
+      "zh": "在每天结束时的生存规划中加入 38 个新奖励：游戏奖励的更高等级、物资空投、更多卡片、更多锁定、免费刷新、免费禁用、更高回息、含玻璃的补给箱和彩票。另外让游戏从不提供的 9 个奖励也能出现：无人机零件图纸。可以在奖励页逐个修改或关闭。立即生效。",
+      "text": "Añade 38 recompensas nuevas a las cartas de fin del día: niveles más altos de las recompensas del juego, entregas aéreas, más cartas, más bloqueos, renovaciones gratis, vetos gratis, más intereses, cajas de suministros con vidrio y billetes de lotería. También permite que salgan en las cartas 9 recompensas que el juego nunca ofrece: los planos de piezas de dron. Puedes cambiar o desactivar cada una en la pestaña Recompensas. Se aplica al momento."
+    },
+    "MoreRewards.config.Locks.MaxLocked": {
+      "en": "How many rewards you can lock at once, so they stay on the screen after a refresh and are still there the next day. 1 is the game's number. It can go up to 1 less than OptionCount, so a refresh always has a card to change.",
+      "zh": "可同时锁定的生存规划数量，锁定的规划在刷新后和第二天仍会保留。1 是游戏原本的数量。最多可设为 OptionCount 减 1，保证每次刷新至少有一张卡会变。",
+      "text": "Cuántas recompensas puedes bloquear a la vez, para que sigan en la pantalla después de renovar y al día siguiente. 1 es el número del juego. Puede llegar a 1 menos que OptionCount, para que al renovar siempre haya una carta que cambiar."
+    },
+    "MoreRewards.config.Cards.NoRepeatOnRefresh": {
+      "en": "true makes a refresh show only rewards you have not seen yet that day. Once the day runs out of new ones, a refresh shows fewer cards.",
+      "zh": "设为 true 时，刷新只会给出当天还没出现过的生存规划。没出现过的用完后，刷新给出的卡会变少。",
+      "text": "Con true, al renovar solo salen recompensas que no hayas visto ese día. Cuando ya no quedan nuevas, salen menos cartas."
+    },
+    "MoreRewards.config.Cards.BanButton": {
+      "en": "Adds a 「Ban」 button to each card. A banned reward is swapped for another and never comes back for the rest of the run.",
+      "zh": "在每张卡上加一个「禁用」按钮。被禁用的生存规划会换成另一张，本局剩余时间内不会再出现。",
+      "text": "Añade un botón «Vetar» a cada carta. Una recompensa vetada se cambia por otra y no vuelve a salir en toda la partida."
+    },
+    "MoreRewards.config.Cards.BanCost": {
+      "en": "How many survival points a ban costs. 0 makes it free.",
+      "zh": "每次禁用花费的生存点。0 表示免费。",
+      "text": "Cuántos puntos de supervivencia cuesta un veto. Con 0 es gratis."
+    },
+    "MoreRewards.config.Cards.BanWholeLine": {
+      "en": "true makes a ban also ban every level of the same reward (for example all levels of one recipe line).",
+      "zh": "设为 true 时，禁用一张卡也会禁用同一系列的所有等级（例如同一配方线的全部等级）。",
+      "text": "Con true, un veto incluye también todos los niveles de la misma recompensa (por ejemplo, todos los niveles de una línea de recetas)."
+    },
+    "MoreRewards.config.Cards.UnbanRefund": {
+      "en": "How much of what a ban cost, in percent, you get back when you remove it from the 「Bans」 list. Points round down.",
+      "zh": "在「禁用列表」中解除禁用时退还禁用花费的百分比。生存点向下取整。",
+      "text": "Qué parte de lo que costó un veto, en porcentaje, recuperas al quitarlo de la lista «Vetos». Los puntos se redondean hacia abajo."
+    },
+    "MoreRewards.config.Cards.Labels": {
+      "en": "Shows on each card whether its reward is permanent, one-time, or lasts for a time (for example 3 DAYS).",
+      "zh": "在每张卡上显示该生存规划是永久、一次性，还是持续一段时间（例如持续3天）。",
+      "text": "Muestra en cada carta si su recompensa es permanente, de un solo uso o dura un tiempo (por ejemplo, 3 DÍAS)."
+    },
+    "MoreRewards.config.Shop.ShopEnabled": {
+      "en": "Adds a 「Shop」 button to the rewards screen: a searchable list of every reward you can get, bought with survival points at a higher price than a card.",
+      "zh": "在生存规划界面加一个「商店」按钮：可搜索所有能获得的生存规划，用生存点购买，价格比卡片更高。",
+      "text": "Añade un botón «Tienda» a la pantalla de recompensas: una lista con búsqueda de todas las recompensas que puedes conseguir, que se compran con puntos de supervivencia a un precio más alto que el de una carta."
+    },
+    "MoreRewards.config.Shop.ShopUnavailable": {
+      "en": "What the shop does with a reward you cannot buy now. Grey shows it greyed out with the reason, and Hide leaves it out.",
+      "zh": "商店如何显示现在无法购买的生存规划。Grey 显示为灰色并写明原因，Hide 不显示。",
+      "text": "Qué hace la tienda con una recompensa que ahora no puedes comprar. Grey la muestra en gris con el motivo, y Hide la oculta."
+    },
+    "MoreRewards.config.Shop.ShopMarkup": {
+      "en": "How much more, in percent, a reward costs in the shop than on a card. Prices round up.",
+      "zh": "商店价格比卡片价格高出的百分比。价格向上取整。",
+      "text": "Cuánto más cuesta, en porcentaje, una recompensa en la tienda que en una carta. Los precios se redondean hacia arriba."
+    },
+    "MoreRewards.config.Shop.ShopIncrease": {
+      "en": "How much more, in percent of the card price, each shop purchase adds to every shop price until the prices reset.",
+      "zh": "每次在商店购买后，所有商店价格再增加的百分比（按卡片价格计），直到价格重置。",
+      "text": "Cuánto sube cada compra en la tienda todos sus precios, en porcentaje del precio de la carta, hasta que los precios se restablecen."
+    },
+    "MoreRewards.config.Shop.ShopReset": {
+      "en": "When shop prices drop back after your purchases have raised them: every Day, every Week (7 days), or Never.",
+      "zh": "购买后上涨的商店价格何时恢复：Day 每天，Week 每 7 天，Never 从不。",
+      "text": "Cuándo vuelven a bajar los precios de la tienda después de subir por tus compras: cada día (Day), cada semana (Week, 7 días) o nunca (Never)."
+    },
+    "MoreRewards.config.Shop.ShopPerDay": {
+      "en": "How many shop purchases you can make in a day. 0 is no limit.",
+      "zh": "每天可在商店购买的次数。0 表示不限。",
+      "text": "Cuántas compras puedes hacer en la tienda al día. 0 es sin límite."
+    },
+    "MoreRewards.config.Shop.ShopLocked": {
+      "en": "true lets you buy a reward in the shop before you have the reward it needs, at double the price.",
+      "zh": "设为 true 时，还没获得前置规划也能在商店购买，价格翻倍。",
+      "text": "Con true puedes comprar en la tienda una recompensa antes de tener la que requiere, al doble de precio."
+    },
+    "MoreRewards.Texts.Page.Counts.{0} days.One": {
+      "en": "{0} day",
+      "zh": "持续{0}天",
+      "text": "{0} día"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} days.Many": {
+      "en": "{0} days",
+      "zh": "持续{0}天",
+      "text": "{0} días",
+      "counts": {
+        "one": "{0} día",
+        "other": "{0} días"
+      }
+    },
+    "MoreRewards.Texts.Page.Counts.{0} hours.One": {
+      "en": "{0} hour",
+      "zh": "持续{0}小时",
+      "text": "{0} hora"
+    },
+    "MoreRewards.Texts.Page.Counts.{0} hours.Many": {
+      "en": "{0} hours",
+      "zh": "持续{0}小时",
+      "text": "{0} horas",
+      "counts": {
+        "one": "{0} hora",
+        "other": "{0} horas"
+      }
+    },
+    "MoreRewards.Texts.Page.Counts.{0} min.One": {
+      "en": "{0} min",
+      "zh": "持续{0}分钟",
+      "text": "{0} min"
+    },
+    "MoreRewards.Texts.Page.Counts.You need {0} more points.One": {
+      "en": "You need {0} more point",
+      "zh": "还差 {0} 点",
+      "text": "Necesitas {0} punto más"
+    },
+    "MoreRewards.Texts.Page.Counts.You need {0} more points.Many": {
+      "en": "You need {0} more points",
+      "zh": "还差 {0} 点",
+      "text": "Necesitas {0} puntos más",
+      "counts": {
+        "one": "Necesitas {0} punto más",
+        "other": "Necesitas {0} puntos más"
+      }
+    }
+  }
+}

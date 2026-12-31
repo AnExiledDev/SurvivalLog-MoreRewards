@@ -31,7 +31,7 @@ At the end of each day, Survival Log offers 3 rewards you can buy with survival 
 
 There are no new keys. The new buttons are 「Ban」 on each card, and 「Shop」, 「Bans」 and 「Settings」 in the footer. 「Settings」 is always there, and each of the others has a setting that turns it on or off.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. The buttons and labels the mod adds follow the game's language. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. The settings file describes every setting in English and Simplified Chinese. The log is in English.
+Works in English, Chinese, Korean, Japanese, Russian, French and Spanish. The buttons and labels the mod adds follow the game's language. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. The settings file describes every setting in English and Simplified Chinese. The log is in English.
 
 More Rewards does not edit game files. Extra locks, bans and shop purchases are saved with the run and start over with each loop. Without the mod the game ignores them. Your save keeps the game's interest rate. You can remove the mod at any time.
 
@@ -84,7 +84,7 @@ See [CONFIG.md](CONFIG.md) for every setting and the full refresh cost table.
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for a line starting `===== More Rewards 0.13.0 started`. It says whether the mod is on and what the interest limit is. Turning `Enabled` off or on in game writes `turned off` or `turned on`. The lines after it say what took effect: the interest limit (`interest is now up to 20 survival points a day`), how many rewards and the refresh cost (`10 rewards, refresh cost automatic`), the interest rate, and `hooked the end-of-day rewards`. Changing one of these on the Mods screen writes its line again. Once a game is loaded, a line says `interest rate is now 10%`.
+Check `BepInEx\LogOutput.log` for a line starting `===== More Rewards 0.13.1 started`. It says whether the mod is on and what the interest limit is. Turning `Enabled` off or on in game writes `turned off` or `turned on`. The lines after it say what took effect: the interest limit (`interest is now up to 20 survival points a day`), how many rewards and the refresh cost (`10 rewards, refresh cost automatic`), the interest rate, and `hooked the end-of-day rewards`. Changing one of these on the Mods screen writes its line again. Once a game is loaded, a line says `interest rate is now 10%`.
 
 Each time a day ends or you refresh, the log gets a line saying how many rewards the game offered and how many the mod added. Shortly after the game starts, a line says what a refresh costs now. The reward lines are written when `OptionCount` is above 3 or a lock or ban changed the offer, and the cost line only when the mod changes the cost.
 
